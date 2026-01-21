@@ -180,8 +180,8 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 	CASE Supporto.Tipologia OF
 		PALLET_STANDARD : TipoDeposito := ORIZZONTALE;
 		CASSA_STANDARD 	: TipoDeposito := ORIZZONTALE;
-		CAVALLETTO 		: TipoDeposito := INCLINATO ; TipoRisultato := TipoLLenarCavellete ;
-		BUNDLE 			: TipoDeposito := INCLINATO ; TipoRisultato := TipoLLenarCavellete;//INCLINATO_LATOSINGOLO;
+		CAVALLETTO 		: TipoDeposito := INCLINATO ; //TipoRisultato := TipoLLenarCavellete ;
+		BUNDLE 			: TipoDeposito := INCLINATO ; //TipoRisultato := TipoLLenarCavellete;//INCLINATO_LATOSINGOLO;
 	END_CASE
 	
 	CASE TipoDeposito OF

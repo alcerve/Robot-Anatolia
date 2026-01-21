@@ -5591,8 +5591,12 @@ IF Picking.Cmd_CalcolaLista[IdxLista] AND HMI_Forming_Attivazione[IdxLista] AND 
 		CASE HMI_WorkAreaDataPicking[NumPostazioneDeposito].Typology OF //**Mod
 			BUNDLE_VERT:
 				TFCalcoloFormaturaWA[CalFor].TipoOrdinamento := 4;//Ordinamento di deposito òato 180°
+				TipoLLenarCavellete := 4;
+				TFCalcoloFormaturaWA[CalFor].TipoRisultato	 := 4;
 			A_FRAME_VERT:
 				TFCalcoloFormaturaWA[CalFor].TipoOrdinamento := 1;//Ordinamento di deposito, prima un lato poi l'altro	
+				TipoLLenarCavellete := 4;
+				TFCalcoloFormaturaWA[CalFor].TipoRisultato	 := 4;
 				TFCalcoloFormaturaWA[CalFor].HabiCalTodasCordenadas := TRUE ;
 			ELSE
 				TFCalcoloFormaturaWA[CalFor].TipoOrdinamento := 2;//Ordinamento di deposito consecutivo	 
@@ -5765,7 +5769,8 @@ IF HMI_Forming_FormaturaAttivataWa[NumPostazioneDeposito] AND NOT FormacionesCal
 									TFCalcoloFormaturaWA[CalFor].Supporto.Tipologia 									:= BUNDLE;
 									TFCalcoloFormaturaWA[CalFor].Supporto.LatoDeposito 									:= 180;
 									TFCalcoloFormaturaWA[CalFor].TipoOrdinamento										:= 4;	//Ordinamento di deposito, prima un lato poi l'altro
-									
+									TipoLLenarCavellete := 2;
+									TFCalcoloFormaturaWA[CalFor].TipoRisultato											:= 2;
 								A_FRAME_VERT:		  
 									TFCalcoloFormaturaWA[CalFor].HabiCalTodasCordenadas 								:= TRUE ;
 									TFCalcoloFormaturaWA[CalFor].Supporto.TipoPianoAppoggio 							:= 1;
@@ -5774,6 +5779,8 @@ IF HMI_Forming_FormaturaAttivataWa[NumPostazioneDeposito] AND NOT FormacionesCal
 									TFCalcoloFormaturaWA[CalFor].Supporto.Tipologia 									:= CAVALLETTO;
 									TFCalcoloFormaturaWA[CalFor].Supporto.LatoDeposito 									:= 0;
 									TFCalcoloFormaturaWA[CalFor].TipoOrdinamento										:= 1;	//Ordinamento di deposito, prima un lato poi l'altro
+									TipoLLenarCavellete 																:= 2;
+									TFCalcoloFormaturaWA[CalFor].TipoRisultato											:= 2;
 									 
 							END_CASE
 							TFCalcoloFormaturaWA[CalFor].CalcolaFormatura 				:= TRUE;//Lancio esecuzione dei calcoli
@@ -9052,7 +9059,13 @@ END_IF
       <LineId Id="6670" Count="0" />
       <LineId Id="6669" Count="0" />
       <LineId Id="6668" Count="0" />
-      <LineId Id="6365" Count="10" />
+      <LineId Id="6365" Count="2" />
+      <LineId Id="6906" Count="0" />
+      <LineId Id="6904" Count="0" />
+      <LineId Id="6368" Count="1" />
+      <LineId Id="6907" Count="0" />
+      <LineId Id="6905" Count="0" />
+      <LineId Id="6370" Count="5" />
       <LineId Id="6694" Count="1" />
       <LineId Id="6465" Count="0" />
       <LineId Id="6696" Count="2" />
@@ -9091,7 +9104,12 @@ END_IF
       <LineId Id="6675" Count="1" />
       <LineId Id="6179" Count="2" />
       <LineId Id="6463" Count="0" />
-      <LineId Id="6182" Count="21" />
+      <LineId Id="6182" Count="5" />
+      <LineId Id="6908" Count="0" />
+      <LineId Id="6188" Count="8" />
+      <LineId Id="6909" Count="0" />
+      <LineId Id="6903" Count="0" />
+      <LineId Id="6197" Count="6" />
       <LineId Id="6208" Count="7" />
       <LineId Id="6217" Count="1" />
       <LineId Id="6481" Count="0" />
