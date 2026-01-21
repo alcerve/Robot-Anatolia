@@ -1415,7 +1415,7 @@ External Setpoint Generation:
 			<OtherSettings AllowMotionCmdToSlave="true" PulseDistanceNeg="1"/>
 		</AxisPara>
 		<Encoder Name="Enc" EncType="19">
-			<EncPara ScaleFactorNumerator="1.44" ScaleFactorDenominator="65536" Offset="-917.549625244141" Inverse="true" MaxCount="#xffffffff">
+			<EncPara ScaleFactorNumerator="1.425" ScaleFactorDenominator="65536" Offset="-917.549625244141" Inverse="true" MaxCount="#xffffffff">
 				<SoftEndMinControl Enable="true" Range="-1"/>
 				<SoftEndMaxControl Enable="true" Range="181.600006103516"/>
 				<Inc RefSearchInverse="true" RefSyncInverse="false"/>

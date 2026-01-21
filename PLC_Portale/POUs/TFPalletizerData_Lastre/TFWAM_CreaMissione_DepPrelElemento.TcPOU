@@ -972,13 +972,15 @@ CASE VERSO_PALLETTIZZATORE OF
 									Offset_Pallet_X_0;// +					(* Offset Deposito Direzione X del pallet *)
 									//Quota_FormaturaX;					(* Quota di deposito X da Formatura *)
 				// Añadido mitad trabersa 15_1_2026
-					Quota_DestY := Quota_PostY + (Dimensioni_Pinza.DimTraveVerticale /2 -25 ) + 						(* Quota Y Postazione *)
-						(-MAX(IngombroDestinazioneY_Pos ,Dimensioni_Pinza.Spessore)) +
-									Offset_Postazione_Y - 				(* Offset Postazione *)																								
+					Quota_DestY := Quota_PostY + 						(* Quota Y Postazione *)
+							  	   Offset_Postazione_Y		+			(* Offset Postazione *)	
+								  (*+( Dimensioni_Pinza.DimTraveVerticale /2 -25 )  *)	+					
+								  (-MAX(0 , (*IngombroDestinazioneY_Pos ,*) Dimensioni_Pinza.Spessore)) -
+																																				
 									Offset_Pallet_Y_0 -					(* Offset Deposito Direzione Y del pallet *)
-									Quota_FormaturaY (*-
-									((Pallet_DimY/2 )- Pallet_DimBaseUtile)*)	; 					(* Quota di deposito Y da Formatura *)
-					Quota_DestYEnFun0 :=	Quota_DestY ;				
+									Quota_FormaturaY ; 					
+					Quota_DestYEnFun0 :=	Quota_DestY ;	
+								
 					Quota_DestZ	:= Quota_PostZ + 						(* Quota Y Postazione *)
 									Offset_Postazione_Z +				(* Offset Postazione *)	
 									//Pallet_DimZ +						(* Dimensione/2 del Pallet/Cassa/Cavallina *)
@@ -1783,9 +1785,12 @@ END_CASE
       <LineId Id="1244" Count="0" />
       <LineId Id="2990" Count="0" />
       <LineId Id="2989" Count="0" />
-      <LineId Id="1245" Count="53" />
-      <LineId Id="2729" Count="0" />
-      <LineId Id="1299" Count="13" />
+      <LineId Id="1245" Count="49" />
+      <LineId Id="3162" Count="0" />
+      <LineId Id="3159" Count="0" />
+      <LineId Id="1295" Count="4" />
+      <LineId Id="3161" Count="0" />
+      <LineId Id="1300" Count="12" />
       <LineId Id="2816" Count="1" />
       <LineId Id="1313" Count="5" />
       <LineId Id="2818" Count="1" />

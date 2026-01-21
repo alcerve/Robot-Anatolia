@@ -515,9 +515,9 @@ IF MachinePalletizerInitDone THEN
 		PALLETTIZZATORE_SX:
 		
 			AxisPar_J.MaxPosition 	:= 181.0;
-			AxisPar_J.HomeDefine 	:= -1.0;
-			AxisPar_J.HomePosition 	:= -1.0;
-			AxisPar_J.MinPosition 	:= -2.0;
+			AxisPar_J.HomeDefine 	:= 0.0;
+			AxisPar_J.HomePosition 	:= 0.0;
+			AxisPar_J.MinPosition 	:= -1.0;
 	END_CASE	
 	
 	AxisPar_J.HomeVelocity := 2;
