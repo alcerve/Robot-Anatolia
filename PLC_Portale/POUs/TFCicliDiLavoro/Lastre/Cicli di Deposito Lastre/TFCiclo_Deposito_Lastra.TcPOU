@@ -501,7 +501,7 @@ IF NOT InterrompiCiclo THEN
 											(Programma_Y[Y_PosPasillo180grados].Stato =  TERMINATO AND  PosicionJActual = 180 AND ProgramaEjes.EjeY = 129 ))
 											(*Cambiar*)		AND	Programma_Z[Z_PosFuoriIngombroCaricoLastra].Stato = TERMINATO 
 															AND	(Programma_J[Pos0TrasporteCavallete].Stato = TERMINATO and ProgramaEjes.EjeJ = 0)
-																AND (Programma_X[X_PosStartLentaDepositoLastra].Stato =TERMINATO AND ProgramaEjes.EjeX = 104) AND PosicionJDestino = 90
+																AND (Programma_X[X_PosStartLentaDepositoLastra].Stato =TERMINATO AND ProgramaEjes.EjeX = 104) AND ( PosicionJDestino = 90 OR PosicionJDestino = 0)
 																AND PosicionPasillo_EnGradosDejar	 THEN 
 										IF Temp_Bool[12] THEN 
 										Ciclo^.Passo := 31;
