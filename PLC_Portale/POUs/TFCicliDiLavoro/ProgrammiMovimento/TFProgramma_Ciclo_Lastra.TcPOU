@@ -38,8 +38,9 @@ VAR_INPUT
 	Quota_Fuori_Ingombro_SenzaCarico_Z 		: LREAL;
 	DisabilitaDepositoConTasteggio 			: BOOL;
 	Quota_Distacco_Lastra_Z		 			: LREAL; //Quota di distacco lastra
-	Quota_PostScarico							: LREAL;//posizione che si porta dopo aver scaricato la lastra
-	
+	Quota_PostScarico						: LREAL;//posizione che si porta dopo aver scaricato la lastra
+	Quota_fueraIngombroConPiezaPlano		: LREAL;
+	Quota_fueraIngombroSinPiezaPlano		: LREAL;
 	(*J*)
 	Quota_Rotazione_Prelievo_Lastra 			: LREAL;
 	Quota_Rotazione_Deposito_Lastra 			: LREAL;
@@ -237,7 +238,7 @@ Programma_Y[127].Jerk				:= Y_Par.Jerk_Carico;
 Programma_Y[127].DisabilitaTasteggio	:= TRUE;
 
 (* Programma 128 Asse Y : Traslazione a quota "Possicion Girar Pieza " con carico*)
-Programma_Y[Y_PosPasillo0grados].ID 					:= Y_PosPasillo0grados;
+Programma_Y[Y_PosPasillo0grados].ID 					:= TO_UINT(Y_PosPasillo0grados);
 Programma_Y[Y_PosPasillo0grados].Quota_Destinazione		:= Quota_PasilloCavallete0GradosY;
 Programma_Y[Y_PosPasillo0grados].Velocita				:= Y_Par.Vel_Carico;
 Programma_Y[Y_PosPasillo0grados].Accelerazione			:= Y_Par.Acc_Carico;
@@ -246,7 +247,7 @@ Programma_Y[Y_PosPasillo0grados].Jerk					:= Y_Par.Jerk_Carico;
 Programma_Y[Y_PosPasillo0grados].DisabilitaTasteggio	:= TRUE;
 
 (* Programma 129 Asse Y : Traslazione a quota "Possicion Girar Pieza " con carico*)
-Programma_Y[Y_PosPasillo180grados].ID 					:= Y_PosPasillo180grados;
+Programma_Y[Y_PosPasillo180grados].ID 					:= TO_UINT( Y_PosPasillo180grados);
 Programma_Y[Y_PosPasillo180grados].Quota_Destinazione	:= Quota_PasilloCavallete1800GradosY;
 Programma_Y[Y_PosPasillo180grados].Velocita				:= Y_Par.Vel_Carico;
 Programma_Y[Y_PosPasillo180grados].Accelerazione		:= Y_Par.Acc_Carico;
@@ -331,13 +332,32 @@ Programma_Z[107].Jerk					:= Z_Par.Jerk_Carico;
 Programma_Z[107].DisabilitaTasteggio	:= TRUE;
 
 (* Programma 107 Asse Z : Traslazione a quota deposito pacco in veloce usato senza approccio*)
-Programma_Z[Z_PosPostScarico].ID 				:= INT_TO_UINT(Z_PosPostScarico);
-Programma_Z[Z_PosPostScarico].Quota_Destinazione	:= Quota_PostScarico;
-Programma_Z[Z_PosPostScarico].Velocita			:= Z_Par.Vel_Carico;//Z_Par.Vel_Vuoto;
-Programma_Z[Z_PosPostScarico].Accelerazione		:= Z_Par.Acc_Carico;
-Programma_Z[Z_PosPostScarico].Decelerazione		:= Z_Par.Dec_Carico;
-Programma_Z[Z_PosPostScarico].Jerk					:= Z_Par.Jerk_Carico;
-Programma_Z[Z_PosPostScarico].DisabilitaTasteggio	:= TRUE;
+Programma_Z[Z_PosPostScarico].ID 												:= INT_TO_UINT(Z_PosPostScarico);
+Programma_Z[Z_PosPostScarico].Quota_Destinazione								:= Quota_PostScarico;
+Programma_Z[Z_PosPostScarico].Velocita											:= Z_Par.Vel_Carico;//Z_Par.Vel_Vuoto;
+Programma_Z[Z_PosPostScarico].Accelerazione										:= Z_Par.Acc_Carico;
+Programma_Z[Z_PosPostScarico].Decelerazione										:= Z_Par.Dec_Carico;
+Programma_Z[Z_PosPostScarico].Jerk												:= Z_Par.Jerk_Carico;
+Programma_Z[Z_PosPostScarico].DisabilitaTasteggio								:= TRUE;
+
+(* Programma 128 Asse Z : fuera ingombro calculado para cuando trabaja en plano con Pieza y hay cavalletes en le trayectoria*)
+Programma_Z[Z_PosFuoriIngombroCaricoLastraPlataforma].ID 						:= INT_TO_UINT( Z_PosFuoriIngombroCaricoLastraPlataforma);
+Programma_Z[Z_PosFuoriIngombroCaricoLastraPlataforma].Quota_Destinazione		:= Quota_fueraIngombroConPiezaPlano;
+Programma_Z[Z_PosFuoriIngombroCaricoLastraPlataforma].Velocita					:= Z_Par.Vel_Carico;
+Programma_Z[Z_PosFuoriIngombroCaricoLastraPlataforma].Accelerazione				:= Z_Par.Acc_Carico;
+Programma_Z[Z_PosFuoriIngombroCaricoLastraPlataforma].Decelerazione				:= Z_Par.Dec_Carico;
+Programma_Z[Z_PosFuoriIngombroCaricoLastraPlataforma].Jerk						:= Z_Par.Jerk_Carico;
+Programma_Z[Z_PosFuoriIngombroCaricoLastraPlataforma].DisabilitaTasteggio		:= TRUE;
+
+(* Programma 129 Asse Z : fuera ingombro calculado para cuando trabaja en plano sin Pieza y hay cavalletes en le trayectoria*)
+Programma_Z[Z_PosFuoriIngombroVuotoLastraPlataforma].ID 						:= INT_TO_UINT( Z_PosFuoriIngombroVuotoLastraPlataforma);
+Programma_Z[Z_PosFuoriIngombroVuotoLastraPlataforma].Quota_Destinazione			:= Quota_fueraIngombroSinPiezaPlano;
+Programma_Z[Z_PosFuoriIngombroVuotoLastraPlataforma].Velocita					:= Z_Par.Vel_Vuoto;
+Programma_Z[Z_PosFuoriIngombroVuotoLastraPlataforma].Accelerazione				:= Z_Par.Acc_Vuoto;
+Programma_Z[Z_PosFuoriIngombroVuotoLastraPlataforma].Decelerazione				:= Z_Par.Dec_Vuoto;
+Programma_Z[Z_PosFuoriIngombroVuotoLastraPlataforma].Jerk						:= Z_Par.Jerk_Vuoto;
+Programma_Z[Z_PosFuoriIngombroVuotoLastraPlataforma].DisabilitaTasteggio		:= TRUE;
+
 
 
 (*
@@ -503,6 +523,10 @@ Inizializzato := TRUE;
       <LineId Id="2237" Count="75" />
       <LineId Id="2446" Count="0" />
       <LineId Id="2448" Count="7" />
+      <LineId Id="3079" Count="7" />
+      <LineId Id="3078" Count="0" />
+      <LineId Id="3202" Count="8" />
+      <LineId Id="3201" Count="0" />
       <LineId Id="2447" Count="0" />
       <LineId Id="2313" Count="43" />
       <LineId Id="2620" Count="46" />
