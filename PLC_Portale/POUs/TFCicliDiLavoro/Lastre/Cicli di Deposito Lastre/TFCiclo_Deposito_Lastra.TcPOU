@@ -46,6 +46,7 @@ END_IF
 PinzaInPresa 	:= ModulePinza^.StatoPinza.ElementoPrelevato AND  
 					ModulePinza^.StatoPinza.LatoDxPiastrellaInPresa AND
 					ModulePinza^.StatoPinza.LatoSxPiastrellaInPresa;
+PiezaCogida := PinzaInPresa ;
 
 PinzaVerticale := NOT(ModuleAX_J^.Ax^.Status.ActPosition > 85 AND ModuleAX_J^.Ax^.Status.ActPosition < 95);
 
@@ -1152,6 +1153,7 @@ END_IF]]></ST>
       <LineId Id="2392" Count="0" />
       <LineId Id="2394" Count="1" />
       <LineId Id="2393" Count="0" />
+      <LineId Id="3596" Count="0" />
       <LineId Id="2511" Count="1" />
       <LineId Id="3179" Count="0" />
       <LineId Id="3172" Count="6" />

@@ -276,6 +276,7 @@ VAR_GLOBAL
 	CaballeteEntrayectoria					: UINT;
 	DebugDepLastra_25_						: UINT;
 	
+	PiezaCogida: BOOL;
 END_VAR
 
 VAR_GLOBAL PERSISTENT

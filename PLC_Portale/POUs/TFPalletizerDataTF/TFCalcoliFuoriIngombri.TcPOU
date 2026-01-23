@@ -1756,7 +1756,8 @@ CASE VERSO_PALLETTIZZATORE OF
 																	QuotaCentroPostazione + 						(* Quota Y Postazione *)																									
 																	WorkAreaState^[iwa].Supporto.YDim /2 (*-	        (* Dimensione/2 del Pallet/Cassa/Cavallina *)
 																	IngombroDestinazioneY_Pos - *) 
-																	+ max ( Dimensioni_Pinza.Spessore ,  OffsetSicurezza.Y.Avuoto )+ INGOMBRO_RISCONTRO_FRAME )  ;	
+																	+ MAX ( Dimensioni_Pinza.Spessore ,  OffsetSicurezza.Y.Avuoto )+ INGOMBRO_RISCONTRO_FRAME )  ;	
+									QuotaFuoriIngombro_Y_Calcolata := MAX(QuotaFuoriIngombro_Y_Calcolata,CoordenadaPasillo180_Y) ;
 										NuIngombroYCalculado180G_Depuracion := 15;							
 										END_IF 
 					  
@@ -1791,13 +1792,15 @@ CASE VERSO_PALLETTIZZATORE OF
 																WorkAreaState^[iwa].Supporto.YDim/2 +	(* Dimensione/2 del Pallet/Cassa/Cavallina *)
 																IngombroDestinazioneY_Neg + INGOMBRO_RISCONTRO_FRAME(*+
 																OffsetSicurezza.Y.Avuoto*));
+							QuotaFuoriIngombro_Y_Calcolata := MAX(QuotaFuoriIngombro_Y_Calcolata,CoordenadaPasillo180_Y) ;												   
+																							  
 							NuIngombroYCalculado180G_Depuracion := 16;
 							IF QuotaFuoriIngombro_Y_Calcolata - IngombroDestinazioneY_Neg <= WorkArea^[iwa].Y + INGOMBRO_RISCONTRO_BUNDLE THEN//se sono dentro all'ingombro dei supporti del bundle genero un errore
 								Errore := ErrCOLLISIONE_PINZA;
 								ErrCollisioneDebug := 12;
 								RETURN;										  
 							END_IF											  
-							IF QuotaFuoriIngombro_Y_Calcolata + IngombroDestinazioneY_Pos /2(*Puesto Para Probar*)  >= WorkFootprint^[6].Y THEN//Se supero la quota massimo dell'area di lavoro genro un allarme
+							IF (QuotaFuoriIngombro_Y_Calcolata + IngombroDestinazioneY_Pos /2 >= WorkFootprint^[6].Y  AND  QuotaFuoriIngombro_Y_Calcolata <> CoordenadaPasillo180_Y)  OR CoordenadaPasillo180_Y(*Puesto Para Probar*)  >= WorkFootprint^[6].Y THEN//Se supero la quota massimo dell'area di lavoro genro un allarme
 								Errore := ErrCOLLISIONE_PINZA;
 								ErrCollisioneDebug := 13;			 
 								RETURN; 
@@ -1954,10 +1957,10 @@ CASE VERSO_PALLETTIZZATORE OF
 										   						WorkArea^[iwa].Y + INGOMBRO_RISCONTRO_BUNDLE,//comunque devo sempre considerarlo perchè il riscontro è sempre presente!!!!
 																//ModuleAX_Y^.Ax^.Status.ActPosition,WorkSpace^.Y/2+ OffSetPosYReposo);		   
 																ModuleAX_Y^.Ax^.Status.ActPosition,WorkSpace^.Y/2(*+ OffSetPosYReposo*)); *)
-															MIN(QuotaFuoriIngombro_Y_Calcolata,
-										   						MAX(WorkArea^[iwa].Y + INGOMBRO_RISCONTRO_BUNDLE,//comunque devo sempre considerarlo perchè il riscontro è sempre presente!!!!
+															(*MIN(QuotaFuoriIngombro_Y_Calcolata,*)
+										   						MAX(QuotaFuoriIngombro_Y_Calcolata,WorkArea^[iwa].Y + INGOMBRO_RISCONTRO_BUNDLE,//comunque devo sempre considerarlo perchè il riscontro è sempre presente!!!!
 																//ModuleAX_Y^.Ax^.Status.ActPosition,WorkSpace^.Y/2+ OffSetPosYReposo);		   
-																ModuleAX_Y^.Ax^.Status.ActPosition,WorkSpace^.Y/2(*+ OffSetPosYReposo*)));	
+																ModuleAX_Y^.Ax^.Status.ActPosition,WorkSpace^.Y/2(*+ OffSetPosYReposo*))(*)*);	
 						NuIngombroYCalculado0G_Depuracion := 11;			   
 																							  
 						IF QuotaFuoriIngombro_Y_Calcolata + IngombroDestinazioneY_Pos >= WorkFootprint^[6].Y THEN//Se supero la quota massima dell'area di lavoro genro un allarme
@@ -3180,6 +3183,7 @@ END_IF*)]]></ST>
       <LineId Id="1900" Count="0" />
       <LineId Id="1863" Count="6" />
       <LineId Id="1862" Count="0" />
+      <LineId Id="1928" Count="0" />
       <LineId Id="1901" Count="0" />
       <LineId Id="1841" Count="0" />
       <LineId Id="1840" Count="0" />
@@ -3196,6 +3200,7 @@ END_IF*)]]></ST>
       <LineId Id="507" Count="1" />
       <LineId Id="981" Count="0" />
       <LineId Id="509" Count="2" />
+      <LineId Id="1929" Count="1" />
       <LineId Id="1902" Count="0" />
       <LineId Id="1337" Count="3" />
       <LineId Id="974" Count="0" />

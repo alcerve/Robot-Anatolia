@@ -224,6 +224,7 @@ VAR
 	In_GiCavallete: UINT;
 	OkEstacionFinPiking: BOOL;
 	CavalletesEstacionesRobot: INT;
+	PruCiclo: BOOL;
 END_VAR
 
 ]]></Declaration>
@@ -929,6 +930,7 @@ CASE CmdExe.Code OF
 				IF TFTimerDone(ADR(Timer)) THEN
 					OUT.StartHorn := FALSE;
 					TFCommandCase(ADR(CmdExe),14,CommandCase_JMP);
+					
 				END_IF
 				IF CmdExe.RapidStopRequest > 0 OR
 					CmdExe.PhaseStopRequest > 0 THEN
@@ -1005,6 +1007,50 @@ CASE CmdExe.Code OF
 				OUT.StartHorn := TRUE;
 				IF TFTimerDone(ADR(Timer)) THEN
 					OUT.StartHorn := FALSE;
+					IF NOT PruCiclo  THEN 
+						IF  NOT PIezaCogida THEN
+							TFParametersArrayClear(ADR(ParametersArray));
+							ParametersArray.Parameters[0] := '1';
+							ParametersArray.Parameters[1] := '61';
+							MachinePalletizer_TF.ManCmd^.Pinza.DisattivazioneVuotoSX := FALSE;
+							TFCommandSend(CmdMAN,ParametersArray,MachinePalletizer_TF.Modules^.Pinza.Cmd);
+							StatoMissione 				:= MISSION_STATE_NOP;//Azzero segnalazione a HMI
+							WorkAreaManager^.State 		:= WAMANAGER_NOP;
+							Mission^.State 				:= MISSION_STATE_NOP;
+							MaterialeDepositatoSuLinea 	:= TRUE;//In questo modo se scarico la mattonella sulla rulliera, lei parte
+						END_IF
+						IF  PIezaCogida THEN
+							StatoMissione 				:= MISSION_STATE_NOP;//Azzero segnalazione a HMI
+							WorkAreaManager^.State 		:= WAMANAGER_CICLO_DEPOSITO_LASTRA_WA_RUN;
+							Mission^.State 				:= MISSION_STATE_NOP;
+							MaterialeDepositatoSuLinea 	:= TRUE;//In questo modo se scarico la mattonella sulla rulliera, lei parte
+						END_IF
+							
+						
+						Ciclo_Prelievo_Lastra.Stato 		:= ANNULLATO;
+						Ciclo_Pelievo_Falda.Stato 			:= ANNULLATO;
+						Ciclo_Deposito_Lastra.Stato			:= ANNULLATO;
+						Ciclo_Deposito_Falda.Stato			:= ANNULLATO;
+						Ciclo_Di_Riposo.Stato				:= ANNULLATO;
+						Ciclo_Prelievo_Lastra_Depal.Stato 	:= ANNULLATO;
+						Ciclo_Deposito_Lastra_Depal.Stato 	:= ANNULLATO;
+						Ciclo_Deposito_Falda_Depal.Stato 	:= ANNULLATO;
+						ProductOnGripper 					:= KNOPRODUCT;
+						Ciclo_Deposito_Falda_Depal.Stato 	:= ANNULLATO;
+		
+						//Azzero hli apprendimenti e riporto le quote allo stato iniziale
+						FOR i:=1 TO MAXAREAPRESENT DO
+							WorkAreaState^[i].Apprendimento.Z.Lato0.Stato 	:= APPRENDIMENTO_DA_ESEGUIRE;
+							WorkAreaState^[i].Apprendimento.Z.Lato90.Stato 	:= APPRENDIMENTO_DA_ESEGUIRE;
+							WorkAreaState^[i].Apprendimento.Z.Lato180.Stato 	:= APPRENDIMENTO_DA_ESEGUIRE;
+						END_FOR
+						
+						(*StatoMissione 				:= MISSION_STATE_NOP;//Azzero segnalazione a HMI
+						WorkAreaManager^.State 		:= WAMANAGER_NOP;
+						Mission^.State 				:= MISSION_STATE_NOP;
+						MaterialeDepositatoSuLinea 	:= TRUE;//In questo modo se scarico la mattonella sulla rulliera, lei parte
+						*)
+					END_IF
 					TFCommandCase(ADR(CmdExe),1,CommandCase_INC);
 				END_IF
 				IF CmdExe.PhaseStopRequest > 0 THEN
@@ -1426,11 +1472,12 @@ IF WorkFlow[1].Enable THEN
 					MissionStateCase^.Mission := MISSION_STATE_NOP;
 				END_IF
 				TFWorkFlowCase(ADR(WorkFlow[1]),1,WorkflowCase_INC);
-			ELSE
+			ELSIF  PiezaCogida  OR PruCiclo    THEN
 				TFError(ErroreMANCATO_RESET_MISSIONI,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
 				CmdExe.RapidStopRequest := 1;
 				WorkFlow[1].Enable := FALSE;
-			END_IF
+				
+			END_IF  
 				
 		(* Case 10 *)	
 		10:	(* Check Modules Error *)
@@ -4802,9 +4849,31 @@ END_IF	  ]]></ST>
       <LineId Id="116095" Count="0" />
       <LineId Id="115837" Count="0" />
       <LineId Id="115599" Count="0" />
-      <LineId Id="112100" Count="947" />
+      <LineId Id="112100" Count="455" />
+      <LineId Id="118640" Count="0" />
+      <LineId Id="112556" Count="75" />
+      <LineId Id="118696" Count="0" />
+      <LineId Id="118724" Count="0" />
+      <LineId Id="118697" Count="3" />
+      <LineId Id="118727" Count="0" />
+      <LineId Id="118739" Count="2" />
+      <LineId Id="118738" Count="0" />
+      <LineId Id="118725" Count="0" />
+      <LineId Id="118744" Count="0" />
+      <LineId Id="118749" Count="0" />
+      <LineId Id="118751" Count="2" />
+      <LineId Id="118743" Count="0" />
+      <LineId Id="118742" Count="0" />
+      <LineId Id="118726" Count="0" />
+      <LineId Id="118702" Count="17" />
+      <LineId Id="118734" Count="3" />
+      <LineId Id="118754" Count="0" />
+      <LineId Id="118695" Count="0" />
+      <LineId Id="112632" Count="415" />
       <LineId Id="115149" Count="3" />
-      <LineId Id="113048" Count="106" />
+      <LineId Id="113048" Count="4" />
+      <LineId Id="118636" Count="0" />
+      <LineId Id="113053" Count="101" />
       <LineId Id="113158" Count="0" />
       <LineId Id="114909" Count="0" />
       <LineId Id="114918" Count="2" />
