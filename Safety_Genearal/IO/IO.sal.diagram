@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<safetyApplicationLanguageDiagram Crc="3734883221" dslVersion="1.5.0.0" Id="9fc6936a-6627-4a9f-9884-b9dd1f7d0e01" absoluteBounds="0, 0, 75.5, 24.25" name="TwinSAFE">
+<safetyApplicationLanguageDiagram Crc="2314062795" dslVersion="1.4.0.0" Id="9fc6936a-6627-4a9f-9884-b9dd1f7d0e01" absoluteBounds="0, 0, 75.5, 24.25" name="TwinSAFE">
   <safetyApplicationMoniker name="/" />
   <nestedChildShapes>
     <networkSwimLane Id="997d924e-2dd1-4190-8bf3-e8a4277ed926" absoluteBounds="0, 0, 75.5, 4">
@@ -600,7 +600,7 @@
             </outPortShape>
           </relativeChildShapes>
         </fBAndShape>
-        <userFunctionBlockShape Id="4264f4d6-4416-4955-a083-b2947b976c5b" absoluteBounds="12.375, 19, 3.6645346641540528, 1.62">
+        <userFunctionBlockShape Id="4264f4d6-4416-4955-a083-b2947b976c5b" absoluteBounds="12.375, 19, 3.6645344257354737, 1.62">
           <userFunctionBlockMoniker name="//Network2/UserFunctionBlock1" />
           <relativeChildShapes>
             <inPortShape Id="8f573b87-b33a-4581-ad7e-6c70fe2e9359" absoluteBounds="12.295, 19.475, 0.15, 0.15">
@@ -615,13 +615,13 @@
               <metaInPortMoniker name="//Network2/UserFunctionBlock1/ISegnaleImmediatoBarriera" />
               <relativeChildShapes />
             </inPortShape>
-            <outPortShape Id="ee2f6ad2-4404-4ed4-9a8b-16497df515de" absoluteBounds="15.939534664154053, 19.475, 0.15, 0.15">
+            <outPortShape Id="ee2f6ad2-4404-4ed4-9a8b-16497df515de" absoluteBounds="15.939534425735474, 19.475, 0.15, 0.15">
               <metaOutPortMoniker name="//Network2/UserFunctionBlock1/OStatoImmeidatoBarriera" />
               <relativeChildShapes />
             </outPortShape>
           </relativeChildShapes>
         </userFunctionBlockShape>
-        <userFunctionBlockShape Id="58b4cc2f-493a-45c7-a16c-f9699680db58" absoluteBounds="12.375, 20.625, 3.6645346641540528, 1.62">
+        <userFunctionBlockShape Id="58b4cc2f-493a-45c7-a16c-f9699680db58" absoluteBounds="12.375, 20.625, 3.6645344257354737, 1.62">
           <userFunctionBlockMoniker name="//Network2/UserFunctionBlock11" />
           <relativeChildShapes>
             <inPortShape Id="db8fcffd-b185-40ea-80b2-023fcae20c26" absoluteBounds="12.295, 21.1, 0.15, 0.15">
@@ -636,13 +636,13 @@
               <metaInPortMoniker name="//Network2/UserFunctionBlock11/ISegnaleImmediatoBarriera" />
               <relativeChildShapes />
             </inPortShape>
-            <outPortShape Id="3bb83302-f25a-4a76-9aae-514e9fe46c3e" absoluteBounds="15.939534664154053, 21.1, 0.15, 0.15">
+            <outPortShape Id="3bb83302-f25a-4a76-9aae-514e9fe46c3e" absoluteBounds="15.939534425735474, 21.1, 0.15, 0.15">
               <metaOutPortMoniker name="//Network2/UserFunctionBlock11/OStatoImmeidatoBarriera" />
               <relativeChildShapes />
             </outPortShape>
           </relativeChildShapes>
         </userFunctionBlockShape>
-        <userFunctionBlockShape Id="ca38b4ca-218d-4d94-8b4f-73e67ca9d0a7" absoluteBounds="12.375, 22.25, 3.6645346641540528, 1.62">
+        <userFunctionBlockShape Id="ca38b4ca-218d-4d94-8b4f-73e67ca9d0a7" absoluteBounds="12.375, 22.25, 3.6645344257354737, 1.62">
           <userFunctionBlockMoniker name="//Network2/UserFunctionBlock111" />
           <relativeChildShapes>
             <inPortShape Id="96838ffd-e214-40d3-be6d-0fc1a5936591" absoluteBounds="12.295, 22.725, 0.15, 0.15">
@@ -657,7 +657,7 @@
               <metaInPortMoniker name="//Network2/UserFunctionBlock111/ISegnaleImmediatoBarriera" />
               <relativeChildShapes />
             </inPortShape>
-            <outPortShape Id="ee7a855a-9983-4d5c-9bd0-1f769ab26d59" absoluteBounds="15.939534664154053, 22.725, 0.15, 0.15">
+            <outPortShape Id="ee7a855a-9983-4d5c-9bd0-1f769ab26d59" absoluteBounds="15.939534425735474, 22.725, 0.15, 0.15">
               <metaOutPortMoniker name="//Network2/UserFunctionBlock111/OStatoImmeidatoBarriera" />
               <relativeChildShapes />
             </outPortShape>
@@ -752,7 +752,7 @@
             <inPortShapeMoniker Id="7c687e9d-e622-42d6-b4e1-ad70e5be10ad" />
           </nodes>
         </wiredLinkConnector>
-        <wiredLinkConnector Id="3882b1dd-bd58-4c40-8af0-5a86523c3fab" edgePoints="[(9.675 : 23.065); (10.05 : 23.065); (10.05 : 23.07); (12.295 : 23.07)]" fixedFrom="Caller" fixedTo="Caller" color="0, 204, 0" thickness="0.02" expandedManuallyRouted="false">
+        <wiredLinkConnector Id="3882b1dd-bd58-4c40-8af0-5a86523c3fab" edgePoints="[(9.675 : 23.065); (10.05 : 23.065); (10.05 : 23.07); (12.295 : 23.07)]" fixedFrom="Caller" fixedTo="Caller" color="0, 0, 0" thickness="0.01" expandedManuallyRouted="false">
           <wiredLinkMoniker Id="da919b43-109c-4b5b-a447-58006010edcc" />
           <nodes>
             <outPortShapeMoniker Id="93c4a909-1646-4836-8002-b0e8651159de" />
