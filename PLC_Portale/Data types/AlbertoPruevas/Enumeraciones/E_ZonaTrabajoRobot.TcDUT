@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
+  <DUT Name="E_ZonaTrabajoRobot" Id="{aa64c4af-20a9-4f3c-ba88-e6470250c3ae}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_ZonaTrabajoRobot :
+(
+	Sin_Trabajo_Asignado			 	:= 0,
+	Trabajo_en_todo_el_paletizador 		:= 1,
+	Trabajo_PrimeraMitad 				:= 2,
+	Trabajo_SegundaMitad 				:= 3
+);
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

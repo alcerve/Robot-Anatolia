@@ -273,6 +273,25 @@ FOR CavalletesEstacionesRobot := 1 TO MAXAREAPRESENT DO
 	END_IF	 
 		 
 END_FOR
+FOR Ja := 1 TO 3 DO
+	ZonaTraRobot := E_ZonaTrabajoRobot.Sin_Trabajo_Asignado ;
+	IF ActualPickingListFromHMI[Ja].State <> 0 THEN
+		CASE ja OF
+			1: // trabajo en todo el paletizador
+				ZonaTraRobot := E_ZonaTrabajoRobot.Trabajo_en_todo_el_paletizador ;
+				EXIT ;
+			2: // trabajo en las posiciones 1 al 4
+				ZonaTraRobot :=  E_ZonaTrabajoRobot.Trabajo_PrimeraMitad ;
+				EXIT ;
+			3: // trabajo en las posiciones 5 al 8
+				ZonaTraRobot := E_ZonaTrabajoRobot.Trabajo_SegundaMitad ;
+				EXIT ;
+		END_CASE
+	END_IF
+	
+	
+END_FOR
+
 
 
 
@@ -4756,7 +4775,25 @@ END_IF	  ]]></ST>
       <LineId Id="118048" Count="1" />
       <LineId Id="118061" Count="2" />
       <LineId Id="118041" Count="5" />
-      <LineId Id="118032" Count="1" />
+      <LineId Id="118032" Count="0" />
+      <LineId Id="118982" Count="0" />
+      <LineId Id="119001" Count="0" />
+      <LineId Id="118985" Count="1" />
+      <LineId Id="118988" Count="0" />
+      <LineId Id="118992" Count="0" />
+      <LineId Id="118995" Count="0" />
+      <LineId Id="118990" Count="0" />
+      <LineId Id="118993" Count="0" />
+      <LineId Id="118996" Count="0" />
+      <LineId Id="118991" Count="0" />
+      <LineId Id="118994" Count="0" />
+      <LineId Id="118997" Count="0" />
+      <LineId Id="118989" Count="0" />
+      <LineId Id="118987" Count="0" />
+      <LineId Id="119000" Count="0" />
+      <LineId Id="118983" Count="1" />
+      <LineId Id="118981" Count="0" />
+      <LineId Id="118033" Count="0" />
       <LineId Id="118031" Count="0" />
       <LineId Id="115847" Count="0" />
       <LineId Id="115846" Count="0" />

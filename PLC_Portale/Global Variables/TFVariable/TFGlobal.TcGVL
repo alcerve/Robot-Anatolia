@@ -276,7 +276,9 @@ VAR_GLOBAL
 	CaballeteEntrayectoria					: UINT;
 	DebugDepLastra_25_						: UINT;
 	
-	PiezaCogida: BOOL;
+	PiezaCogida								: BOOL;
+	Ja										: UINT;
+	ZonaTraRobot							:E_ZonaTrabajoRobot ;
 END_VAR
 
 VAR_GLOBAL PERSISTENT
@@ -474,6 +476,9 @@ VAR_GLOBAL PERSISTENT
 	FormacionesCalculadas								: BOOL;
 	FormacionPikingCalculada							: BOOL ;
 	HabilitapikingPruevas								: BOOL;
+	HabilitacionPetEntradaNueva							: BOOL ;
+	Array_PeticionIngreso								: ARRAY [1..2] OF Es_PeticionIngreseo ;
+	
 END_VAR
 
 
