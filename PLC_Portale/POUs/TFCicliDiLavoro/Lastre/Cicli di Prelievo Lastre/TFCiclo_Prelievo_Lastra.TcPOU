@@ -428,7 +428,26 @@ IF NOT InterrompiCiclo THEN
 						STEPDone := FALSE;
 					END_IF
 				END_IF	
-	
+			53 :
+				IF Programma_Z[Z_PosStartLentaPrelievoLastra].Stato = INTERROTTO OR
+					Programma_Y[Y_PosStartLentaPrelievoLastra].Stato = INTERROTTO OR
+					Programma_J[J_PosFuoriIngombro].Stato = INTERROTTO OR
+					Programma_X[X_PosStartLentaPrelievoLastra].Stato = INTERROTTO THEN
+						Ciclo^.Passo := 53;									
+				ELSE
+					IF Programma_X[X_PosStartLentaPrelievoLastra].Stato 	= TERMINATO AND
+						Programma_Y[Y_PosStartLentaPrelievoLastra].Stato	= TERMINATO AND
+						Programma_J[J_PosPrelievoLastra].Stato 				= TERMINATO AND
+						(Programma_Z[Z_PosStartLentaPrelievoLastra].Stato = TERMINATO OR 
+						(Modules^.AX_Z.Ax^.Status.ActPosition <= Programma_Z[Z_PosStartLentaPrelievoLastra].Quota_Destinazione + 10)) THEN
+							Ciclo^.Passo := 91;
+							STEPDone := TRUE;
+					END_IF	
+				END_IF
+
+			
+			
+			
 			(* Case 91 -  Attesa completamento dei comandi *)
 			91: 
 				IF TFStateCodeGet(Modules^.Pinza.State) = StateERROR THEN //Modulo pinza in errore
@@ -1281,6 +1300,7 @@ IF NOT InterrompiCiclo THEN
 					Ciclo^.Passo := 50;
 				ELSIF Programma_Y[Y_PosStartLentaPrelievoLastra].Stato = TERMINATO AND
 					Programma_J[J_PosStartApproccioPrelLastra].Stato = TERMINATO THEN
+					
 						IF StepInto THEN
 							Programma_Z[Z_PosStartLentaPrelievoLastra].Stato 			:= DA_ESEGUIRE;
 							Programma_Z[Z_PosStartLentaPrelievoLastra].InterpolaAsse 	:= NO_INTERPOLAZIONE_ASSE;
@@ -1301,6 +1321,18 @@ IF NOT InterrompiCiclo THEN
 					IF Programma_Y[Y_PosStartLentaPrelievoLastra].Stato	= TERMINATO AND
 						Programma_J[J_PosStartApproccioPrelLastra].Stato = TERMINATO AND
 						Programma_Z[Z_PosStartLentaPrelievoLastra].Stato = TERMINATO THEN
+						
+						//modificadoHoy
+					IF NOT ReqStartAspirazione AND AttivazioneVuotoDistanza THEN
+						//IF Modules^.Pinza.OUT.DistanzaMedia <= 100 THEN
+							ReqStartAspirazione := TRUE;
+							TFParametersArrayClear(ADR(ParametersArray));
+							ParametersArray.Parameters[0] := BOOL_TO_STRING(NOT PrelievoPezzoOrizzontale);// prelievo orizzontale
+							ParametersArray.Parameters[1] := BOOL_TO_STRING(FALSE);//no falde
+							TFCommandSend(CmdPRELOAD,ParametersArray,Modules^.Pinza.Cmd);//LANCIO COMANDO ASPIRAZIONE PINZA
+						//END_IF
+					END_IF
+						
 							STEPDone := TRUE;
 							IF StepInto THEN
 								Programma_Z[Z_PosPrelievoInLentaLastra].Stato 			:= DA_ESEGUIRE;
@@ -1610,7 +1642,10 @@ END_IF]]></ST>
       <LineId Id="385" Count="0" />
       <LineId Id="88" Count="8" />
       <LineId Id="387" Count="0" />
-      <LineId Id="97" Count="283" />
+      <LineId Id="97" Count="166" />
+      <LineId Id="530" Count="14" />
+      <LineId Id="526" Count="3" />
+      <LineId Id="264" Count="116" />
       <LineId Id="1" Count="0" />
     </LineIds>
     <LineIds Name="TFCiclo_Prelievo_Lastra.Verticale">
@@ -1872,7 +1907,13 @@ END_IF]]></ST>
       <LineId Id="1112" Count="0" />
       <LineId Id="831" Count="6" />
       <LineId Id="1098" Count="0" />
-      <LineId Id="838" Count="147" />
+      <LineId Id="838" Count="13" />
+      <LineId Id="2211" Count="0" />
+      <LineId Id="852" Count="19" />
+      <LineId Id="2220" Count="0" />
+      <LineId Id="2223" Count="8" />
+      <LineId Id="2221" Count="1" />
+      <LineId Id="872" Count="113" />
       <LineId Id="1101" Count="0" />
       <LineId Id="986" Count="9" />
       <LineId Id="1209" Count="0" />

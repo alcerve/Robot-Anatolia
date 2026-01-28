@@ -65,7 +65,7 @@ ELSIF PH_Presenza AND PHPostazioniDOWNTrig[WorkAreaNumber] THEN
 END_IF
 
 IF NOT PH_Presenza  THEN 
-	IF WorkAreaNumber = NumPostazioneDeposito THEN
+	IF WorkAreaNumber = NumPostazioneDeposito OR HMI_WorkAreaDataPicking[WorkAreaNumber].Destinazione  THEN
 	//Modificacion borrar datos piking Al sacar el soporte
 	MEMSET(destAddr := ADR(HMi_DimensionesPiezasWorkAreaDeposito),fillByte := 0 , n := SIZEOF(HMi_DimensionesPiezasWorkAreaDeposito));
 	END_IF

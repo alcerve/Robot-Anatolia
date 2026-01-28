@@ -71,7 +71,7 @@ IF Traiettoria^.PassModeGlobalEnable AND AbilitazionePassModeGlobale THEN (* Abi
 			(* Valuta il Pass Mode Per L'asse Y *)
 			IF Traiettoria^.PassModePoint_Y_Enable[1] THEN
 				IF Pinza_InIngombroColonne_Attuale THEN
-					OffsetPassModeY_Appoggio := 80;
+					OffsetPassModeY_Appoggio := 100;
 				ELSE
 					OffsetPassModeY_Appoggio := OffsetPassMode.Y;
 				END_IF

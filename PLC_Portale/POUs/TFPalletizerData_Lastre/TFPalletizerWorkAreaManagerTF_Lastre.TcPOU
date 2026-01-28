@@ -1929,7 +1929,7 @@ ELSIF WorkareaState^[Mission^.PPick].Supporto.Tipologia = e_Tipo_Pallet.CAVALLET
 						HMI_NumeroPezziPresentiCavallete[Mission^.PPick].HMI_NumeroPezziPresentiPostazione_A_Cavaleto , 
 							Piezas_Ladob := HMI_NumeroPezziPresentiCavallete[Mission^.PPick].HMI_NumeroPezziPresentiPostazione_B_Cavaleto ,
 								Recoger := TRUE ,dejar := FALSE ,GestionLadoTrabajo := WorkareaState^[Mission^.PPick].Supporto.TipoTrabajoLado_Cavallete ,
-									GestionDescargaCaballete := ADR(GestionDescargaCaballete) 	);
+									GestionDescargaCaballete := ADR(GestionDescargaCaballete[Mission^.PPick]) 	);
 	LatoPrelievo := AguloDeRecogida ;
 	IF FALSE THEN 
 			IF FormaturaAFRAMERT[WorkAreaState^[Mission^.PPlace].F].PElement[WorkAreaState^[Mission^.PPick].P-1].J > 90 THEN

@@ -166,6 +166,12 @@
     <Compile Include="Data types\AlbertoPruevas\Funciones\FunLadoTrabajoCaballete.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Data types\AlbertoPruevas\Funciones\FunLadoTrabajoCaballete_1.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Data types\AlbertoPruevas\Funciones\FunLadoTrabajoCaballete_2.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Data types\AlbertoPruevas\Funciones\Fun_NumeroPiezasLadoCaballete.TcPOU">
       <SubType>Code</SubType>
     </Compile>

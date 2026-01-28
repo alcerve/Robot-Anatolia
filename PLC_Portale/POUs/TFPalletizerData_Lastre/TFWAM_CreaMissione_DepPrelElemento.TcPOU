@@ -955,8 +955,13 @@ CASE VERSO_PALLETTIZZATORE OF
 				(************************************************ QUOTE APPROCCIO ************************************************)
 				(*****************************************************************************************************************)										
 					Quota_ApproccioDestX	:= Quota_DestX;				(* Quota di deposito X *)
-														
-					Quota_ApproccioDestY 	:= Quota_DestY; 			(* Quota di deposito Y *)
+					IF 	NOT Temp_Bool[20] THEN 
+						Quota_ApproccioDestY 	:= Quota_DestY  + 30; 			(* Quota di deposito Y *)
+						ELSE 
+						Quota_ApproccioDestY 	:= Quota_DestY; 			(* Quota di deposito Y *)
+					END_IF
+								
+					
 											
 					Quota_ApproccioDestZ 	:= Quota_DestZ; 			(* Quota di deposito Z *)
 										
@@ -1785,7 +1790,11 @@ END_CASE
       <LineId Id="1244" Count="0" />
       <LineId Id="2990" Count="0" />
       <LineId Id="2989" Count="0" />
-      <LineId Id="1245" Count="49" />
+      <LineId Id="1245" Count="32" />
+      <LineId Id="3249" Count="0" />
+      <LineId Id="3247" Count="1" />
+      <LineId Id="3245" Count="1" />
+      <LineId Id="1278" Count="16" />
       <LineId Id="3162" Count="0" />
       <LineId Id="3159" Count="0" />
       <LineId Id="1295" Count="4" />

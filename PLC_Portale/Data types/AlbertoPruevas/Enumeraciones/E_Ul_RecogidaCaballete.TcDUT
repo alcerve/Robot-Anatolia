@@ -6,7 +6,10 @@ TYPE E_Ul_RecogidaCaballete :
 (
 	Primera_Pieza   := 0,
 	LadoAMayor		:= 1,
-	LadoBMayor		:= 2
+	LadoBMayor		:= 2 ,
+	TrabajoLadoA    := 3 ,
+	TrabajoLadoB    := 4 ,
+	Sinasignar		:= 5 
 );
 END_TYPE
 
