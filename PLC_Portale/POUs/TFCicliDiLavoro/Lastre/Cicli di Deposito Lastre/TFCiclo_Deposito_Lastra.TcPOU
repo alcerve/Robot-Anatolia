@@ -514,14 +514,15 @@ IF NOT InterrompiCiclo THEN
 						Programma_Z[Z_PosFuoriIngombroCaricoLastra].Stato 	= INTERROTTO OR 
 						Programma_J[J_PosSfogliatura].Stato 				= INTERROTTO OR
 						Programma_X[X_PosStartLentaDepositoLastra].Stato 	= INTERROTTO AND NOT MultiplesCavalletesReceta OR 
-						Programma_X[X_PosGiroPiezaTraCavallete].Stato 	= INTERROTTO AND MultiplesCavalletesReceta	 THEN
+						(Programma_X[X_PosGiroPiezaTraCavallete].Stato 	= INTERROTTO OR Programma_X[X_PosStartLentaDepositoLastra].Stato 	= INTERROTTO  )AND MultiplesCavalletesReceta	 THEN
 						Ciclo^.Passo := 62;
 					ELSE	
 						IF Programma_Y[Y_PosgiroPieza].Stato =  TERMINATO 	
 								AND	Programma_Z[Z_PosFuoriIngombroCaricoLastra].Stato = TERMINATO 
 									AND	Programma_J[J_PosSfogliatura].Stato = TERMINATO
-									AND Programma_X[X_PosStartLentaDepositoLastra].Stato =TERMINATO AND NOT MultiplesCavalletesReceta OR 	
-										Programma_X[X_PosGiroPiezaTraCavallete].Stato =TERMINATO AND  MultiplesCavalletesReceta	THEN
+									AND ((Programma_X[X_PosStartLentaDepositoLastra].Stato =TERMINATO AND NOT MultiplesCavalletesReceta) OR 	
+										(Programma_X[X_PosGiroPiezaTraCavallete].Stato =TERMINATO  OR Programma_X[X_PosStartLentaDepositoLastra].Stato =TERMINATO 
+																																AND  MultiplesCavalletesReceta))	THEN
 							Programma_J[J_PosFuoriIngombro].Stato 						:= DA_ESEGUIRE;
 							Programma_J[J_PosFuoriIngombro].InterpolaAsse 				:= INTERPOLAZIONE_ASSE;
 							ProgrammaToModule_J		 									:= Programma_J[J_PosFuoriIngombro];
@@ -541,8 +542,8 @@ IF NOT InterrompiCiclo THEN
 						IF Programma_Y[Y_PosgiroPieza].Stato =  TERMINATO 	
 								AND	Programma_Z[Z_PosFuoriIngombroCaricoLastra].Stato = TERMINATO 
 									AND	Programma_J[J_PosFuoriIngombro].Stato = TERMINATO
-									AND (Programma_X[X_PosStartLentaDepositoLastra].Stato =TERMINATO AND NOT MultiplesCavalletesReceta) OR
-									(Programma_X[X_PosGiroPiezaTraCavallete].Stato = TERMINATO AND  MultiplesCavalletesReceta )	THEN
+									AND ((Programma_X[X_PosStartLentaDepositoLastra].Stato =TERMINATO AND NOT MultiplesCavalletesReceta) OR
+									((Programma_X[X_PosGiroPiezaTraCavallete].Stato = TERMINATO OR Programma_X[X_PosStartLentaDepositoLastra].Stato =TERMINATO ) AND  MultiplesCavalletesReceta ))	THEN
 						(*
 						//********************************************************************++
 						Programma_Y[Y_PosPasillo0grados].Stato 				:= NON_ESEGUITO;
@@ -561,7 +562,7 @@ IF NOT InterrompiCiclo THEN
 					END_IF	
 			64 :
 				 IF Programma_X[X_PosStartLentaDepositoLastra].Stato = INTERROTTO AND NOT MultiplesCavalletesReceta OR
-					Programma_X[X_PosGiroPiezaTraCavallete].Stato = INTERROTTO AND  MultiplesCavalletesReceta OR 
+					((Programma_X[X_PosGiroPiezaTraCavallete].Stato = INTERROTTO OR Programma_X[X_PosStartLentaDepositoLastra].Stato = INTERROTTO) AND  MultiplesCavalletesReceta) OR 
 					Programma_Y[Y_PosFuoriIngombroCaricoLastra].Stato = INTERROTTO OR
 					Programma_Z[Z_PosFuoriIngombroCaricoLastra].Stato = INTERROTTO OR 
 					Programma_J[J_PosFuoriIngombro].Stato = INTERROTTO THEN
@@ -571,7 +572,7 @@ IF NOT InterrompiCiclo THEN
 							Programma_Z[Z_PosFuoriIngombroCaricoLastra].Stato = TERMINATO AND
 							Programma_J[J_PosFuoriIngombro].Stato = TERMINATO AND 
 									((Programma_X[X_PosStartLentaDepositoLastra].Stato =TERMINATO AND NOT MultiplesCavalletesReceta) OR
-									(Programma_X[X_PosGiroPiezaTraCavallete].Stato = TERMINATO AND  MultiplesCavalletesReceta ) )AND  Temp_Bool[69] AND  Temp_Bool[70]	THEN
+									(Programma_X[X_PosGiroPiezaTraCavallete].Stato = TERMINATO or Programma_X[X_PosStartLentaDepositoLastra].Stato =TERMINATO AND  MultiplesCavalletesReceta ) )AND  Temp_Bool[69] AND  Temp_Bool[70]	THEN
 							Programma_X[X_PosStartLentaDepositoLastra].Stato 			:= DA_ESEGUIRE;
 							Programma_X[X_PosStartLentaDepositoLastra].InterpolaAsse 	:= NO_INTERPOLAZIONE_ASSE;
 							ProgrammaToModule_X 										:= Programma_X[X_PosStartLentaDepositoLastra];
@@ -1372,6 +1373,7 @@ END_IF]]></ST>
       <LineId Id="2832" Count="0" />
       <LineId Id="2730" Count="5" />
       <LineId Id="2833" Count="0" />
+      <LineId Id="3626" Count="0" />
       <LineId Id="2744" Count="1" />
       <LineId Id="2738" Count="5" />
       <LineId Id="2725" Count="0" />

@@ -121,6 +121,9 @@
     <Compile Include="Data types\AlbertoPruevas\Enumeraciones\E_ZonaTrabajoRobot.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Data types\AlbertoPruevas\Estructuras\En_TipoCogerLastra.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Data types\AlbertoPruevas\Estructuras\Es_FormacionCaballete\EstructuraCaballetePiking\ES_DatosPosCaballete.TcDUT">
       <SubType>Code</SubType>
     </Compile>

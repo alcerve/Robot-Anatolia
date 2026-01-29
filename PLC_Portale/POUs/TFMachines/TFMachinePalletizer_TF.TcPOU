@@ -225,6 +225,7 @@ VAR
 	OkEstacionFinPiking: BOOL;
 	CavalletesEstacionesRobot: INT;
 	PruCiclo: BOOL;
+	CotaPosyGiroPieza: LREAL;
 END_VAR
 
 ]]></Declaration>
@@ -3870,6 +3871,13 @@ IF WorkFlow[NumeroWF].Enable THEN
 				TFProgramma_Ciclo_Lastra.Quota_PasilloCavallete0GradosY             := CoordenadaPasillo0_Y ;
 				TFProgramma_Ciclo_Lastra.Quota_PasilloCavallete1800GradosY          := CoordenadaPasillo180_Y ;
 				
+				IF Status_TF.Pinza.AspirazioneDX.Active THEN 
+					CotaPosyGiroPieza := WorkSpace^.Y / 2 + 900;
+				ELSE
+					CotaPosyGiroPieza := WorkSpace^.Y / 2 + 200;	
+				END_IF
+				TFProgramma_Ciclo_Lastra.Quota_Posicion_Giro_Pinza					:= CotaPosyGiroPieza;
+				
 				(*Z*)
 				TFProgramma_Ciclo_Lastra.Quota_StartLenta_Prelievo_Lastra_Z 		:= MAX(Traiettoria^.PuntoDiApproccioStartPoint.Z,AxisPar_Z.MinPosition+1);
 				TFProgramma_Ciclo_Lastra.Quota_Prelievo_Lastra_Z 					:= MAX(Traiettoria^.StartPoint.Z,AxisPar_Z.MinPosition+1);
@@ -4183,7 +4191,13 @@ IF WorkFlow[NumeroWF].Enable THEN
 				TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_Y 					:= QuotaFuoriIngombro_Y_ConCARICO;//DEVE ESSERE GUALE A QUELLE DEL CORRIDOIO
 				TFProgramma_Ciclo_Lastra.Quota_PasilloCavallete0GradosY             := CoordenadaPasillo0_Y ;
 				TFProgramma_Ciclo_Lastra.Quota_PasilloCavallete1800GradosY          := CoordenadaPasillo180_Y ;
-				TFProgramma_Ciclo_Lastra.Quota_Posicion_Giro_Pinza					:= WorkSpace^.Y / 2 + 900;
+				IF Status_TF.Pinza.AspirazioneDX.Active THEN 
+					CotaPosyGiroPieza := WorkSpace^.Y / 2 + 900;
+				ELSE
+					CotaPosyGiroPieza := WorkSpace^.Y / 2 + 200;	
+				END_IF
+				TFProgramma_Ciclo_Lastra.Quota_Posicion_Giro_Pinza					:= CotaPosyGiroPieza;
+				//TFProgramma_Ciclo_Lastra.Quota_Posicion_Giro_Pinza					:= WorkSpace^.Y / 2 + 900;
 			
 				(*Z*)
 				TFProgramma_Ciclo_Lastra.Quota_StartLenta_Prelievo_Lastra_Z 		:= MAX(Traiettoria^.PuntoDiApproccioStartPoint.Z,AxisPar_Z.MinPosition+1);
@@ -4970,6 +4984,9 @@ END_IF	  ]]></ST>
       <LineId Id="166" Count="0" />
       <LineId Id="36" Count="6" />
       <LineId Id="196" Count="1" />
+      <LineId Id="209" Count="0" />
+      <LineId Id="211" Count="4" />
+      <LineId Id="210" Count="0" />
       <LineId Id="43" Count="4" />
       <LineId Id="49" Count="0" />
       <LineId Id="203" Count="0" />
@@ -5005,6 +5022,11 @@ END_IF	  ]]></ST>
       <LineId Id="287" Count="0" />
       <LineId Id="165" Count="8" />
       <LineId Id="276" Count="0" />
+      <LineId Id="297" Count="0" />
+      <LineId Id="299" Count="0" />
+      <LineId Id="301" Count="1" />
+      <LineId Id="300" Count="0" />
+      <LineId Id="298" Count="0" />
       <LineId Id="288" Count="0" />
       <LineId Id="277" Count="0" />
       <LineId Id="174" Count="4" />
