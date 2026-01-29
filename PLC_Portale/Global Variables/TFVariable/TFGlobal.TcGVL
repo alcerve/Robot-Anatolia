@@ -279,6 +279,7 @@ VAR_GLOBAL
 	PiezaCogida								: BOOL;
 	Ja										: UINT;
 	ZonaTraRobot							:E_ZonaTrabajoRobot ;
+	CalFueraIngombroCal: INT;
 END_VAR
 
 VAR_GLOBAL PERSISTENT
@@ -364,6 +365,7 @@ VAR_GLOBAL PERSISTENT
 	(* Offset sicurezza movimenti *)
 	OffsetSicurezzaAnticipoMovimenti	: Offset_Sicurezza_Anticipo_Movimenti;
 	OffsetSicurezza					 	: OffsetSicurezzaIngombro;
+	
 	OffsetPrelieviLenti				 	: Offset_Prelievi_Lenti;
 	OffsetPassMode						: Offset_Pass_Mode;
 	OffsetCadutaFalda				 	: REAL := 200;
@@ -481,9 +483,17 @@ VAR_GLOBAL PERSISTENT
 	HabilitacionPetEntradaNueva							: BOOL ;
 	Array_PeticionIngreso								: ARRAY [1..2] OF Es_PeticionIngreseo ;
 	
+	CicloTrabajoCogerPieza 								: Stato_Ciclo_Lavoro ;
+	CicloTrabajoDepositarPiezaOrizontal 					: Stato_Ciclo_Lavoro ;
+	CicloTrabajoDepositarPiezaVertical	 					: Stato_Ciclo_Lavoro ;
+	
+	ErrorPinza: INT;
 END_VAR
 
 
-]]></Declaration>
+
+VAR_GLOBAL RETAIN
+	
+END_VAR]]></Declaration>
   </GVL>
 </TcPlcObject>

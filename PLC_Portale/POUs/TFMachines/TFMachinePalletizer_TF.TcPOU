@@ -3922,6 +3922,7 @@ IF WorkFlow[NumeroWF].Enable THEN
 			END_IF
 
 			TFCiclo_Prelievo_Lastra.Ciclo									:= ADR(Ciclo_Prelievo_Lastra);
+			TFCiclo_Prelievo_Lastra.Ciclo									:= ADR(CicloTrabajoCogerPieza);
 			TFCiclo_Prelievo_Lastra.Programma								:= ADR(TFProgramma_Ciclo_Lastra);
 			TFCiclo_Prelievo_Lastra.Modules	 								:= Modules;
 			TFCiclo_Prelievo_Lastra.StartInterpolazioneAssi 				:= ADR(STARTInterpolazioneASSI^);
@@ -4163,7 +4164,7 @@ IF WorkFlow[NumeroWF].Enable THEN
 				TFPalletizerIsModuleError(Modules) THEN
 				TFWorkFlowCase(ADR(WorkFlow[NumeroWF]),100,WorkflowCase_JMP);
 			ELSE
-
+				
 				TFProgramma_Ciclo_Lastra.X_Par := ParametriProgramma_X_CicloLastra;
 				TFProgramma_Ciclo_Lastra.Y_Par := ParametriProgramma_Y_CicloLastra;
 				TFProgramma_Ciclo_Lastra.Z_Par := ParametriProgramma_Z_CicloLastra;
@@ -4241,7 +4242,7 @@ IF WorkFlow[NumeroWF].Enable THEN
 			END_IF
 			
 			EseguitoAllinementoPezziDeposito := FALSE;//Azzeramento per dare la possibilità di allineare le lastre in fase di distacco aspirazione in manuale
-			
+			TFCiclo_Prelievo_Lastra.Ciclo := ADR(CicloTrabajoDepositarPiezaOrizontal) ;
 			TFCiclo_Deposito_Lastra.Ciclo					:= ADR(Ciclo_Deposito_Lastra);
 			TFCiclo_Deposito_Lastra.Programma				:= ADR(TFProgramma_Ciclo_Lastra);
 			TFCiclo_Deposito_Lastra.ModuleAX_X 				:= ADR(Modules^.AX_X);
@@ -5001,7 +5002,9 @@ END_IF	  ]]></ST>
       <LineId Id="193" Count="0" />
       <LineId Id="66" Count="14" />
       <LineId Id="165" Count="0" />
-      <LineId Id="152" Count="2" />
+      <LineId Id="152" Count="0" />
+      <LineId Id="216" Count="0" />
+      <LineId Id="153" Count="1" />
       <LineId Id="159" Count="5" />
       <LineId Id="94" Count="0" />
       <LineId Id="195" Count="0" />

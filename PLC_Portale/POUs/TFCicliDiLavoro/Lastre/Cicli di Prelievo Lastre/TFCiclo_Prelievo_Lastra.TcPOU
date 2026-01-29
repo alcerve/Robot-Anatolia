@@ -55,9 +55,11 @@ END_VAR
     <Implementation>
       <ST><![CDATA[//Decido qualce ciclo eseguire
 IF Mission^.JPick >= 87 AND Mission^.JPick <= 93 AND  WorkAreaState[PosRobot].Supporto.Tipologia <> CAVALLETTO THEN//Se il deposito è a 90 gradi... quindi in orizzontale
+	
 	Orizzontale();
 	ProgramaCocerPieza := En_TipoCogerLastra.CogerPiezaHorizontal ;
 ELSE//Se ho deposito in verticale...
+	
 	Verticale();
 	ProgramaCocerPieza := En_TipoCogerLastra.CogerPiezaVertical ;
 END_IF]]></ST>
@@ -80,7 +82,12 @@ PinzaVerticale := Modules^.AX_J.Ax^.Status.ActPosition > 95 OR Modules^.AX_J.Ax^
 PinzaInPresa   := Modules^.Pinza.StatoPinza.ElementoPrelevato OR  
 					Modules^.Pinza.StatoPinza.LatoDxPiastrellaInPresa OR
 					Modules^.Pinza.StatoPinza.LatoSxPiastrellaInPresa;
-
+IF   Ciclo^.Passo <> 1000  AND NOT  MachinePalletizer_TF.OUT.StartTilter AND MachinePalletizer_TF.IN.Mode.Auto THEN
+ 	ciclo^.PassoDopoInterruzzione := Ciclo^.Passo ;
+		
+ELSE
+	ciclo^.PassoDopoInterruzzione := 0 ;
+END_IF
 IF NOT InterrompiCiclo THEN
 	IF Ciclo^.Stato = TERMINATO OR Ciclo^.Stato = ANNULLATO THEN
 		Ciclo^.Passo 	:= 0;
@@ -639,6 +646,12 @@ Temp_Bool[25] := TFTimerDone(ADR(ReControlPiezaCogida));
 PinzaVerticale 	:= Modules^.AX_J.Ax^.Status.ActPosition > 95 OR Modules^.AX_J.Ax^.Status.ActPosition < 85;
 PinzaInPresa	:= Modules^.Pinza.StatoPinza.LatoDxPiastrellaInPresa AND Modules^.Pinza.StatoPinza.LatoSxPiastrellaInPresa;
 
+IF   Ciclo^.Passo <> 1000  AND NOT  MachinePalletizer_TF.OUT.StartTilter AND MachinePalletizer_TF.IN.Mode.Auto THEN
+ 	ciclo^.PassoDopoInterruzzione := Ciclo^.Passo ;
+		
+ELSE
+	ciclo^.PassoDopoInterruzzione := 0 ;
+END_IF
 
 IF NOT InterrompiCiclo THEN
 	IF Ciclo^.Stato = TERMINATO OR Ciclo^.Stato = ANNULLATO THEN
@@ -1648,15 +1661,20 @@ END_IF]]></ST>
     <LineIds Name="TFCiclo_Prelievo_Lastra">
       <LineId Id="1438" Count="0" />
       <LineId Id="2" Count="0" />
+      <LineId Id="1542" Count="0" />
       <LineId Id="1437" Count="0" />
       <LineId Id="1489" Count="0" />
       <LineId Id="1433" Count="0" />
+      <LineId Id="1543" Count="0" />
       <LineId Id="1439" Count="0" />
       <LineId Id="1491" Count="0" />
       <LineId Id="1432" Count="0" />
     </LineIds>
     <LineIds Name="TFCiclo_Prelievo_Lastra.Orizzontale">
-      <LineId Id="2" Count="39" />
+      <LineId Id="2" Count="15" />
+      <LineId Id="552" Count="4" />
+      <LineId Id="551" Count="0" />
+      <LineId Id="19" Count="22" />
       <LineId Id="393" Count="0" />
       <LineId Id="42" Count="7" />
       <LineId Id="388" Count="0" />
@@ -1775,6 +1793,9 @@ END_IF]]></ST>
       <LineId Id="625" Count="0" />
       <LineId Id="1206" Count="0" />
       <LineId Id="626" Count="1" />
+      <LineId Id="2335" Count="1" />
+      <LineId Id="2340" Count="0" />
+      <LineId Id="2337" Count="2" />
       <LineId Id="1210" Count="0" />
       <LineId Id="628" Count="13" />
       <LineId Id="1623" Count="0" />

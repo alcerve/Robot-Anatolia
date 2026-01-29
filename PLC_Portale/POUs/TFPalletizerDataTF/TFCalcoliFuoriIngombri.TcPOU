@@ -367,6 +367,7 @@ CASE WorkAreaManager^.State OF
 			QuotaFuoriIngombro_Z_AVUOTO 			:= 0;
 			
 			CalcoloFuriIngombroVerticale();
+			CalFueraIngombroCal := 1;
 			QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE 	:= MAX(AltezzaDiIngombroArea_CCENTRALE,AltezzaDiIngombroIngombri_CCENTRALE,AltezzaDiIngombroPuntiPrelievo) + IngombroMaxZ_Neg;
 			QuotaFuoriIngombro_Z_AVUOTO_CESTERNO 	:= MAX(AltezzaDiIngombroArea_CESTERNO,AltezzaDiIngombroIngombri_CCENTRALE,AltezzaDiIngombroPuntiPrelievo) + IngombroMaxZ_Neg;
 			QuotaFuoriIngombro_Z_AVUOTO_CINTERNO 	:= MAX(AltezzaDiIngombroArea_CINTERNO,AltezzaDiIngombroIngombri_CCENTRALE,AltezzaDiIngombroPuntiPrelievo) +IngombroMaxZ_Neg;
@@ -379,10 +380,17 @@ CASE WorkAreaManager^.State OF
 		END_IF //riferito all'IF dello stato della missione	
 		
 		QuotaFuoriIngombro_Z_AVUOTO := MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO)(*+OffsetSicurezza.Z.Avuoto*);
+		
+		OffsetSicurezza.Z_nueva.Carico := MAX(100,MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO));
+		 
+		IF OffsetSicurezza.Z_nueva.Carico < WorkSpace^.Z THEN 
+			OffsetSicurezza.z_Offseet_Cal.Carico := ((WorkSpace^.Z - OffsetSicurezza.Z_nueva.Carico)/2);
+		END_IF
+		
 		 IF WorkAreaState^[PosRobot].Supporto.Tipologia = BUNDLE OR WorkAreaState^[PosRobot].Supporto.Tipologia = CAVALLETTO THEN
 			 QuotaFuoriIngombro_Z_ConPEZZO := MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO)+ 10;
 			 ELSE
-			QuotaFuoriIngombro_Z_ConPEZZO := MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO)+OffsetSicurezza.Z.Carico;	 
+			QuotaFuoriIngombro_Z_ConPEZZO := MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO)+ OffsetSicurezza.z_Offseet_Cal.Carico;	 
 		 END_IF
 		
 		
@@ -673,6 +681,8 @@ CASE WorkAreaManager^.State OF
 			FuoriIngombroYNecessario := NOT AsseYInFinestraDiPrelievo;
 			QuotaFuoriIngombro_Y_Calcolata := 0;
 			//Valuto le postazioni in base al loro ordinamento
+			
+			ErrorPinza := 0 ;
 			CASE ORDINE_DISPOSIZIONE_POSTAZIONI OF
 				
 				CRESCENTE:
@@ -811,6 +821,7 @@ CASE WorkAreaManager^.State OF
 												QuotaFuoriIngombro_Y_AVUOTO 	:= QuotaFuoriIngombro_Y_Calcolata;
 												QuotaFuoriIngombro_Y_ConCARICO 	:= QuotaFuoriIngombro_Y_Calcolata;
 											ELSE
+												ErrorPinza := 2 ;
 												Errore := ErrPOSIZIONE_PINZA_ANOMALA;//Err Posizione 
 											END_IF 		
 									END_FOR 
@@ -862,6 +873,7 @@ CASE WorkAreaManager^.State OF
 			QuotaFuoriIngombro_Z_AVUOTO 			:= 0;
 
 			CalcoloFuriIngombroVerticale();
+			CalFueraIngombroCal := 2;
 			QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE := MAX(AltezzaDiIngombroArea_CCENTRALE,AltezzaDiIngombroIngombri_CCENTRALE,AltezzaDiIngombroPuntiPrelievo) + IngombroMaxZ_Neg;
 			QuotaFuoriIngombro_Z_AVUOTO_CESTERNO := MAX(AltezzaDiIngombroArea_CESTERNO,AltezzaDiIngombroIngombri_CCENTRALE,AltezzaDiIngombroPuntiPrelievo) + IngombroMaxZ_Neg;
 			QuotaFuoriIngombro_Z_AVUOTO_CINTERNO := MAX(AltezzaDiIngombroArea_CINTERNO,AltezzaDiIngombroIngombri_CCENTRALE,AltezzaDiIngombroPuntiPrelievo) +IngombroMaxZ_Neg;
@@ -890,12 +902,18 @@ CASE WorkAreaManager^.State OF
 		END_IF
 		
 		QuotaFuoriIngombro_Z_AVUOTO 	:= MAX(100,MAX(ModuleAX_Z^.Ax^.Status.ActPosition,(MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO)(*+OffsetSicurezza.Z.Avuoto*)))); //MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO)+OffsetSicurezza.Z.Avuoto;
+		OffsetSicurezza.Z_nueva.Carico := MAX(100,MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO));
+		 
+		IF OffsetSicurezza.Z_nueva.Carico < WorkSpace^.Z THEN 
+			OffsetSicurezza.z_Offseet_Cal.Carico := ((WorkSpace^.Z - OffsetSicurezza.Z_nueva.Carico)/2);
+		END_IF
 		
+		 
 		
 		IF WorkAreaState^[PosRobot].Supporto.Tipologia = BUNDLE OR WorkAreaState^[PosRobot].Supporto.Tipologia = CAVALLETTO THEN
 			 QuotaFuoriIngombro_Z_ConPEZZO 	:= MAX(100,MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO) +10);
 			 ELSE
-			QuotaFuoriIngombro_Z_ConPEZZO 	:= MAX(100,MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO) +OffsetSicurezza.Z.Carico);
+			QuotaFuoriIngombro_Z_ConPEZZO 	:= MAX(100,MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO) +OffsetSicurezza.z_Offseet_Cal.Carico);
 		 END_IF
 		
 		
@@ -1137,6 +1155,8 @@ CASE WorkAreaManager^.State OF
 												QuotaFuoriIngombro_Y_AVUOTO 	:= QuotaFuoriIngombro_Y_Calcolata;
 												QuotaFuoriIngombro_Y_ConCARICO 	:= QuotaFuoriIngombro_Y_Calcolata;
 											ELSE
+												ErrorPinza := 1 ;
+												
 												Errore := ErrPOSIZIONE_PINZA_ANOMALA;//Err Posizione Pinza Non Definita
 											END_IF 		
 									END_FOR 
@@ -1234,6 +1254,7 @@ CASE WorkAreaManager^.State OF
 						QuotaFuoriIngombro_Z_AVUOTO 			:= 0;
 			
 						CalcoloFuriIngombroVerticale();
+						CalFueraIngombroCal := 3;
 						QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE := MAX(AltezzaDiIngombroArea_CCENTRALE,AltezzaDiIngombroIngombri_CCENTRALE,AltezzaDiIngombroPuntiPrelievo) + IngombroMaxZ_Neg;
 						QuotaFuoriIngombro_Z_AVUOTO_CESTERNO := MAX(AltezzaDiIngombroArea_CESTERNO,AltezzaDiIngombroIngombri_CCENTRALE,AltezzaDiIngombroPuntiPrelievo) + IngombroMaxZ_Neg;
 						QuotaFuoriIngombro_Z_AVUOTO_CINTERNO := MAX(AltezzaDiIngombroArea_CINTERNO,AltezzaDiIngombroIngombri_CCENTRALE,AltezzaDiIngombroPuntiPrelievo) +IngombroMaxZ_Neg;
@@ -1255,11 +1276,18 @@ CASE WorkAreaManager^.State OF
 						
 					
 					QuotaFuoriIngombro_Z_AVUOTO 	:= MAX(100,MAX(ModuleAX_Z^.Ax^.Status.ActPosition,(MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO)(*+OffsetSicurezza.Z.Avuoto*)))); //MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO)+OffsetSicurezza.Z.Avuoto;
+					
+					OffsetSicurezza.Z_nueva.Carico := MAX(100,MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO));
+		 
+					IF OffsetSicurezza.Z_nueva.Carico < WorkSpace^.Z THEN 
+						OffsetSicurezza.z_Offseet_Cal.Carico := ((WorkSpace^.Z - OffsetSicurezza.Z_nueva.Carico)/2);
+					END_IF
+					
 					 IF WorkAreaState^[PosRobot].Supporto.Tipologia = BUNDLE OR WorkAreaState^[PosRobot].Supporto.Tipologia = CAVALLETTO THEN
 						
 						IF WorkSpace^.Z - MAX(100,MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO)) < OffsetSicurezza.Z.Carico 
 							AND WorkSpace^.Z > MAX(100,MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO)	) THEN
-							QuotaFuoriIngombro_Z_ConPEZZO 	:= MAX(100,MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO) + 10 (*+ 300*));
+							QuotaFuoriIngombro_Z_ConPEZZO 	:= MAX(100,MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO) + OffsetSicurezza.z_Offseet_Cal.Carico (*+ 300*));
 						ELSE 
 							QuotaFuoriIngombro_Z_ConPEZZO 	:= MAX(100,MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO) +OffsetSicurezza.Z.Carico (*+ 300*));
  						END_IF
@@ -1267,7 +1295,7 @@ CASE WorkAreaManager^.State OF
 					 
 						
 					ELSE
-						QuotaFuoriIngombro_Z_ConPEZZO 	:= MAX(100,MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO) +OffsetSicurezza.Z.Carico (*+ 300*));
+						QuotaFuoriIngombro_Z_ConPEZZO 	:= MAX(100,MAX(QuotaFuoriIngombro_Z_AVUOTO_CCENTRALE,QuotaFuoriIngombro_Z_AVUOTO_CESTERNO,QuotaFuoriIngombro_Z_AVUOTO_CINTERNO) +OffsetSicurezza.z_Offseet_Cal.Carico (*+ 300*));
 					END_IF
 					
 			
@@ -1731,7 +1759,7 @@ CASE VERSO_PALLETTIZZATORE OF
 										 
 									END_IF
 								ELSE
-										IF 	WorkAreaState^[Mission^.PPlace].Supporto.Tipologia = CAVALLETTO	 THEN
+										IF 	WorkAreaState^[Mission^.PPlace].Supporto.Tipologia = CAVALLETTO 	 THEN
   											QuotaFuoriIngombro_Y_Calcolata := 
 											   //%%%%%%%%%%%%%%%%modificado 18-7-2025
 											   						MAX(QuotaFuoriIngombro_Y_Calcolata,
@@ -1740,7 +1768,7 @@ CASE VERSO_PALLETTIZZATORE OF
 																	IngombroDestinazioneY_Pos - *) 
 																	+ OffsetSicurezza.Y.Avuoto + INGOMBRO_RISCONTRO_FRAME )  ;
 										NuIngombroYCalculado180G_Depuracion := 13;
-										ELSIF WorkAreaState^[Mission^.PPlace].Supporto.Tipologia = BUNDLE    THEN  	
+										ELSIF WorkAreaState^[Mission^.PPlace].Supporto.Tipologia = BUNDLE  AND NOT  WorkAreaState^[PosRobot].Supporto.Tipologia = TELAIO_PIANO THEN  	
 											QuotaFuoriIngombro_Y_Calcolata := 
 											   //%%%%%%%%%%%%%%%%modificado 18-7-2025
 											   						MAX(QuotaFuoriIngombro_Y_Calcolata,
@@ -2925,10 +2953,15 @@ END_IF*)]]></ST>
       <LineId Id="20318" Count="20" />
       <LineId Id="23825" Count="4" />
       <LineId Id="23831" Count="0" />
-      <LineId Id="20339" Count="5" />
+      <LineId Id="20339" Count="0" />
+      <LineId Id="25473" Count="0" />
+      <LineId Id="20340" Count="4" />
       <LineId Id="23526" Count="1" />
       <LineId Id="23525" Count="0" />
       <LineId Id="20345" Count="3" />
+      <LineId Id="25481" Count="0" />
+      <LineId Id="25484" Count="3" />
+      <LineId Id="25482" Count="1" />
       <LineId Id="24783" Count="0" />
       <LineId Id="24788" Count="0" />
       <LineId Id="24785" Count="0" />
@@ -2942,7 +2975,9 @@ END_IF*)]]></ST>
       <LineId Id="22139" Count="77" />
       <LineId Id="23214" Count="4" />
       <LineId Id="22217" Count="0" />
-      <LineId Id="22222" Count="4" />
+      <LineId Id="22222" Count="3" />
+      <LineId Id="25502" Count="1" />
+      <LineId Id="22226" Count="0" />
       <LineId Id="23043" Count="0" />
       <LineId Id="22846" Count="57" />
       <LineId Id="23366" Count="0" />
@@ -2957,7 +2992,9 @@ END_IF*)]]></ST>
       <LineId Id="25314" Count="0" />
       <LineId Id="25301" Count="0" />
       <LineId Id="25292" Count="1" />
-      <LineId Id="22934" Count="40" />
+      <LineId Id="22934" Count="32" />
+      <LineId Id="25501" Count="0" />
+      <LineId Id="22967" Count="7" />
       <LineId Id="23368" Count="0" />
       <LineId Id="22975" Count="1" />
       <LineId Id="23367" Count="0" />
@@ -2972,12 +3009,18 @@ END_IF*)]]></ST>
       <LineId Id="22423" Count="12" />
       <LineId Id="23833" Count="3" />
       <LineId Id="23832" Count="0" />
-      <LineId Id="22436" Count="20" />
+      <LineId Id="22436" Count="0" />
+      <LineId Id="25474" Count="0" />
+      <LineId Id="22437" Count="19" />
       <LineId Id="24300" Count="0" />
       <LineId Id="24303" Count="3" />
       <LineId Id="24301" Count="1" />
       <LineId Id="22457" Count="0" />
-      <LineId Id="24789" Count="1" />
+      <LineId Id="24789" Count="0" />
+      <LineId Id="25475" Count="0" />
+      <LineId Id="25478" Count="2" />
+      <LineId Id="25476" Count="1" />
+      <LineId Id="24790" Count="0" />
       <LineId Id="24792" Count="3" />
       <LineId Id="24791" Count="0" />
       <LineId Id="22458" Count="0" />
@@ -3015,7 +3058,10 @@ END_IF*)]]></ST>
       <LineId Id="24957" Count="1" />
       <LineId Id="24623" Count="0" />
       <LineId Id="22784" Count="30" />
-      <LineId Id="22833" Count="1" />
+      <LineId Id="22833" Count="0" />
+      <LineId Id="25498" Count="0" />
+      <LineId Id="25500" Count="0" />
+      <LineId Id="22834" Count="0" />
       <LineId Id="22815" Count="16" />
       <LineId Id="22759" Count="0" />
       <LineId Id="22756" Count="0" />
@@ -3025,7 +3071,9 @@ END_IF*)]]></ST>
       <LineId Id="22103" Count="12" />
       <LineId Id="23839" Count="3" />
       <LineId Id="23838" Count="0" />
-      <LineId Id="22116" Count="7" />
+      <LineId Id="22116" Count="0" />
+      <LineId Id="25472" Count="0" />
+      <LineId Id="22117" Count="6" />
       <LineId Id="23529" Count="2" />
       <LineId Id="23528" Count="0" />
       <LineId Id="22124" Count="1" />
@@ -3034,6 +3082,9 @@ END_IF*)]]></ST>
       <LineId Id="24297" Count="0" />
       <LineId Id="24295" Count="0" />
       <LineId Id="22136" Count="1" />
+      <LineId Id="25491" Count="0" />
+      <LineId Id="25494" Count="3" />
+      <LineId Id="25492" Count="1" />
       <LineId Id="24798" Count="0" />
       <LineId Id="25280" Count="0" />
       <LineId Id="25285" Count="4" />
