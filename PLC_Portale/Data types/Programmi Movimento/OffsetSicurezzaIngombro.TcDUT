@@ -3,10 +3,12 @@
   <DUT Name="OffsetSicurezzaIngombro" Id="{3f593820-d88e-4dfa-a46c-23d8c171a263}">
     <Declaration><![CDATA[TYPE OffsetSicurezzaIngombro :
 STRUCT
-	X: Offset_Sicurezza;
-	Y: Offset_Sicurezza;
-	Z: Offset_Sicurezza;
-	J: Offset_Sicurezza;
+	X					: Offset_Sicurezza;
+	Y					: Offset_Sicurezza;
+	Z					: Offset_Sicurezza;
+	Z_nueva 			:Offset_Sicurezza;
+	z_Offseet_Cal 		:Offset_Sicurezza;
+	J					: Offset_Sicurezza;
 END_STRUCT
 END_TYPE
 ]]></Declaration>

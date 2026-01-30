@@ -279,6 +279,15 @@ VAR_GLOBAL
 	PiezaCogida								: BOOL;
 	Ja										: UINT;
 	ZonaTraRobot							:E_ZonaTrabajoRobot ;
+	CalFueraIngombroCal						:INT;
+	
+	CicloTrabajoDejarPieza 									: Stato_Ciclo_Lavoro ;
+	CicloTrabajoAgarrarPiezaOrizontal 					: Stato_Ciclo_Lavoro ;
+	CicloTrabajoAgarrarPiezaVertical	 					: Stato_Ciclo_Lavoro ;
+	
+	ErrorPinza: INT;
+	
+	ErrorWorkflo: INT;
 END_VAR
 
 VAR_GLOBAL PERSISTENT
@@ -480,6 +489,7 @@ VAR_GLOBAL PERSISTENT
 	HabilitapikingPruevas								: BOOL;
 	HabilitacionPetEntradaNueva							: BOOL ;
 	Array_PeticionIngreso								: ARRAY [1..2] OF Es_PeticionIngreseo ;
+	cc :BOOL ;
 	
 END_VAR
 

@@ -61,6 +61,13 @@ EjeYPos180Ingombro := TFAsseInFinestra(Posizione_Attuale := ModuleAX_Y^.Ax^.Stat
  
  EjeyPosLentaCoger := TFAsseInFinestra(Posizione_Attuale := ModuleAX_Y^.Ax^.Status.ActPosition ,
  Posizione_Finale := Programma_Y[Y_PosStartLentaDepositoLastra].Quota_Destinazione ,FinestraDiControllo := 30.0 ) ;
+ 
+ IF   Ciclo^.Passo <> 1000  AND NOT  MachinePalletizer_TF.OUT.StartTilter AND MachinePalletizer_TF.IN.Mode.Auto THEN
+ 	ciclo^.PassoDopoInterruzzione := Ciclo^.Passo ;
+		
+ELSE
+	ciclo^.PassoDopoInterruzzione := 0 ;
+END_IF
 
 IF Ciclo^.Passo = 27 THEN
 
@@ -1160,6 +1167,9 @@ END_IF]]></ST>
       <LineId Id="3172" Count="6" />
       <LineId Id="3171" Count="0" />
       <LineId Id="3344" Count="2" />
+      <LineId Id="3656" Count="0" />
+      <LineId Id="3658" Count="4" />
+      <LineId Id="3657" Count="0" />
       <LineId Id="2889" Count="6" />
       <LineId Id="2888" Count="0" />
       <LineId Id="2896" Count="1" />

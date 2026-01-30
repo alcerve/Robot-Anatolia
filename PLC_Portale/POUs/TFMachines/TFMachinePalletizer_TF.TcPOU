@@ -839,6 +839,7 @@ CASE CmdExe.Code OF
 				ELSIF WorkFlow[0].WFCase = StateWF_ERROR THEN
 					WorkFlow[0].Enable := FALSE;
 					TFError(ErrWF,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
+					ErrorWorkflo := 1;
 				END_IF
 
 			(* Case 100 *)
@@ -978,6 +979,7 @@ CASE CmdExe.Code OF
 						TFError(Warning.Code,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
 					ELSE
 						TFError(ErrWF,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
+						ErrorWorkflo := 2;
 					END_IF
 				ELSE
 					(*Invio comando di stop ai moduli*)
@@ -1094,6 +1096,7 @@ CASE CmdExe.Code OF
 				ELSIF WorkFlow[0].WFCase = StateWF_ERROR THEN
 					WorkFlow[0].Enable := FALSE;
 					TFError(ErrWF,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
+					ErrorWorkflo := 3;
 				END_IF;
 
 			(* Case 14 *)
@@ -1123,6 +1126,7 @@ CASE CmdExe.Code OF
 							TFCommandCase(ADR(CmdExe),100,CommandCase_JMP);
 						ELSE
 							TFError(ErrWF,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
+							ErrorWorkflo := 4;
 							TFCommandCase(ADR(CmdExe),100,CommandCase_JMP);
 						END_IF
 					ELSE
@@ -2215,6 +2219,7 @@ IF WorkFlow[1].Enable THEN
 											TFError(Warning.Code,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
 										ELSE
 											TFError(ErrWF,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
+											ErrorWorkflo := 5;
 										END_IF
 									ELSIF WorkFlow[NumeroWF].State = StateWF_END THEN
 										MissionStateCase^.NCase := 10;
@@ -2277,6 +2282,7 @@ IF WorkFlow[1].Enable THEN
 											TFError(Warning.Code,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
 										ELSE
 											TFError(ErrWF,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
+										  ErrorWorkflo := 6;
 										END_IF
 									ELSIF WorkFlow[NumeroWF].State = StateWF_END THEN//AND NOT StopDepositoPerArresto THEN
 										MissionStateCase^.NCase := 10;
@@ -2336,6 +2342,7 @@ IF WorkFlow[1].Enable THEN
 											TFError(Warning.Code,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
 										ELSE
 											TFError(ErrWF,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
+											ErrorWorkflo := 7;
 										END_IF
 									ELSIF WorkFlow[NumeroWF].State = StateWF_END THEN
 										MissionStateCase^.NCase := 10;
@@ -2394,6 +2401,7 @@ IF WorkFlow[1].Enable THEN
 											TFError(Warning.Code,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
 										ELSE
 											TFError(ErrWF,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
+											ErrorWorkflo := 8;
 										END_IF
 									ELSIF WorkFlow[NumeroWF].State = StateWF_END THEN
 										MissionStateCase^.NCase := 10;
@@ -2448,6 +2456,7 @@ IF WorkFlow[1].Enable THEN
 											TFError(Warning.Code,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
 										ELSE
 											TFError(ErrWF,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
+										    ErrorWorkflo := 9;
 										END_IF
 									ELSIF WorkFlow[NumeroWF].State = StateWF_END THEN
 										MissionStateCase^.NCase := 10;
@@ -2502,6 +2511,7 @@ IF WorkFlow[1].Enable THEN
 											TFError(Warning.Code,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
 										ELSE
 											TFError(ErrWF,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
+										    ErrorWorkflo := 10;
 										END_IF
 									ELSIF WorkFlow[NumeroWF].State = StateWF_END THEN
 										MissionStateCase^.NCase := 10;
@@ -2562,6 +2572,7 @@ IF WorkFlow[1].Enable THEN
 											TFError(Warning.Code,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
 										ELSE
 											TFError(ErrWF,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
+										    ErrorWorkflo := 11;
 										END_IF
 									ELSIF WorkFlow[NumeroWF].State = StateWF_END THEN
 										MissionStateCase^.NCase := 10;
@@ -2624,6 +2635,7 @@ IF WorkFlow[1].Enable THEN
 											TFError(Warning.Code,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
 										ELSE
 											TFError(ErrWF,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
+											  ErrorWorkflo := 12;
 										END_IF
 									ELSIF WorkFlow[NumeroWF].State = StateWF_END AND NOT StopDepositoPerArresto THEN
 										MissionStateCase^.NCase := 10;
@@ -2681,6 +2693,7 @@ IF WorkFlow[1].Enable THEN
 											TFError(Warning.Code,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
 										ELSE
 											TFError(ErrWF,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
+										    ErrorWorkflo := 13;
 										END_IF
 									ELSIF WorkFlow[NumeroWF].State = StateWF_END THEN
 										MissionStateCase^.NCase := 10;
@@ -3922,6 +3935,7 @@ IF WorkFlow[NumeroWF].Enable THEN
 			END_IF
 
 			TFCiclo_Prelievo_Lastra.Ciclo									:= ADR(Ciclo_Prelievo_Lastra);
+			TFCiclo_Prelievo_Lastra.Ciclo									:= ADR(CicloTrabajoAgarrarPiezaOrizontal);
 			TFCiclo_Prelievo_Lastra.Programma								:= ADR(TFProgramma_Ciclo_Lastra);
 			TFCiclo_Prelievo_Lastra.Modules	 								:= Modules;
 			TFCiclo_Prelievo_Lastra.StartInterpolazioneAssi 				:= ADR(STARTInterpolazioneASSI^);
@@ -4900,9 +4914,13 @@ END_IF	  ]]></ST>
       <LineId Id="116095" Count="0" />
       <LineId Id="115837" Count="0" />
       <LineId Id="115599" Count="0" />
-      <LineId Id="112100" Count="455" />
+      <LineId Id="112100" Count="344" />
+      <LineId Id="119229" Count="0" />
+      <LineId Id="112445" Count="110" />
       <LineId Id="118640" Count="0" />
-      <LineId Id="112556" Count="75" />
+      <LineId Id="112556" Count="26" />
+      <LineId Id="119230" Count="0" />
+      <LineId Id="112583" Count="48" />
       <LineId Id="118696" Count="0" />
       <LineId Id="118724" Count="0" />
       <LineId Id="118697" Count="3" />
@@ -4920,7 +4938,11 @@ END_IF	  ]]></ST>
       <LineId Id="118734" Count="3" />
       <LineId Id="118754" Count="0" />
       <LineId Id="118695" Count="0" />
-      <LineId Id="112632" Count="415" />
+      <LineId Id="112632" Count="22" />
+      <LineId Id="119231" Count="0" />
+      <LineId Id="112655" Count="28" />
+      <LineId Id="119232" Count="0" />
+      <LineId Id="112684" Count="363" />
       <LineId Id="115149" Count="3" />
       <LineId Id="113048" Count="4" />
       <LineId Id="118636" Count="0" />
@@ -4939,7 +4961,25 @@ END_IF	  ]]></ST>
       <LineId Id="115145" Count="1" />
       <LineId Id="115144" Count="0" />
       <LineId Id="113301" Count="2" />
-      <LineId Id="113305" Count="1275" />
+      <LineId Id="113305" Count="464" />
+      <LineId Id="119233" Count="0" />
+      <LineId Id="113770" Count="61" />
+      <LineId Id="119234" Count="0" />
+      <LineId Id="113832" Count="58" />
+      <LineId Id="119235" Count="0" />
+      <LineId Id="113891" Count="57" />
+      <LineId Id="119236" Count="0" />
+      <LineId Id="113949" Count="53" />
+      <LineId Id="119237" Count="0" />
+      <LineId Id="114003" Count="53" />
+      <LineId Id="119238" Count="0" />
+      <LineId Id="114057" Count="59" />
+      <LineId Id="119239" Count="0" />
+      <LineId Id="114117" Count="61" />
+      <LineId Id="119240" Count="0" />
+      <LineId Id="114179" Count="56" />
+      <LineId Id="119241" Count="0" />
+      <LineId Id="114236" Count="344" />
       <LineId Id="114901" Count="0" />
       <LineId Id="114904" Count="0" />
       <LineId Id="114903" Count="0" />
@@ -5001,7 +5041,9 @@ END_IF	  ]]></ST>
       <LineId Id="193" Count="0" />
       <LineId Id="66" Count="14" />
       <LineId Id="165" Count="0" />
-      <LineId Id="152" Count="2" />
+      <LineId Id="152" Count="0" />
+      <LineId Id="216" Count="0" />
+      <LineId Id="153" Count="1" />
       <LineId Id="159" Count="5" />
       <LineId Id="94" Count="0" />
       <LineId Id="195" Count="0" />

@@ -80,6 +80,13 @@ PinzaVerticale := Modules^.AX_J.Ax^.Status.ActPosition > 95 OR Modules^.AX_J.Ax^
 PinzaInPresa   := Modules^.Pinza.StatoPinza.ElementoPrelevato OR  
 					Modules^.Pinza.StatoPinza.LatoDxPiastrellaInPresa OR
 					Modules^.Pinza.StatoPinza.LatoSxPiastrellaInPresa;
+					
+IF   Ciclo^.Passo <> 1000  AND NOT  MachinePalletizer_TF.OUT.StartTilter AND MachinePalletizer_TF.IN.Mode.Auto THEN
+ 	ciclo^.PassoDopoInterruzzione := Ciclo^.Passo ;
+		
+ELSE
+	ciclo^.PassoDopoInterruzzione := 0 ;
+END_IF
 
 IF NOT InterrompiCiclo THEN
 	IF Ciclo^.Stato = TERMINATO OR Ciclo^.Stato = ANNULLATO THEN
@@ -639,6 +646,12 @@ Temp_Bool[25] := TFTimerDone(ADR(ReControlPiezaCogida));
 PinzaVerticale 	:= Modules^.AX_J.Ax^.Status.ActPosition > 95 OR Modules^.AX_J.Ax^.Status.ActPosition < 85;
 PinzaInPresa	:= Modules^.Pinza.StatoPinza.LatoDxPiastrellaInPresa AND Modules^.Pinza.StatoPinza.LatoSxPiastrellaInPresa;
 
+IF   Ciclo^.Passo <> 1000  AND NOT  MachinePalletizer_TF.OUT.StartTilter AND MachinePalletizer_TF.IN.Mode.Auto THEN
+ 	ciclo^.PassoDopoInterruzzione := Ciclo^.Passo ;
+		
+ELSE
+	ciclo^.PassoDopoInterruzzione := 0 ;
+END_IF
 
 IF NOT InterrompiCiclo THEN
 	IF Ciclo^.Stato = TERMINATO OR Ciclo^.Stato = ANNULLATO THEN
@@ -1697,7 +1710,11 @@ END_IF]]></ST>
       <LineId Id="1432" Count="0" />
     </LineIds>
     <LineIds Name="TFCiclo_Prelievo_Lastra.Orizzontale">
-      <LineId Id="2" Count="39" />
+      <LineId Id="2" Count="15" />
+      <LineId Id="547" Count="0" />
+      <LineId Id="549" Count="4" />
+      <LineId Id="548" Count="0" />
+      <LineId Id="18" Count="23" />
       <LineId Id="393" Count="0" />
       <LineId Id="42" Count="7" />
       <LineId Id="388" Count="0" />
@@ -1817,7 +1834,10 @@ END_IF]]></ST>
       <LineId Id="1206" Count="0" />
       <LineId Id="626" Count="1" />
       <LineId Id="1210" Count="0" />
-      <LineId Id="628" Count="13" />
+      <LineId Id="2393" Count="4" />
+      <LineId Id="628" Count="0" />
+      <LineId Id="2398" Count="0" />
+      <LineId Id="629" Count="12" />
       <LineId Id="1623" Count="0" />
       <LineId Id="1527" Count="0" />
       <LineId Id="642" Count="43" />
