@@ -852,9 +852,43 @@ IF NOT InterrompiCiclo THEN
 											IF Temp_Bool[50] THEN
 											StartInterpolazioneAssi^ := TRUE;
 											Ciclo^.Passo := 33;
-										END_IF
+											END_IF
 										END_IF
 										
+										IF AngulosDiferentes AND PosicionJOrigen = 0  THEN 
+											Cnt_Int[4] := Cnt_Int [4]+1;
+											
+											Programma_J[Pos180TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
+											Programma_J[Pos180TrasporteCavallete].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
+											ProgrammaToModule_J 											:= Programma_J[Pos180TrasporteCavallete];
+											Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
+											Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
+											ProgrammaToModule_Y 								:= Programma_Y[Y_PosPasillo180grados];
+											(*
+											Programma_J[J_PosFuoriIngombro].Stato 						:= DA_ESEGUIRE;
+											Programma_J[J_PosFuoriIngombro].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
+											ProgrammaToModule_J 										:= Programma_J[J_PosFuoriIngombro];	
+											*)
+											IF Temp_Bool[50] THEN
+												StartInterpolazioneAssi^ := TRUE;
+												Ciclo^.Passo := 27;
+											END_IF
+										END_IF
+										
+										IF  PosicionJOrigen = 90   THEN
+											Cnt_Int[3] := Cnt_Int [3]+1;
+											Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
+											Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
+											ProgrammaToModule_Y 								:= Programma_Y[Y_PosPasillo180grados];
+											
+											Programma_J[Pos180TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
+											Programma_J[Pos180TrasporteCavallete].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
+											ProgrammaToModule_J 											:= Programma_J[Pos180TrasporteCavallete];
+											IF Temp_Bool[50] THEN
+												StartInterpolazioneAssi^ := TRUE;
+												Ciclo^.Passo := 27;
+											END_IF
+										END_IF
 										
 									END_IF
 									
@@ -872,6 +906,8 @@ IF NOT InterrompiCiclo THEN
 											Ciclo^.Passo := 27;
 										END_IF
 									END_IF
+									
+									
 									IF PosicionJActual = 90 AND PosicionJOrigen = 180 THEN
 										Cnt_Int[6] := Cnt_Int [6]+1;
 										Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
@@ -1031,7 +1067,12 @@ IF NOT InterrompiCiclo THEN
 				ELSE	
 					IF Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = TERMINATO OR 
 							Programma_Y[Y_PosgiroPieza].Stato 			= TERMINATO THEN
-					
+					IF AngulosDiferentes THEN
+						
+						Programma_J[Pos180TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
+						Programma_J[Pos180TrasporteCavallete].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
+						ProgrammaToModule_J 											:= Programma_J[Pos180TrasporteCavallete];
+					END_IF
 						Programma_J[J_PosFuoriIngombro].Stato 						:= DA_ESEGUIRE;
 						Programma_J[J_PosFuoriIngombro].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
 						ProgrammaToModule_J 										:= Programma_J[J_PosFuoriIngombro];	
@@ -1846,13 +1887,28 @@ END_IF]]></ST>
       <LineId Id="2304" Count="2" />
       <LineId Id="2303" Count="0" />
       <LineId Id="2261" Count="0" />
+      <LineId Id="2366" Count="0" />
+      <LineId Id="2368" Count="1" />
+      <LineId Id="2383" Count="2" />
+      <LineId Id="2372" Count="0" />
+      <LineId Id="2391" Count="1" />
+      <LineId Id="2373" Count="0" />
+      <LineId Id="2390" Count="0" />
+      <LineId Id="2374" Count="6" />
+      <LineId Id="2367" Count="0" />
       <LineId Id="1899" Count="0" />
+      <LineId Id="2381" Count="0" />
+      <LineId Id="2336" Count="12" />
+      <LineId Id="2335" Count="0" />
       <LineId Id="1926" Count="0" />
       <LineId Id="1728" Count="0" />
       <LineId Id="2147" Count="0" />
       <LineId Id="2173" Count="0" />
       <LineId Id="2316" Count="0" />
-      <LineId Id="2174" Count="12" />
+      <LineId Id="2174" Count="11" />
+      <LineId Id="2352" Count="0" />
+      <LineId Id="2351" Count="0" />
+      <LineId Id="2186" Count="0" />
       <LineId Id="2317" Count="0" />
       <LineId Id="2187" Count="10" />
       <LineId Id="1725" Count="0" />
@@ -1927,6 +1983,9 @@ END_IF]]></ST>
       <LineId Id="2273" Count="0" />
       <LineId Id="2276" Count="0" />
       <LineId Id="2279" Count="2" />
+      <LineId Id="2387" Count="2" />
+      <LineId Id="2386" Count="0" />
+      <LineId Id="2382" Count="0" />
       <LineId Id="2283" Count="1" />
       <LineId Id="2282" Count="0" />
       <LineId Id="2277" Count="1" />
