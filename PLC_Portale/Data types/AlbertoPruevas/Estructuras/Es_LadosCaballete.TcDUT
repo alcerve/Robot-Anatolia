@@ -6,6 +6,8 @@ STRUCT
 	Lado_trabajo 			: E_Ul_RecogidaCaballete ; // Estado del lugar Difine el estado de la rutina de descarga
 	Dif_PiezasLados			: UINT ; // Contiene la diferencia de piezas entre los lados del Caballete
 	TipoRecogida			: INT ; // Contine la rutina de descarga
+	PiezasAlInicoA			: UINT ;
+	PiezasAlInicoB			: UINT ;
 END_STRUCT
 END_TYPE
 ]]></Declaration>

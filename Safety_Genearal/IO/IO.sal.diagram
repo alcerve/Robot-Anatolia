@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<safetyApplicationLanguageDiagram Crc="3734883221" dslVersion="1.5.0.0" Id="9fc6936a-6627-4a9f-9884-b9dd1f7d0e01" absoluteBounds="0, 0, 75.5, 24.25" name="TwinSAFE">
+<safetyApplicationLanguageDiagram Crc="2532533855" dslVersion="1.5.0.0" Id="9fc6936a-6627-4a9f-9884-b9dd1f7d0e01" absoluteBounds="0, 0, 75.5, 24.25" name="TwinSAFE">
   <safetyApplicationMoniker name="/" />
   <nestedChildShapes>
     <networkSwimLane Id="997d924e-2dd1-4190-8bf3-e8a4277ed926" absoluteBounds="0, 0, 75.5, 4">
@@ -230,7 +230,7 @@
             </outPortShape>
           </relativeChildShapes>
         </userFunctionBlockShape>
-        <wiredLinkConnector Id="5e901a0b-95a7-401b-aa4d-3812f053b66e" edgePoints="[(10.575 : 7.175); (10.95 : 7.175); (10.95 : 7.085); (11.545 : 7.085)]" fixedFrom="Caller" fixedTo="Caller" color="0, 0, 0" thickness="0.01" expandedManuallyRouted="false">
+        <wiredLinkConnector Id="5e901a0b-95a7-401b-aa4d-3812f053b66e" edgePoints="[(10.575 : 7.175); (10.95 : 7.175); (10.95 : 7.085); (11.545 : 7.085)]" fixedFrom="Caller" fixedTo="Caller" color="0, 204, 0" thickness="0.02" expandedManuallyRouted="false">
           <wiredLinkMoniker Id="2f16330e-4808-42c7-b7fc-1538232baad1" />
           <nodes>
             <outPortShapeMoniker Id="a08da688-ada1-462e-bc46-76428ff979ea" />
@@ -745,7 +745,7 @@
             </outPortShape>
           </relativeChildShapes>
         </fBAndShape>
-        <wiredLinkConnector Id="4997d7b1-56cc-4451-90ef-d71ed345f3ec" edgePoints="[(4.925 : 23.065); (5.3 : 23.065); (5.3 : 21.715); (6.795 : 21.715)]" fixedFrom="Caller" fixedTo="Caller" color="0, 0, 0" thickness="0.01" expandedManuallyRouted="false">
+        <wiredLinkConnector Id="4997d7b1-56cc-4451-90ef-d71ed345f3ec" edgePoints="[(4.925 : 23.065); (5.3 : 23.065); (5.3 : 21.715); (6.795 : 21.715)]" fixedFrom="Caller" fixedTo="Caller" color="0, 204, 0" thickness="0.02" expandedManuallyRouted="false">
           <wiredLinkMoniker Id="ebb1b6b6-a25e-40b5-8387-3353c5af98a2" />
           <nodes>
             <outPortShapeMoniker Id="bf248473-3b23-41cb-a348-fdefe2dafcfb" />

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<safetyApplicationLanguageDiagram Crc="244225660" dslVersion="1.4.0.0" Id="60ae3673-d8eb-4263-ab0c-2417e26c7b46" absoluteBounds="0, 0, 76.25, 44.625" name="TwinSAFE">
+<safetyApplicationLanguageDiagram Crc="1506136469" dslVersion="1.5.0.0" Id="60ae3673-d8eb-4263-ab0c-2417e26c7b46" absoluteBounds="0, 0, 76.25, 44.625" name="TwinSAFE">
   <safetyApplicationMoniker name="/" />
   <nestedChildShapes>
     <networkSwimLane Id="b2022463-831f-48a4-a923-881e2dfa1eb8" absoluteBounds="0, 0, 76.25, 5.2">
@@ -140,18 +140,18 @@
     <networkSwimLane Id="9711ad3f-1dbd-4a69-9b85-bde4c73f852b" absoluteBounds="0, 5.2, 76.25, 8.25">
       <networkMoniker name="//Network3" />
       <nestedChildShapes>
-        <userFunctionBlockShape Id="94498b80-0614-4c00-b585-7eb632141369" absoluteBounds="14.625, 5.45, 3.7670124530792233, 1.35">
+        <userFunctionBlockShape Id="94498b80-0614-4c00-b585-7eb632141369" absoluteBounds="14.625, 5.45, 3.7670126914978024, 1.35">
           <userFunctionBlockMoniker name="//Network3/UserFunctionBlock1" />
           <relativeChildShapes>
             <inPortShape Id="605f557a-acf6-4f02-8609-b1f6802616ea" absoluteBounds="14.545, 6.195, 0.15, 0.15">
               <metaInPortMoniker name="//Network3/UserFunctionBlock1/PulsanteResetRichiestaIngresso" />
               <relativeChildShapes />
             </inPortShape>
-            <outPortShape Id="a19916b9-d970-4622-9d7f-7c28c2d81a40" absoluteBounds="18.292012453079224, 5.925, 0.15, 0.15">
+            <outPortShape Id="a19916b9-d970-4622-9d7f-7c28c2d81a40" absoluteBounds="18.292012691497803, 5.925, 0.15, 0.15">
               <metaOutPortMoniker name="//Network3/UserFunctionBlock1/RichiestaIngressoAttiva" />
               <relativeChildShapes />
             </outPortShape>
-            <outPortShape Id="d3e536b4-b311-4dfe-8322-9f85e7bf3c88" absoluteBounds="18.292012453079224, 6.195, 0.15, 0.15">
+            <outPortShape Id="d3e536b4-b311-4dfe-8322-9f85e7bf3c88" absoluteBounds="18.292012691497803, 6.195, 0.15, 0.15">
               <metaOutPortMoniker name="//Network3/UserFunctionBlock1/ResetRichiestaIngresso" />
               <relativeChildShapes />
             </outPortShape>
@@ -161,18 +161,18 @@
             </inPortShape>
           </relativeChildShapes>
         </userFunctionBlockShape>
-        <userFunctionBlockShape Id="ece93a59-706d-47ad-bb0f-aa3d6e584954" absoluteBounds="14.625, 6.825, 3.7670124530792233, 1.35">
+        <userFunctionBlockShape Id="ece93a59-706d-47ad-bb0f-aa3d6e584954" absoluteBounds="14.625, 6.825, 3.7670126914978024, 1.35">
           <userFunctionBlockMoniker name="//Network3/UserFunctionBlock11" />
           <relativeChildShapes>
             <inPortShape Id="38abc964-b11e-4a74-97ae-a8b14444d199" absoluteBounds="14.545, 7.57, 0.15, 0.15">
               <metaInPortMoniker name="//Network3/UserFunctionBlock11/PulsanteResetRichiestaIngresso" />
               <relativeChildShapes />
             </inPortShape>
-            <outPortShape Id="11f3fe6a-149a-4f28-8c8d-8a2bc54e480e" absoluteBounds="18.292012453079224, 7.3, 0.15, 0.15">
+            <outPortShape Id="11f3fe6a-149a-4f28-8c8d-8a2bc54e480e" absoluteBounds="18.292012691497803, 7.3, 0.15, 0.15">
               <metaOutPortMoniker name="//Network3/UserFunctionBlock11/RichiestaIngressoAttiva" />
               <relativeChildShapes />
             </outPortShape>
-            <outPortShape Id="245a7176-bbcb-4de4-8005-f3f110cd0f2f" absoluteBounds="18.292012453079224, 7.57, 0.15, 0.15">
+            <outPortShape Id="245a7176-bbcb-4de4-8005-f3f110cd0f2f" absoluteBounds="18.292012691497803, 7.57, 0.15, 0.15">
               <metaOutPortMoniker name="//Network3/UserFunctionBlock11/ResetRichiestaIngresso" />
               <relativeChildShapes />
             </outPortShape>
@@ -223,18 +223,18 @@
             </outPortShape>
           </relativeChildShapes>
         </fBOrShape>
-        <userFunctionBlockShape Id="650ec31c-7b9b-4a2a-a9d2-9804fca2874b" absoluteBounds="14.625, 11.7, 3.7670124530792233, 1.35">
+        <userFunctionBlockShape Id="650ec31c-7b9b-4a2a-a9d2-9804fca2874b" absoluteBounds="14.625, 11.7, 3.7670126914978024, 1.35">
           <userFunctionBlockMoniker name="//Network3/UserFunctionBlock12" />
           <relativeChildShapes>
             <inPortShape Id="427534d6-beca-4825-88d0-ae0cb9029c58" absoluteBounds="14.545, 12.444999999999999, 0.15, 0.15">
               <metaInPortMoniker name="//Network3/UserFunctionBlock12/PulsanteResetRichiestaIngresso" />
               <relativeChildShapes />
             </inPortShape>
-            <outPortShape Id="e6b7f8f5-72bf-44a2-ae1c-fd642f4a2731" absoluteBounds="18.292012453079224, 12.174999999999999, 0.15, 0.15">
+            <outPortShape Id="e6b7f8f5-72bf-44a2-ae1c-fd642f4a2731" absoluteBounds="18.292012691497803, 12.174999999999999, 0.15, 0.15">
               <metaOutPortMoniker name="//Network3/UserFunctionBlock12/RichiestaIngressoAttiva" />
               <relativeChildShapes />
             </outPortShape>
-            <outPortShape Id="734abf50-d526-44cc-9499-e7f212f59208" absoluteBounds="18.292012453079224, 12.444999999999999, 0.15, 0.15">
+            <outPortShape Id="734abf50-d526-44cc-9499-e7f212f59208" absoluteBounds="18.292012691497803, 12.444999999999999, 0.15, 0.15">
               <metaOutPortMoniker name="//Network3/UserFunctionBlock12/ResetRichiestaIngresso" />
               <relativeChildShapes />
             </outPortShape>
@@ -374,18 +374,18 @@
             </outPortShape>
           </relativeChildShapes>
         </fBOrShape>
-        <userFunctionBlockShape Id="51e34e01-5cce-42e0-a342-d57dae163886" absoluteBounds="14.625, 8.575, 3.7670124530792233, 1.35">
+        <userFunctionBlockShape Id="51e34e01-5cce-42e0-a342-d57dae163886" absoluteBounds="14.625, 8.575, 3.7670126914978024, 1.35">
           <userFunctionBlockMoniker name="//Network3/UserFunctionBlock111" />
           <relativeChildShapes>
             <inPortShape Id="3f1c7cb8-83a2-41b5-87d7-5bda25ed3309" absoluteBounds="14.545, 9.3199999999999985, 0.15, 0.15">
               <metaInPortMoniker name="//Network3/UserFunctionBlock111/PulsanteResetRichiestaIngresso" />
               <relativeChildShapes />
             </inPortShape>
-            <outPortShape Id="02ed7ed7-97fd-4a74-abac-62a552a68859" absoluteBounds="18.292012453079224, 9.0499999999999989, 0.15, 0.15">
+            <outPortShape Id="02ed7ed7-97fd-4a74-abac-62a552a68859" absoluteBounds="18.292012691497803, 9.0499999999999989, 0.15, 0.15">
               <metaOutPortMoniker name="//Network3/UserFunctionBlock111/RichiestaIngressoAttiva" />
               <relativeChildShapes />
             </outPortShape>
-            <outPortShape Id="69feeb92-8042-428b-b2e2-c1071acb8ad0" absoluteBounds="18.292012453079224, 9.3199999999999985, 0.15, 0.15">
+            <outPortShape Id="69feeb92-8042-428b-b2e2-c1071acb8ad0" absoluteBounds="18.292012691497803, 9.3199999999999985, 0.15, 0.15">
               <metaOutPortMoniker name="//Network3/UserFunctionBlock111/ResetRichiestaIngresso" />
               <relativeChildShapes />
             </outPortShape>
@@ -395,18 +395,18 @@
             </inPortShape>
           </relativeChildShapes>
         </userFunctionBlockShape>
-        <userFunctionBlockShape Id="862e304b-9070-4591-b0f9-04fc56867040" absoluteBounds="14.625, 9.95, 3.7670124530792233, 1.35">
+        <userFunctionBlockShape Id="862e304b-9070-4591-b0f9-04fc56867040" absoluteBounds="14.625, 9.95, 3.7670126914978024, 1.35">
           <userFunctionBlockMoniker name="//Network3/UserFunctionBlock112" />
           <relativeChildShapes>
             <inPortShape Id="13b8b55f-e4b9-43de-90f9-98c6dcd26552" absoluteBounds="14.545, 10.694999999999999, 0.15, 0.15">
               <metaInPortMoniker name="//Network3/UserFunctionBlock112/PulsanteResetRichiestaIngresso" />
               <relativeChildShapes />
             </inPortShape>
-            <outPortShape Id="b587dd97-079b-4538-8155-377544ed0402" absoluteBounds="18.292012453079224, 10.424999999999999, 0.15, 0.15">
+            <outPortShape Id="b587dd97-079b-4538-8155-377544ed0402" absoluteBounds="18.292012691497803, 10.424999999999999, 0.15, 0.15">
               <metaOutPortMoniker name="//Network3/UserFunctionBlock112/RichiestaIngressoAttiva" />
               <relativeChildShapes />
             </outPortShape>
-            <outPortShape Id="74ee3984-ff97-498a-84be-ffdb9152cadd" absoluteBounds="18.292012453079224, 10.694999999999999, 0.15, 0.15">
+            <outPortShape Id="74ee3984-ff97-498a-84be-ffdb9152cadd" absoluteBounds="18.292012691497803, 10.694999999999999, 0.15, 0.15">
               <metaOutPortMoniker name="//Network3/UserFunctionBlock112/ResetRichiestaIngresso" />
               <relativeChildShapes />
             </outPortShape>

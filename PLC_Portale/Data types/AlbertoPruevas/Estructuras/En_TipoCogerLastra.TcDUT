@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
+  <DUT Name="En_TipoCogerLastra" Id="{c831db61-3ce9-485b-b48f-a3dca00e7805}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE En_TipoCogerLastra :
+(
+	CogerPiezaVertical 	:= 0,
+	CogerPiezaHorizontal := 1
+);
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

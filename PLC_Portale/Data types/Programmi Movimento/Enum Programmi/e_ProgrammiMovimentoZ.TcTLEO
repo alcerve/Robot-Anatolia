@@ -6,27 +6,29 @@
 TYPE e_ProgrammiMovimentoZ :
 (
 	
-	Z_PosDiRiposo						:= 0,
-	Z_PosFuoriIngombroRiposo 			:= 6,
+	Z_PosDiRiposo									:= 0,
+	Z_PosFuoriIngombroRiposo 						:= 6,
 
-	Z_PosStartLentaPrelievoFalda		:= 51,
-	Z_PosPrelievoInLentaFalda 			:= 52,
-	Z_PosAttesaCadutaFalda				:= 53,
-	Z_PosFuoriIngombroFalda 			:= 54,
-	Z_PosStartLentaDepositoSuCatasta	:= 55,
-	Z_PosDepositoInLentaSuCatasta		:= 56,
-	Z_PosStartLentaDepositoFalda		:= 57,
-	Z_PosDepositoInLentaFalda			:= 58,
+	Z_PosStartLentaPrelievoFalda					:= 51,
+	Z_PosPrelievoInLentaFalda 						:= 52,
+	Z_PosAttesaCadutaFalda							:= 53,
+	Z_PosFuoriIngombroFalda 						:= 54,
+	Z_PosStartLentaDepositoSuCatasta				:= 55,
+	Z_PosDepositoInLentaSuCatasta					:= 56,
+	Z_PosStartLentaDepositoFalda					:= 57,
+	Z_PosDepositoInLentaFalda						:= 58,
 
-	Z_PosStartLentaPrelievoLastra 		:= 101,
-	Z_PosPrelievoInLentaLastra 			:= 102,
-	Z_PosDistaccoLastraInLentaLastra	:= 103,
-	Z_PosStartLentaDepositoLastra 		:= 104,
-	Z_PosDepositoInLentaLastra			:= 105,
-	Z_PosFuoriIngombroVuotoLastra		:= 106,
+	Z_PosStartLentaPrelievoLastra 					:= 101,
+	Z_PosPrelievoInLentaLastra 						:= 102,
+	Z_PosDistaccoLastraInLentaLastra				:= 103,
+	Z_PosStartLentaDepositoLastra 					:= 104,
+	Z_PosDepositoInLentaLastra						:= 105,
+	Z_PosFuoriIngombroVuotoLastra					:= 106,
 	
-	Z_PosFuoriIngombroCaricoLastra		:= 126,
-	Z_PosPostScarico					:= 127
+	Z_PosFuoriIngombroCaricoLastra					:= 126,
+	Z_PosPostScarico								:= 127,
+	Z_PosFuoriIngombroCaricoLastraPlataforma		:= 128, (*Añadido para el trabajo en plataforma sorteando caballete*)
+	Z_PosFuoriIngombroVuotoLastraPlataforma			:= 129 (*Añadido para el trabajo en plataforma sorteando caballete*)
 );
 END_TYPE
 ]]></Declaration>
@@ -122,6 +124,16 @@ END_TYPE
             <o>
               <v n="TextID">"Z_PosPostScarico"</v>
               <v n="TextDefault">"127"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"Z_PosFuoriIngombroCaricoLastraPlataforma"</v>
+              <v n="TextDefault">"128"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"Z_PosFuoriIngombroVuotoLastraPlataforma"</v>
+              <v n="TextDefault">"129"</v>
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>

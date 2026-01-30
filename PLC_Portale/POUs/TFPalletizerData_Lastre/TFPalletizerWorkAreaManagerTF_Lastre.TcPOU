@@ -198,7 +198,9 @@ END_IF
 CASE WorkAreaManager^.State OF
 	WAMANAGER_NOP:
 			
-		IF RichiestaIngZonaSX THEN
+		IF RichiestaIngZonaSX AND 
+				(ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_en_todo_el_paletizador OR 
+							ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_PrimeraMitad ) THEN
 			Mission^.PPick			:= 5;
 			Mission^.TPick 			:= TPICK_NOT_DEFINED;
 			Mission^.XPick			:= WorkArea^[5].X;
@@ -232,7 +234,9 @@ CASE WorkAreaManager^.State OF
 				ReadyToChange := TRUE;
 			END_IF
 
-		ELSIF RichiestaIngZonaDX THEN
+		ELSIF RichiestaIngZonaDX AND 
+				(ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_en_todo_el_paletizador OR 
+							ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_SegundaMitad ) THEN
 			Mission^.PPick			:= 1;
 			Mission^.TPick 			:= TPICK_NOT_DEFINED;
 			Mission^.XPick			:= WorkArea^[4].X;
@@ -300,7 +304,9 @@ CASE WorkAreaManager^.State OF
 						
 	WAMANAGER_CICLO_RIPOSO_INIT:
 	 	
-		IF RichiestaIngZonaSX THEN
+		IF RichiestaIngZonaSX AND 
+				(ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_en_todo_el_paletizador OR 
+							ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_PrimeraMitad ) THEN
 			Mission^.PPick			:= 5;
 			Mission^.TPick 			:= TPICK_NOT_DEFINED;
 			IF AreaPikingConCavallete AND MultiplesCavalletesReceta OR WorkAreaState^[PosRobot].Supporto.Tipologia = CAVALLETTO 
@@ -331,7 +337,8 @@ CASE WorkAreaManager^.State OF
 			Z_Riposo := Mission^.ZPick;
 			J_Riposo := Mission^.JPick;
 
-		ELSIF RichiestaIngZonaDX THEN
+		ELSIF RichiestaIngZonaDX AND (ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_en_todo_el_paletizador OR 
+							ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_SegundaMitad ) THEN
 			Mission^.PPick			:= 1;
 			Mission^.TPick 			:= TPICK_NOT_DEFINED;
 			IF AreaPikingConCavallete AND MultiplesCavalletesReceta OR WorkAreaState^[PosRobot].Supporto.Tipologia = CAVALLETTO 
@@ -434,6 +441,7 @@ IF NOT WaitPositionRequest OR
 		END_IF
 		
 		(* Ciclo solo nelle postazioni in cui non è attiva la richiesta di ingresso.. in questo modo la macchina non cercherà di lavorare dove c'è l'operatore *)
+		(*
 		IF RichiestaIngZonaSX THEN
 			IF cwa > 4 THEN
 				CONTINUE;
@@ -443,7 +451,20 @@ IF NOT WaitPositionRequest OR
 				CONTINUE;
 			END_IF
 		ELSE
-		 	;
+			;
+		END_IF
+		*)
+		
+		IF RichiestaIngZonaSX THEN
+			IF cwa < 5 THEN
+				CONTINUE;
+			END_IF
+		ELSIF RichiestaIngZonaDX THEN
+			IF cwa > 4 THEN
+				CONTINUE;
+			END_IF
+		ELSE
+			;
 		END_IF
 		
 		CASE WorkAreaState^[cwa].State OF	
@@ -1908,7 +1929,7 @@ ELSIF WorkareaState^[Mission^.PPick].Supporto.Tipologia = e_Tipo_Pallet.CAVALLET
 						HMI_NumeroPezziPresentiCavallete[Mission^.PPick].HMI_NumeroPezziPresentiPostazione_A_Cavaleto , 
 							Piezas_Ladob := HMI_NumeroPezziPresentiCavallete[Mission^.PPick].HMI_NumeroPezziPresentiPostazione_B_Cavaleto ,
 								Recoger := TRUE ,dejar := FALSE ,GestionLadoTrabajo := WorkareaState^[Mission^.PPick].Supporto.TipoTrabajoLado_Cavallete ,
-									GestionDescargaCaballete := ADR(GestionDescargaCaballete) 	);
+									GestionDescargaCaballete := ADR(GestionDescargaCaballete[Mission^.PPick]) 	);
 	LatoPrelievo := AguloDeRecogida ;
 	IF FALSE THEN 
 			IF FormaturaAFRAMERT[WorkAreaState^[Mission^.PPlace].F].PElement[WorkAreaState^[Mission^.PPick].P-1].J > 90 THEN
@@ -1967,6 +1988,13 @@ END_IF
 (* Memorizzo l'ultima postazione in cui è stato effettuato il prelievo *)
 UltimaPostazioneInPrelievo := Mission^.PPick;
 ppickOld := Mission^.PPick;
+
+IF HabilitacionFormacionNueva THEN
+	FormaturaBundleRT[WorkAreaProductionList^[Mission^.PPlace].NumeroListaAssociata] := FormaturaWa[Mission^.PPick];
+	FormaturaAFRAMERT[WorkAreaProductionList^[Mission^.PPlace].NumeroListaAssociata] := FormaturaWa[Mission^.PPick];
+	;
+END_IF
+
 
 //Z prelievo a seconda della tipologia 
 IF WorkareaState^[Mission^.PPick].Supporto.Tipologia = e_Tipo_Pallet.BUNDLE THEN //SE PRELIEVO SU BUNDLE O CASSA
@@ -2146,7 +2174,7 @@ IF LatoPrelievo = 180 THEN
 	
 	IF HMI_OffsetDepositoLastra.J180 = 0 OR  HMI_OffsetDepositoLastra.J180 < 0 THEN 
 		Mission^.JPick := 180 - 2;
-	ELSIF HMI_OffsetDepositoLastra.J180 <= 4 AND   HMI_OffsetDepositoLastra.J180 > 0 THEN 
+	ELSIF HMI_OffsetDepositoLastra.J180 <= 5 AND   HMI_OffsetDepositoLastra.J180 > 0 THEN 
 		Mission^.JPick := 180 - HMI_OffsetDepositoLastra.J180;
 	ELSE 
 		Mission^.JPick := 180 - 2;	
@@ -2169,13 +2197,13 @@ IF LatoPrelievo = 180 THEN
 		Y_PuntoPrelievo180 := Mission^.YPick ;
 			Z_PuntoPrelievo180Bundle    := Mission^.ZPick ;
 		 IF Mission^.YDim  < 1300 THEN
-			Mission^.YPick 				:= Mission^.YPick - (80  ) ; //(Dimensioni_Pinza.DimTraveVerticale /2) (*-80*);	// modificado = 200
-			Mission^.ZPick				:= Mission^.ZPick + (15 +25) ;
+			Mission^.YPick 				:= Mission^.YPick  ; //(Dimensioni_Pinza.DimTraveVerticale /2) (*-80*);	// modificado = 200
+			Mission^.ZPick				:= Mission^.ZPick + (5 +25) ;
 			Mission^.ZPickApproach		:= Mission^.ZPick;
 			ELSE
 				
-			Mission^.YPick 				:= Mission^.YPick  - (45) ; //(Dimensioni_Pinza.DimTraveVerticale /2) (*-80*);	// modificado = 200
- 			Mission^.ZPick				:= Mission^.ZPick + 15 ;
+			Mission^.YPick 				:= Mission^.YPick  ; //(Dimensioni_Pinza.DimTraveVerticale /2) (*-80*);	// modificado = 200
+ 			Mission^.ZPick				:= Mission^.ZPick +(10) ;//+ 15 ;
 			Mission^.ZPickApproach		:= Mission^.ZPick;
 		 END_IF
 		
@@ -2185,12 +2213,12 @@ IF LatoPrelievo = 180 THEN
 		Y_PuntoPrelievo180 := Mission^.YPick ;
 		Z_PuntoPrelievo180Bundle    := Mission^.ZPick ;
 		IF Mission^.YDim  < 1300 THEN
-				Mission^.YPick 				:= Mission^.YPick - (Dimensioni_Pinza.DimTraveVerticale -35) ;//(Dimensioni_Pinza.DimTraveVerticale /2) (*-70*)  ;	// modificado = 200
-				Mission^.ZPick				:= Mission^.ZPick + (25 +20) ;
+				Mission^.YPick 				:= Mission^.YPick  ; //(Dimensioni_Pinza.DimTraveVerticale -35) ;//(Dimensioni_Pinza.DimTraveVerticale /2) (*-70*)  ;	// modificado = 200
+				Mission^.ZPick				:= Mission^.ZPick + (0) ;
 				Mission^.ZPickApproach		:= Mission^.ZPick;		
 			ELSE
-				Mission^.YPick 				:= Mission^.YPick - 60 ; //(Dimensioni_Pinza.DimTraveVerticale /2) (*-70*)  ;	// modificado = 200
-				Mission^.ZPick				:= Mission^.ZPick + 28 ;
+				Mission^.YPick 				:= Mission^.YPick +(5)(* - 60 *); //(Dimensioni_Pinza.DimTraveVerticale /2) (*-70*)  ;	// modificado = 200
+				Mission^.ZPick				:= Mission^.ZPick + 30 ;
 				Mission^.ZPickApproach		:= Mission^.ZPick;		
 			
 		END_IF
@@ -2200,7 +2228,7 @@ IF LatoPrelievo = 180 THEN
 
 ELSIF LatoPrelievo = 0 THEN
 	//Mission^.JPick := 3;
-	IF HMI_OffsetDepositoLastra.J0 > 4 THEN 
+	IF HMI_OffsetDepositoLastra.J0 > 5 THEN 
 		Mission^.JPick := 4;
 	ELSIF HMI_OffsetDepositoLastra.J0 <> 0 THEN 
 		Mission^.JPick := HMI_OffsetDepositoLastra.J0;	
@@ -2211,11 +2239,11 @@ ELSIF LatoPrelievo = 0 THEN
 	
 	Z_PuntoPrelievo180Bundle    := Mission^.ZPick ;
 	IF Mission^.YDim  < 1300 THEN
-			Mission^.YPick 				:= Mission^.YPick -0 ; // + 50 (*+ 50 *);
+			Mission^.YPick 				:= Mission^.YPick ; // +100 ;   //pequeña a 0                     // + 50 (*+ 50 *);
 			Mission^.ZPick				:= Mission^.ZPick + (20) ; // pieza pequeña
 			Mission^.ZPickApproach		:= Mission^.ZPick;
 		ELSE
-			Mission^.YPick 				:= Mission^.YPick  + 25; // + 50 (*+ 50 *);
+			Mission^.YPick 				:= Mission^.YPick +10 ;//+ (Dimensioni_Pinza.DimTraveVerticale /2) ; //+ 100; // + 50 (*+ 50 *);
 			Mission^.ZPick				:= Mission^.ZPick + 12 ;
 			Mission^.ZPickApproach		:= Mission^.ZPick;	
 	END_IF
@@ -2302,10 +2330,11 @@ ELSIF LatoDeposito = 0 THEN
 	//@@@@@@@@@@@@@@@@@@@@@@Para Quitar@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 	//HMI_OffsetDepositoLastra.Z0 :=HMI_OffsetDepositoLastra.Z180 +10 ;
 	//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-	TFWAM_CreaMissione_DepLastraDaWA.Offset_Pallet_Y_0 := HMI_OffsetDepositoLastra.Y0;
+	TFWAM_CreaMissione_DepLastraDaWA.Offset_Pallet_Y_0 := HMI_OffsetDepositoLastra.Y0 ;
 	TFWAM_CreaMissione_DepLastraDaWA.Offset_Pallet_Z_0 := HMI_OffsetDepositoLastra.Z0;
 	TFWAM_CreaMissione_DepLastraDaWA.Offset_Pallet_Z_90  := 0;
-	AngoloDepositoLastra := 1;
+	//#############modficado 21-1-2026
+	AngoloDepositoLastra := 0; //AngoloDepositoLastra := 1;
 END_IF
 // Calculo Del Ingombro Pinza Mision deposito lastra
 TFCalcoliIngombroPinza(Mission := Mission,
@@ -2339,6 +2368,11 @@ TFCalcoliIngombroPinza(Mission := Mission,
 						ScostamentoVerticalePuntoCentrale := ADR(ScostamentoVerticalePuntoCentrale));
 
 ScostamentoVerticalePuntoCentrale := ABS(Dimensioni_Pinza.Spessore * COS(deg_to_rad(-90+AngoloDepositoLastra))-Dimensioni_Pinza.Spessore);		
+IF HabilitacionFormacionNueva THEN
+	FormaturaBundleRT[WorkAreaProductionList^[Mission^.PPlace].NumeroListaAssociata] := FormaturaWa[Mission^.PPlace];
+	FormaturaAFRAMERT[WorkAreaProductionList^[Mission^.PPlace].NumeroListaAssociata] := FormaturaWa[Mission^.PPlace];
+	;
+END_IF
 
 //Z prelievo a seconda della tipologia 
 IF WorkareaState^[Mission^.PPlace].Supporto.Tipologia = e_Tipo_Pallet.BUNDLE THEN //Se ho in DEPOSITO il supporto di tipo BUNDLE
@@ -2786,7 +2820,9 @@ END_IF	]]></ST>
       <LineId Id="49181" Count="16" />
       <LineId Id="49179" Count="0" />
       <LineId Id="46620" Count="3" />
-      <LineId Id="48445" Count="5" />
+      <LineId Id="48445" Count="0" />
+      <LineId Id="49563" Count="1" />
+      <LineId Id="48446" Count="4" />
       <LineId Id="49025" Count="0" />
       <LineId Id="48451" Count="15" />
       <LineId Id="48529" Count="0" />
@@ -2795,6 +2831,7 @@ END_IF	]]></ST>
       <LineId Id="48532" Count="4" />
       <LineId Id="48467" Count="0" />
       <LineId Id="48537" Count="0" />
+      <LineId Id="49565" Count="1" />
       <LineId Id="48468" Count="21" />
       <LineId Id="48560" Count="0" />
       <LineId Id="48558" Count="1" />
@@ -2808,6 +2845,7 @@ END_IF	]]></ST>
       <LineId Id="48513" Count="0" />
       <LineId Id="48438" Count="0" />
       <LineId Id="46630" Count="2" />
+      <LineId Id="49567" Count="1" />
       <LineId Id="48175" Count="0" />
       <LineId Id="48208" Count="0" />
       <LineId Id="49370" Count="0" />
@@ -2820,6 +2858,7 @@ END_IF	]]></ST>
       <LineId Id="49377" Count="0" />
       <LineId Id="48214" Count="14" />
       <LineId Id="48178" Count="1" />
+      <LineId Id="49569" Count="0" />
       <LineId Id="48229" Count="1" />
       <LineId Id="49365" Count="0" />
       <LineId Id="49401" Count="0" />
@@ -2852,14 +2891,20 @@ END_IF	]]></ST>
       <LineId Id="47829" Count="0" />
       <LineId Id="47851" Count="0" />
       <LineId Id="47830" Count="0" />
+      <LineId Id="49748" Count="0" />
       <LineId Id="47834" Count="0" />
       <LineId Id="47845" Count="1" />
       <LineId Id="47836" Count="0" />
       <LineId Id="47847" Count="0" />
       <LineId Id="47850" Count="0" />
       <LineId Id="47849" Count="0" />
-      <LineId Id="47838" Count="1" />
-      <LineId Id="47835" Count="0" />
+      <LineId Id="47838" Count="0" />
+      <LineId Id="49744" Count="0" />
+      <LineId Id="49730" Count="0" />
+      <LineId Id="49761" Count="0" />
+      <LineId Id="49749" Count="0" />
+      <LineId Id="49751" Count="9" />
+      <LineId Id="49750" Count="0" />
       <LineId Id="46692" Count="25" />
       <LineId Id="48871" Count="0" />
       <LineId Id="46719" Count="186" />
@@ -3039,6 +3084,10 @@ END_IF	]]></ST>
       <LineId Id="1245" Count="3" />
       <LineId Id="1235" Count="0" />
       <LineId Id="843" Count="3" />
+      <LineId Id="1924" Count="1" />
+      <LineId Id="1929" Count="1" />
+      <LineId Id="1927" Count="1" />
+      <LineId Id="1926" Count="0" />
       <LineId Id="1339" Count="0" />
       <LineId Id="848" Count="0" />
       <LineId Id="1635" Count="0" />
@@ -3151,7 +3200,7 @@ END_IF	]]></ST>
       <LineId Id="1847" Count="0" />
       <LineId Id="1837" Count="0" />
       <LineId Id="1831" Count="0" />
-      <LineId Id="1833" Count="0" />
+      <LineId Id="1936" Count="0" />
       <LineId Id="1846" Count="0" />
       <LineId Id="1835" Count="0" />
       <LineId Id="1834" Count="0" />
@@ -3205,11 +3254,13 @@ END_IF	]]></ST>
       <LineId Id="1708" Count="0" />
       <LineId Id="1514" Count="1" />
       <LineId Id="1544" Count="0" />
+      <LineId Id="1937" Count="0" />
       <LineId Id="1517" Count="0" />
       <LineId Id="1485" Count="0" />
       <LineId Id="943" Count="2" />
       <LineId Id="1691" Count="0" />
       <LineId Id="946" Count="27" />
+      <LineId Id="1931" Count="4" />
       <LineId Id="1520" Count="0" />
       <LineId Id="1528" Count="0" />
       <LineId Id="1673" Count="0" />
