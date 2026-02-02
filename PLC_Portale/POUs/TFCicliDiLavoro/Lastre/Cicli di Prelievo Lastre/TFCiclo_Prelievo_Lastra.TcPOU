@@ -652,7 +652,7 @@ IF   Ciclo^.Passo <> 1000  AND NOT  MachinePalletizer_TF.OUT.StartTilter AND Mac
 ELSE
 	ciclo^.PassoDopoInterruzzione := 0 ;
 END_IF
-
+PosicionJSalida    := PosicionJActual ;
 IF NOT InterrompiCiclo THEN
 	IF Ciclo^.Stato = TERMINATO OR Ciclo^.Stato = ANNULLATO THEN
 		Ciclo^.Passo 	:= 0;
@@ -666,7 +666,7 @@ IF NOT InterrompiCiclo THEN
 			0:  Ciclo^.Stato 		:= IN_ESECUZIONE;
 				ReqStartAspirazione := FALSE;
 				STEPDone 			:= FALSE;
-				PosicionJSalida    := 0 ;
+				
 				
 				IF Modules^.Pinza.CmdNext.Code = '' AND NOT PinzaInPresa THEN
 					TFParametersArrayClear(ADR(ParametersArray));
@@ -798,7 +798,7 @@ IF NOT InterrompiCiclo THEN
 							IF 	Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = TERMINATO  THEN
 								PruLineaContactos := (PosRobot = NuPosGuiroPiking  AND PikingConCavallete) 
 												OR (( NOT MultiplesCavalletesReceta 
-												OR PosicionJDestino = PosicionJOrigen) AND NOT PikingConCavallete) ;
+												OR PosicionJPplace = PosicionJPpick) AND NOT PikingConCavallete) ;
 							
 								
 										
@@ -810,7 +810,7 @@ IF NOT InterrompiCiclo THEN
 								*)
 								
 								
-								IF (AngulosDiferentes OR PosicionJDestino <> PosicionJActual)  AND (RobotWorkAreaCavallete OR MultiplesCavalletesReceta) THEN 
+								IF (AngulosDiferentes OR PosicionJPplace <> PosicionJActual)  AND (RobotWorkAreaCavallete OR MultiplesCavalletesReceta) THEN 
 									Temp_UINT [1] := Temp_UINT [1]+1;
 									
 									IF PosicionJActual = 0 THEN
@@ -837,7 +837,7 @@ IF NOT InterrompiCiclo THEN
 									END_IF
 									IF PosicionJActual = 180 THEN
 										Cnt_Int[2] := Cnt_Int [2]+1;
-										IF  PosicionJActual = PosicionJOrigen    THEN
+										IF  PosicionJActual = PosicionJPpick    THEN
 											Cnt_Int[3] := Cnt_Int [3]+1;
 											Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
 											Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
@@ -868,7 +868,7 @@ IF NOT InterrompiCiclo THEN
 											END_IF
 										END_IF
 										
-										IF AngulosDiferentes AND PosicionJOrigen = 0  THEN 
+										IF AngulosDiferentes AND PosicionJPpick = 0  THEN 
 											Cnt_Int[4] := Cnt_Int [4]+1;
 											
 											Programma_J[Pos180TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
@@ -888,7 +888,7 @@ IF NOT InterrompiCiclo THEN
 											END_IF
 										END_IF
 										
-										IF  PosicionJOrigen = 90   THEN
+										IF  PosicionJPpick = 90   THEN
 											Cnt_Int[3] := Cnt_Int [3]+1;
 											Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
 											Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
@@ -905,7 +905,7 @@ IF NOT InterrompiCiclo THEN
 										
 									END_IF
 									
-									IF PosicionJActual = 90 AND PosicionJOrigen = 0 THEN
+									IF PosicionJActual = 90 AND PosicionJPpick = 0 THEN
 										Cnt_Int[5] := Cnt_Int [5]+1;
 										Programma_Y[Y_PosPasillo0grados].Stato 			:= DA_ESEGUIRE;
 										Programma_Y[Y_PosPasillo0grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
@@ -921,7 +921,7 @@ IF NOT InterrompiCiclo THEN
 									END_IF
 									
 									
-									IF PosicionJActual = 90 AND PosicionJOrigen = 180 THEN
+									IF PosicionJActual = 90 AND PosicionJPpick = 180 THEN
 										Cnt_Int[6] := Cnt_Int [6]+1;
 										Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
 										Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
@@ -936,7 +936,7 @@ IF NOT InterrompiCiclo THEN
 										END_IF
 									END_IF
 									//PosicionJSalida := PosicionJActual ;
-								ELSIF NOT AngulosDiferentes AND RobotWorkAreaCavallete AND PosicionJDestino = PosicionJActual  THEN
+								ELSIF NOT AngulosDiferentes AND (RobotWorkAreaCavallete  OR RobotCentroPosX  OR EjeYPos180Ingombro OR EjeYPos0Ingombro or EjeYPosFueraIngombro )AND PosicionJPplace = PosicionJActual  THEN
 										Cnt_Int[7] := Cnt_Int [7]+1;
 										Programma_Y[Y_PosFuoriIngombroVuotoLastra].Stato 				:= DA_ESEGUIRE;
 										Programma_Y[Y_PosFuoriIngombroVuotoLastra].InterpolaAsse 		:= No_INTERPOLAZIONE_ASSE;
@@ -952,7 +952,7 @@ IF NOT InterrompiCiclo THEN
 											Ciclo^.Passo := 27;
 										END_IF
 										
-								ELSIF  (PosRobot = NuPosGuiroPiking  AND PikingConCavallete) OR (( NOT MultiplesCavalletesReceta OR PosicionJDestino = PosicionJOrigen) AND NOT PikingConCavallete)   THEN
+								ELSIF  (PosRobot = NuPosGuiroPiking  AND PikingConCavallete) OR (( NOT MultiplesCavalletesReceta OR PosicionJPplace = PosicionJPpick) AND NOT PikingConCavallete)   THEN
 										Cnt_Int[8] := Cnt_Int [8]+1;
 										IF  NOT AngulosDiferentes AND  (PikingConCavallete OR WorkAreaState[PosRobot].Supporto.Tipologia <> CAVALLETTO   )THEN 
 											Programma_Y[Y_PosFuoriIngombroVuotoLastra].Stato 				:= DA_ESEGUIRE;
@@ -980,9 +980,9 @@ IF NOT InterrompiCiclo THEN
 										 END_IF
 										 
 										
-								ELSIF (AngulosDiferentes OR PosicionJDestino <> PosicionJActual)  AND WorkAreaState[PosRobot].Supporto.Tipologia <> CAVALLETTO AND  PikingConCavallete AND  NuPosGuiroPiking <> PosRobot  THEN
+								ELSIF (AngulosDiferentes OR PosicionJPplace <> PosicionJActual)  AND WorkAreaState[PosRobot].Supporto.Tipologia <> CAVALLETTO AND  PikingConCavallete AND  NuPosGuiroPiking <> PosRobot  THEN
 									Cnt_Int[9] := Cnt_Int [9]+1;	
-									IF PosicionJOrigen = 0 THEN
+									IF PosicionJPpick = 0 THEN
 											
 										(*
 										//********************************************************************
@@ -1004,7 +1004,7 @@ IF NOT InterrompiCiclo THEN
 										END_IF
 										
 									END_IF
-									IF PosicionJOrigen = 180 THEN
+									IF PosicionJPpick = 180 THEN
 										Cnt_Int[10] := Cnt_Int [10]+1;
 										Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
 										Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
@@ -1024,13 +1024,13 @@ IF NOT InterrompiCiclo THEN
 				END_IF
 			27:	 
 				Temp_Bool[84] := 
-							PosicionJOrigen = PosicionJActual OR NOT MultiplesCavalletesReceta	 ; 
+							PosicionJPpick = PosicionJActual OR NOT MultiplesCavalletesReceta	 ; 
 				Temp_Bool[99]:= Programma_Y[Y_PosFuoriIngombroVuotoLastra].Stato = TERMINATO AND 
 						Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = TERMINATO AND 
 						(Programma_J[J_PosFuoriIngombro].Stato = TERMINATO OR     
-						(Programma_J[Pos0TrasporteCavallete].Stato = TERMINATO AND PosicionJOrigen = 0 ) OR
-						(Programma_J[Pos180TrasporteCavallete].Stato = TERMINATO AND PosicionJOrigen = 180) OR 
-							(PosicionJOrigen = PosicionJActual OR NOT MultiplesCavalletesReceta) ); 
+						(Programma_J[Pos0TrasporteCavallete].Stato = TERMINATO AND PosicionJPpick = 0 ) OR
+						(Programma_J[Pos180TrasporteCavallete].Stato = TERMINATO AND PosicionJPpick = 180) OR 
+							(PosicionJPpick = PosicionJActual OR NOT MultiplesCavalletesReceta) ); 
 					
 				IF  ((Programma_Y[Y_PosFuoriIngombroVuotoLastra].Stato = INTERROTTO AND ProgramaEjes.EjeY = 106) OR 
 					(Programma_Y[Y_PosPasillo0grados].Stato = INTERROTTO AND ProgramaEjes.EjeY = 128) OR 
@@ -1045,7 +1045,7 @@ IF NOT InterrompiCiclo THEN
 					
 				ELSE	
 				//IF PosicionJDestino <> PosicionJActual AND  PosRobot <> NuPosGuiroPiking  THEN
-				IF PosicionJOrigen <> PosicionJActual AND  (PosRobot <> NuPosGuiroPiking AND NuPosGuiroPiking <> 0 or WorkAreaState[Mission^.PPlace].Supporto.Tipologia <> CAVALLETTO)  THEN
+				IF PosicionJPpick <> PosicionJActual AND  (PosRobot <> NuPosGuiroPiking AND NuPosGuiroPiking <> 0 or WorkAreaState[Mission^.PPlace].Supporto.Tipologia <> CAVALLETTO)  THEN
 					IF (EjeYPos0Ingombro OR EjeYPos180Ingombro) AND Temp_Bool[57] AND PosRobot <> NuPosGuiroPiking AND NuPosGuiroPiking <> 0  THEN 
 								Programma_X[X_PosGiroPiezaTraCavallete].Stato 			:= DA_ESEGUIRE;
 								Programma_X[X_PosGiroPiezaTraCavallete].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
@@ -1199,11 +1199,11 @@ IF NOT InterrompiCiclo THEN
 																								 AND 
 						Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = TERMINATO AND
 						(Programma_J[Pos0TrasporteCavallete].Stato = TERMINATO AND PosicionJActual = 0 OR
-						Programma_J[Pos180TrasporteCavallete].Stato = TERMINATO AND PosicionJActual = 180 OR PosicionJOrigen = PosicionJActual  ) (* AND PosicionJSalida <> PosicionJDestino AND PosicionJDestino <> 90*)
+						Programma_J[Pos180TrasporteCavallete].Stato = TERMINATO AND PosicionJActual = 180 OR PosicionJPpick = PosicionJActual  ) (* AND PosicionJSalida <> PosicionJDestino AND PosicionJDestino <> 90*)
 						AND TFAsseInFinestra(Posizione_Attuale := Modules^.AX_X.Ax^.AxRef^.NcToPlc.ActPos ,
  							Posizione_Finale := Programma_X[X_PosStartLentaPrelievoLastra].Quota_Destinazione ,FinestraDiControllo := 30.0 )
 						AND Temp_Bool[100]  THEN 
-						 IF PosicionJOrigen <> PosicionJActual AND NOT RobotWorkAreaCavallete  THEN
+						 IF PosicionJPpick <> PosicionJActual AND NOT RobotWorkAreaCavallete  THEN
 							// Muevo El Eje y Cota De giro pieza
 								Programma_Y[Y_PosgiroPieza].Stato 				:= DA_ESEGUIRE;
 								Programma_Y[Y_PosgiroPieza].InterpolaAsse 		:= No_INTERPOLAZIONE_ASSE;
@@ -1229,7 +1229,7 @@ IF NOT InterrompiCiclo THEN
 					Programma_Y[Y_PosgiroPieza].Stato = INTERROTTO OR 
 					Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = INTERROTTO OR 
 					(Programma_J[Pos0TrasporteCavallete].Stato = INTERROTTO AND PosicionJSalida = 0 )OR
-					(Programma_J[Pos180TrasporteCavallete].Stato = INTERROTTO AND PosicionJSalida = 180)  AND PosicionJActual <> PosicionJDestino AND PosicionJDestino <> 90 THEN 
+					(Programma_J[Pos180TrasporteCavallete].Stato = INTERROTTO AND PosicionJSalida = 180)  AND PosicionJActual <> PosicionJPplace AND PosicionJPplace <> 90 THEN 
 						Ciclo^.Passo := 29;
 				ELSE	
 					IF Programma_X[X_PosStartLentaPrelievoLastra].Stato = TERMINATO AND
@@ -1237,7 +1237,7 @@ IF NOT InterrompiCiclo THEN
 						Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = TERMINATO AND
 						
 						((Programma_J[Pos0TrasporteCavallete].Stato = TERMINATO AND PosicionJSalida = 0 )OR
-						(Programma_J[Pos180TrasporteCavallete].Stato = TERMINATO AND PosicionJSalida = 180) ) AND PosicionJActual <> PosicionJOrigen AND PosicionJDestino <> 90 THEN 
+						(Programma_J[Pos180TrasporteCavallete].Stato = TERMINATO AND PosicionJSalida = 180) ) AND PosicionJActual <> PosicionJPpick AND PosicionJPplace <> 90 THEN 
 						// Muevo El Eje J Cota De DejarPieza
 						Programma_J[J_PosFuoriIngombro].Stato 						:= DA_ESEGUIRE;
 						Programma_J[J_PosFuoriIngombro].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
@@ -1283,7 +1283,7 @@ IF NOT InterrompiCiclo THEN
 						((Programma_J[Pos0TrasporteCavallete].Stato 			= TERMINATO AND ProgramaEjes.EjeJ = 0) OR
 						(Programma_J[Pos180TrasporteCavallete].Stato 			= TERMINATO AND ProgramaEjes.EjeJ = 180))	THEN 
 						
-						IF WorkAreaState[PosRobot].Supporto.Tipologia = BUNDLE AND PosicionJActual <> PosicionJDestino THEN
+						IF WorkAreaState[PosRobot].Supporto.Tipologia = BUNDLE AND PosicionJActual <> PosicionJPplace THEN
 							
 							Programma_Y[Y_PosgiroPieza].Stato 			:= DA_ESEGUIRE;
 							Programma_Y[Y_PosgiroPieza].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;

@@ -1668,7 +1668,8 @@ CASE VERSO_PALLETTIZZATORE OF
 							 	( (WorkAreaState^[PosRobot].Supporto.Tipologia = CAVALLETTO OR WorkAreaState^[Mission^.PPlace].Supporto.Tipologia = CAVALLETTO ) AND ModuleAX_Y^.Ax^.Status.ActPosition + IngombroDestinazioneY_Pos < WorkFootprint^[6].Y )THEN //Se la pinza è in ingombro con il cavalletto verso SX  
 							 	IF WorkAreaState^[PosRobot].Supporto.Tipologia = CAVALLETTO OR  
 											WorkAreaState^[Mission^.PPlace].Supporto.Tipologia = CAVALLETTO THEN
-									IF WorkAreaState^[Mission^.PPlace].Supporto.Tipologia = CAVALLETTO AND WorkAreaManager^.State = 	WAMANAGER_CICLO_DEPOSITO_LASTRA_WA_RUN  THEN
+									IF WorkAreaState^[Mission^.PPlace].Supporto.Tipologia = CAVALLETTO AND (WorkAreaManager^.State = 	WAMANAGER_CICLO_DEPOSITO_LASTRA_WA_RUN OR 
+											(PosicionJPpick = PosicionJPplace AND PosicionJActual = PosicionJPplace AND WorkAreaManager^.State = 	WAMANAGER_CICLO_PRELIEVO_LASTRA_WA_RUN  ) ) THEN
 											QuotaFuoriIngombro_Y_Calcolata := 
 													   //%%%%%%%%%%%%%%%%modificado 18-7-2025
 																			MAX(QuotaFuoriIngombro_Y_Calcolata,
@@ -1677,6 +1678,16 @@ CASE VERSO_PALLETTIZZATORE OF
 																			IngombroDestinazioneY_Pos - *) 
 																			+ Max (OffsetSicurezza.Y.Avuoto ,Dimensioni_Pinza.Spessore)           )  ;
 									NuIngombroYCalculado180G_Depuracion := 6;
+									// Añadido 2-2-2026
+								ELSIF ( PosicionJActual = 180  AND  (PosAcEjeY.PosActual_180Grados OR PosAcEjeY.PosActualFueraIngombroCAL ) ) OR 
+									 ( PosicionJActual = 0  AND PosicionJPplace = 180 AND  (PosAcEjeY.PosActual_0Grados OR PosAcEjeY.PosActualFueraIngombroCAL ) ) 																								 THEN
+										QuotaFuoriIngombro_Y_Calcolata := 
+													   //%%%%%%%%%%%%%%%%modificado 18-7-2025
+																			MAX(QuotaFuoriIngombro_Y_Calcolata,
+																			QuotaCentroPostazionePiking + 						(* Quota Y Postazione *)																									
+																			WorkAreaState^[Mission^.PPlace].Supporto.YDim/2 (*-	        (* Dimensione/2 del Pallet/Cassa/Cavallina *)
+																			IngombroDestinazioneY_Pos - *) 
+																			+ Max (OffsetSicurezza.Y.Avuoto ,Dimensioni_Pinza.Spessore)           )  ;
 									ELSE
 										IF Mission^.PPick = PosRobot AND( Mission^.JPick <> Mission^.JPlace OR ModuleAX_J^.Ax^.Status.ActPosition < 85) THEN
 														   
@@ -3166,9 +3177,15 @@ END_IF*)]]></ST>
       <LineId Id="1314" Count="0" />
       <LineId Id="1756" Count="0" />
       <LineId Id="1733" Count="0" />
+      <LineId Id="1931" Count="0" />
       <LineId Id="1748" Count="5" />
       <LineId Id="1747" Count="0" />
       <LineId Id="1892" Count="0" />
+      <LineId Id="1940" Count="0" />
+      <LineId Id="1932" Count="0" />
+      <LineId Id="1943" Count="0" />
+      <LineId Id="1934" Count="5" />
+      <LineId Id="1933" Count="0" />
       <LineId Id="1758" Count="0" />
       <LineId Id="1768" Count="0" />
       <LineId Id="1788" Count="0" />

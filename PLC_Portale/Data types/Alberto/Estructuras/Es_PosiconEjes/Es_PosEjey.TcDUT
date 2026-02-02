@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
+  <DUT Name="Es_PosEjey" Id="{83e53a4d-f071-4a64-9ac2-f6571719473e}">
+    <Declaration><![CDATA[TYPE Es_PosEjey :
+STRUCT
+	PosActual_0Grados 			: BOOL ;
+	PosActual_180Grados 		: BOOL ;
+	PosActualFueraIngombroCAL 	: BOOL ;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

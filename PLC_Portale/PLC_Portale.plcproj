@@ -18,14 +18,15 @@
   </PropertyGroup>
   <ItemGroup>
     <Folder Include="Data types" />
-    <Folder Include="Data types\AlbertoPruevas\BloqueFunciones\CalculoFormaciones" />
-    <Folder Include="Data types\AlbertoPruevas\Estructuras" />
-    <Folder Include="Data types\AlbertoPruevas\Estructuras\Es_FormacionCaballete" />
-    <Folder Include="Data types\AlbertoPruevas\Estructuras\Es_FormacionCaballete\EstructuraCaballetePiking" />
-    <Folder Include="Data types\AlbertoPruevas\Funciones" />
-    <Folder Include="Data types\AlbertoPruevas\BloqueFunciones" />
-    <Folder Include="Data types\AlbertoPruevas\Enumeraciones" />
-    <Folder Include="Data types\AlbertoPruevas\Funciones\FuncionesFormaciones" />
+    <Folder Include="Data types\Alberto\BloqueFunciones\CalculoFormaciones" />
+    <Folder Include="Data types\Alberto\Estructuras" />
+    <Folder Include="Data types\Alberto\Estructuras\Es_FormacionCaballete" />
+    <Folder Include="Data types\Alberto\Estructuras\Es_FormacionCaballete\EstructuraCaballetePiking" />
+    <Folder Include="Data types\Alberto\Estructuras\Es_PosiconEjes" />
+    <Folder Include="Data types\Alberto\Funciones" />
+    <Folder Include="Data types\Alberto\BloqueFunciones" />
+    <Folder Include="Data types\Alberto\Enumeraciones" />
+    <Folder Include="Data types\Alberto\Funciones\FuncionesFormaciones" />
     <Folder Include="Data types\DatiVari" />
     <Folder Include="Data types\DatiVari\EAP" />
     <Folder Include="Data types\DatiVari\Workorder" />
@@ -33,7 +34,7 @@
     <Folder Include="Data types\Enum\Trasporti" />
     <Folder Include="Data types\LGV" />
     <Folder Include="Data types\Enum" />
-    <Folder Include="Data types\AlbertoPruevas" />
+    <Folder Include="Data types\Alberto" />
     <Folder Include="Data types\Nuove" />
     <Folder Include="Data types\Picking" />
     <Folder Include="Data types\Programmi Movimento\Enum Programmi" />
@@ -103,85 +104,88 @@
     </Folder>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Data types\AlbertoPruevas\BloqueFunciones\CalculoFormaciones\Fb_CalculoCoordenadasFinalesFormacion.TcPOU">
+    <Compile Include="Data types\Alberto\BloqueFunciones\CalculoFormaciones\Fb_CalculoCoordenadasFinalesFormacion.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\BloqueFunciones\CalculoFormaciones\Fb_CalculoTodo180CoordenadasFinales.TcPOU">
+    <Compile Include="Data types\Alberto\BloqueFunciones\CalculoFormaciones\Fb_CalculoTodo180CoordenadasFinales.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\BloqueFunciones\CalculoFormaciones\Fb_Fb_CalculoTodo0CoordenadasFinales.TcPOU">
+    <Compile Include="Data types\Alberto\BloqueFunciones\CalculoFormaciones\Fb_Fb_CalculoTodo0CoordenadasFinales.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\BloqueFunciones\Fb_SensoresTasteggio.TcPOU">
+    <Compile Include="Data types\Alberto\BloqueFunciones\Fb_SensoresTasteggio.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Enumeraciones\E_Ul_RecogidaCaballete.TcDUT">
+    <Compile Include="Data types\Alberto\Enumeraciones\E_Ul_RecogidaCaballete.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Enumeraciones\E_ZonaTrabajoRobot.TcDUT">
+    <Compile Include="Data types\Alberto\Enumeraciones\E_ZonaTrabajoRobot.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Estructuras\En_TipoCogerLastra.TcDUT">
+    <Compile Include="Data types\Alberto\Estructuras\En_TipoCogerLastra.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Estructuras\Es_FormacionCaballete\EstructuraCaballetePiking\ES_DatosPosCaballete.TcDUT">
+    <Compile Include="Data types\Alberto\Estructuras\Es_FormacionCaballete\EstructuraCaballetePiking\ES_DatosPosCaballete.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Estructuras\Es_FormacionCaballete\EstructuraCaballetePiking\Es_PiezasCaballetePiking.TcDUT">
+    <Compile Include="Data types\Alberto\Estructuras\Es_FormacionCaballete\EstructuraCaballetePiking\Es_PiezasCaballetePiking.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Estructuras\Es_FormacionCaballete\Es_CoordenadasCaballeteLadoA.TcDUT">
+    <Compile Include="Data types\Alberto\Estructuras\Es_FormacionCaballete\Es_CoordenadasCaballeteLadoA.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Estructuras\Es_FormacionCaballete\Es_CoordenadasCaballeteLadoA_ladoB.TcDUT">
+    <Compile Include="Data types\Alberto\Estructuras\Es_FormacionCaballete\Es_CoordenadasCaballeteLadoA_ladoB.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Estructuras\Es_FormacionCaballete\Es_CoordenadasCaballeteLadoB.TcDUT">
+    <Compile Include="Data types\Alberto\Estructuras\Es_FormacionCaballete\Es_CoordenadasCaballeteLadoB.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Estructuras\Es_FormacionCaballete\ES_dimensionPiezaLadoA_ladoB.TcDUT">
+    <Compile Include="Data types\Alberto\Estructuras\Es_FormacionCaballete\ES_dimensionPiezaLadoA_ladoB.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Estructuras\Es_FormacionCaballete\Es_NumeroPiezasCaballete.TcDUT">
+    <Compile Include="Data types\Alberto\Estructuras\Es_FormacionCaballete\Es_NumeroPiezasCaballete.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Estructuras\Es_FormacionCaballete\ES_SpesoreLastra_A_B.TcDUT">
+    <Compile Include="Data types\Alberto\Estructuras\Es_FormacionCaballete\ES_SpesoreLastra_A_B.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Estructuras\Es_Ingombro_PorPosicion.TcDUT">
+    <Compile Include="Data types\Alberto\Estructuras\Es_Ingombro_PorPosicion.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Estructuras\Es_LadosCaballete.TcDUT">
+    <Compile Include="Data types\Alberto\Estructuras\Es_LadosCaballete.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Estructuras\Es_PeticionIngreseo.TcDUT">
+    <Compile Include="Data types\Alberto\Estructuras\Es_PeticionIngreseo.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Estructuras\Es_PiezasCaballete.TcDUT">
+    <Compile Include="Data types\Alberto\Estructuras\Es_PiezasCaballete.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Estructuras\ProgramaEjecucion.TcDUT">
+    <Compile Include="Data types\Alberto\Estructuras\Es_PosiconEjes\Es_PosEjey.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Funciones\FuncionesFormaciones\Fun_CalculoCoordenadasFinalesFormacion.TcPOU">
+    <Compile Include="Data types\Alberto\Estructuras\ProgramaEjecucion.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Funciones\FunLadoTrabajoCaballete.TcPOU">
+    <Compile Include="Data types\Alberto\Funciones\FuncionesFormaciones\Fun_CalculoCoordenadasFinalesFormacion.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Funciones\FunLadoTrabajoCaballete_1.TcPOU">
+    <Compile Include="Data types\Alberto\Funciones\FunLadoTrabajoCaballete.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Funciones\FunLadoTrabajoCaballete_2.TcPOU">
+    <Compile Include="Data types\Alberto\Funciones\FunLadoTrabajoCaballete_1.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Funciones\Fun_NumeroPiezasLadoCaballete.TcPOU">
+    <Compile Include="Data types\Alberto\Funciones\FunLadoTrabajoCaballete_2.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Funciones\Fun_PiezaLadoCaballete.TcPOU">
+    <Compile Include="Data types\Alberto\Funciones\Fun_NumeroPiezasLadoCaballete.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\AlbertoPruevas\Funciones\Fun_SensoresTasteggio.TcPOU">
+    <Compile Include="Data types\Alberto\Funciones\Fun_PiezaLadoCaballete.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Data types\Alberto\Funciones\Fun_SensoresTasteggio.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Data types\DatiVari\EAP\ST_EAPAxeState.TcDUT">

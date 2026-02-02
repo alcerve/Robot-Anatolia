@@ -392,13 +392,7 @@ FOR In_PosRobot := 1 TO MAXAREAPRESENT DO
 				RobotWorkAreaCavallete := False ;	
 			END_IF
 		
-		 	IF 	 Modules^.AX_J.Ax^.AxRef^.NcToPlc.ActPos <85 THEN 
-					PosicionJActual := 0 ;
-				ELSIF Modules^.AX_J.Ax^.AxRef^.NcToPlc.ActPos >95 THEN
-					 PosicionJActual := 180 ;
-				ELSE
-					PosicionJActual := 90 ;
-				END_IF
+		 	
 		EXIT;
 		ELSE
 		RobotCentroPosX := FALSE ;		
@@ -471,28 +465,43 @@ END_IF
 
 
 IF 	 Mission^.JPlace <85 THEN 
-	PosicionJDestino := 0 ;
+	PosicionJPplace := 0 ;
 ELSIF Mission^.JPlace >95 THEN
-	 PosicionJDestino := 180 ;
+	 PosicionJPplace := 180 ;
 ELSE
-	PosicionJDestino := 90 ;
+	PosicionJPplace := 90 ;
 END_IF
 IF 	 Mission^.JPick <85 THEN 
-	PosicionJOrigen := 0 ;
+	PosicionJPpick := 0 ;
 ELSIF Mission^.JPick >95 THEN
-	 PosicionJOrigen := 180 ;
+	 PosicionJPpick := 180 ;
 ELSE
-	PosicionJOrigen := 90 ;
+	PosicionJPpick := 90 ;
 END_IF
 
-IF PosicionJDestino <> PosicionJOrigen  OR PosicionJActual <> PosicionJOrigen THEN 
+
+IF 	 Modules^.AX_J.Ax^.AxRef^.NcToPlc.ActPos <85 THEN 
+		PosicionJActual := 0 ;
+	ELSIF Modules^.AX_J.Ax^.AxRef^.NcToPlc.ActPos >95 THEN
+		PosicionJActual := 180 ;
+	ELSE
+		PosicionJActual := 90 ;
+END_IF
+
+IF PosicionJPplace <> PosicionJPpick  OR PosicionJActual <> PosicionJPpick THEN 
 	AngulosDiferentes := TRUE ;
 	ELSE 
 	AngulosDiferentes := FALSE ;	
 END_IF
 
-
-
+PosAcEjeY.PosActual_0Grados :=  TFAsseInFinestra(Posizione_Attuale := Modules^.AX_Y.Ax^.Status.ActPosition,
+					 Posizione_Finale := Programma_Y[Y_PosPasillo0grados].Quota_Destinazione ,FinestraDiControllo := 30.0 ) ;
+ 
+PosAcEjeY.PosActual_180Grados := TFAsseInFinestra(Posizione_Attuale := Modules^.AX_Y.Ax^.Status.ActPosition,
+ 						Posizione_Finale := Programma_Y[Y_PosPasillo180grados].Quota_Destinazione ,FinestraDiControllo := 30.0 ) ;
+ 
+ PosAcEjeY.PosActualFueraIngombroCAL := TFAsseInFinestra(Posizione_Attuale := Modules^.AX_Y.Ax^.AxRef^.NcToPlc.ActPos ,
+ Posizione_Finale := Programma_Y[Y_PosFuoriIngombroVuotoLastra].Quota_Destinazione ,FinestraDiControllo := 30.0 );
 
 
 AbilitazioCiclo_TEST_STEP := HMI_AbilitazioneCicloAStep;
@@ -792,6 +801,8 @@ CASE CmdExe.Code OF
 			(* Case 100 *)
 			100:TFStateUpdate(ADR(State),StatePOWER_END);
 				TFCommandExeClear(ADR(CmdExe));
+				TFCiclo_Prelievo_Lastra.InterrompiCiclo := FALSE;
+				TFCiclo_Prelievo_Lastra.Ciclo^.Stato := ANNULLATO ; 
 
 			ELSE
 				TFError(ErrNOCMDCASE,ErrNULL,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
@@ -1072,6 +1083,8 @@ CASE CmdExe.Code OF
 						Mission^.State 				:= MISSION_STATE_NOP;
 						MaterialeDepositatoSuLinea 	:= TRUE;//In questo modo se scarico la mattonella sulla rulliera, lei parte
 						*)
+						TFCiclo_Prelievo_Lastra.InterrompiCiclo := FALSE;
+						TFCiclo_Prelievo_Lastra.Ciclo^.Stato := ANNULLATO ; 
 					END_IF
 					TFCommandCase(ADR(CmdExe),1,CommandCase_INC);
 				END_IF
@@ -3945,6 +3958,8 @@ IF WorkFlow[NumeroWF].Enable THEN
 			TFCiclo_Prelievo_Lastra.PrelievoPezzoOrizzontale				:= Mission^.JPick = 90;
 			TFCiclo_Prelievo_Lastra.NumeroTentativiPresa					:= HMI_NumeroTentativiPresa;
 			TFCiclo_Prelievo_Lastra.Mission									:= Mission;
+			
+			
 			//TFCiclo_Prelievo_Lastra.Quota_Rotazione_StartTasteggio_Lastra   := Quota_Rotazione_StartTasteggio_Lastra ;
 			IF CommandSTEP AND NOT CommandSTEPTRIG THEN
 				TFCiclo_Prelievo_Lastra.Command_Step	:= TRUE;
@@ -4885,7 +4900,6 @@ END_IF	  ]]></ST>
       <LineId Id="117063" Count="0" />
       <LineId Id="115843" Count="2" />
       <LineId Id="115839" Count="0" />
-      <LineId Id="115828" Count="5" />
       <LineId Id="115827" Count="0" />
       <LineId Id="115603" Count="0" />
       <LineId Id="117068" Count="2" />
@@ -4906,15 +4920,21 @@ END_IF	  ]]></ST>
       <LineId Id="115835" Count="0" />
       <LineId Id="115860" Count="5" />
       <LineId Id="115859" Count="0" />
+      <LineId Id="119476" Count="7" />
+      <LineId Id="119475" Count="0" />
       <LineId Id="116088" Count="0" />
       <LineId Id="115836" Count="0" />
       <LineId Id="116089" Count="0" />
       <LineId Id="116091" Count="2" />
       <LineId Id="116096" Count="0" />
-      <LineId Id="116095" Count="0" />
+      <LineId Id="119484" Count="5" />
       <LineId Id="115837" Count="0" />
+      <LineId Id="119491" Count="0" />
       <LineId Id="115599" Count="0" />
-      <LineId Id="112100" Count="344" />
+      <LineId Id="112100" Count="297" />
+      <LineId Id="119469" Count="0" />
+      <LineId Id="119472" Count="0" />
+      <LineId Id="112398" Count="46" />
       <LineId Id="119229" Count="0" />
       <LineId Id="112445" Count="110" />
       <LineId Id="118640" Count="0" />
@@ -4937,6 +4957,7 @@ END_IF	  ]]></ST>
       <LineId Id="118702" Count="17" />
       <LineId Id="118734" Count="3" />
       <LineId Id="118754" Count="0" />
+      <LineId Id="119473" Count="1" />
       <LineId Id="118695" Count="0" />
       <LineId Id="112632" Count="22" />
       <LineId Id="119231" Count="0" />
@@ -5046,6 +5067,7 @@ END_IF	  ]]></ST>
       <LineId Id="153" Count="1" />
       <LineId Id="159" Count="5" />
       <LineId Id="94" Count="0" />
+      <LineId Id="217" Count="1" />
       <LineId Id="195" Count="0" />
       <LineId Id="167" Count="15" />
       <LineId Id="185" Count="7" />

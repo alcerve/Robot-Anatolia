@@ -1471,9 +1471,9 @@ WorkAreaState^[Mission^.PPlace].Slab[WorkAreaState^[Mission^.PPlace].P] := Missi
 WorkAreaState^[Mission^.PPlace].P := WorkAreaState^[Mission^.PPlace].P + 1;
 
 IF WorkAreaState^[Mission^.PPlace].Supporto.Tipologia = CAVALLETTO THEN 
-		IF PosicionJDestino = 0 THEN 
+		IF PosicionJPplace = 0 THEN 
 			WorkAreaState^[Mission^.PPlace].P_Cava.HMI_NumeroPezziPresentiPostazione_A_Cavaleto := WorkAreaState^[Mission^.PPlace].P_Cava.HMI_NumeroPezziPresentiPostazione_A_Cavaleto +1 ;
-		ELSIF PosicionJDestino = 180 THEN 	
+		ELSIF PosicionJPplace = 180 THEN 	
 			WorkAreaState^[Mission^.PPlace].P_Cava.HMI_NumeroPezziPresentiPostazione_B_Cavaleto := WorkAreaState^[Mission^.PPlace].P_Cava.HMI_NumeroPezziPresentiPostazione_B_Cavaleto +1 ;
 		END_IF
 END_IF
@@ -2789,9 +2789,9 @@ END_IF**)
 
 WorkAreaState^[Mission^.PPick].P := WorkAreaState^[Mission^.PPick].P - 1;
 IF WorkAreaState^[Mission^.PPick].Supporto.Tipologia = CAVALLETTO THEN 
-	IF PosicionJOrigen = 0 THEN 
+	IF PosicionJPpick = 0 THEN 
 		WorkAreaState^[Mission^.PPick].P_Cava.HMI_NumeroPezziPresentiPostazione_A_Cavaleto := WorkAreaState^[Mission^.PPick].P_Cava.HMI_NumeroPezziPresentiPostazione_A_Cavaleto -1 ;
-	ELSIF PosicionJOrigen = 180 THEN 	
+	ELSIF PosicionJPpick = 180 THEN 	
 		WorkAreaState^[Mission^.PPick].P_Cava.HMI_NumeroPezziPresentiPostazione_B_Cavaleto := WorkAreaState^[Mission^.PPick].P_Cava.HMI_NumeroPezziPresentiPostazione_B_Cavaleto -1 ;
 	END_IF
 END_IF

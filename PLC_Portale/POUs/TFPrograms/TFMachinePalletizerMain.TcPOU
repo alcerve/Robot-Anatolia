@@ -2057,11 +2057,11 @@ IF MachinePalletizer_TF.IN.Mode.Man AND
 					WorkAreaState[Mission.PPlace].P := WorkAreaState[Mission.PPlace].P +1;
 					HMI_NumeroPezziPresentiPostazione[Mission.PPlace] := HMI_NumeroPezziPresentiPostazione[Mission.PPlace] + 1;
 					IF  WorkAreaState[Mission.PPlace].Supporto.Tipologia = CAVALLETTO  THEN
-						IF PosicionJDestino = 0 THEN
+						IF PosicionJPplace = 0 THEN
 							WorkAreaState[Mission.PPlace].P_Cava.HMI_NumeroPezziPresentiPostazione_A_Cavaleto := WorkAreaState[Mission.PPlace].P_Cava.HMI_NumeroPezziPresentiPostazione_A_Cavaleto+1;
 							HMI_NumeroPezziPresentiCavallete[Mission.PPlace].HMI_NumeroPezziPresentiPostazione_A_Cavaleto := HMI_NumeroPezziPresentiCavallete[Mission.PPlace].HMI_NumeroPezziPresentiPostazione_A_Cavaleto +1 ;
 						END_IF
-						IF PosicionJDestino = 180 THEN
+						IF PosicionJPplace = 180 THEN
 							WorkAreaState[Mission.PPlace].P_Cava.HMI_NumeroPezziPresentiPostazione_B_Cavaleto := WorkAreaState[Mission.PPlace].P_Cava.HMI_NumeroPezziPresentiPostazione_B_Cavaleto+1;
 							HMI_NumeroPezziPresentiCavallete[Mission.PPlace].HMI_NumeroPezziPresentiPostazione_B_Cavaleto := HMI_NumeroPezziPresentiCavallete[Mission.PPlace].HMI_NumeroPezziPresentiPostazione_B_Cavaleto +1 ;
 						END_IF 
@@ -2085,11 +2085,11 @@ IF MachinePalletizer_TF.IN.Mode.Man AND
 					WorkAreaState[Mission.PPick].P := WorkAreaState[Mission.PPick].P +1;
 					HMI_NumeroPezziPresentiPostazione[Mission.PPick] := HMI_NumeroPezziPresentiPostazione[Mission.PPick] + 1;
 					IF  WorkAreaState[Mission.PPlace].Supporto.Tipologia = CAVALLETTO  THEN
-						IF PosicionJDestino = 0 THEN
+						IF PosicionJPplace = 0 THEN
 							WorkAreaState[Mission.PPick].P_Cava.HMI_NumeroPezziPresentiPostazione_A_Cavaleto := WorkAreaState[Mission.PPick].P_Cava.HMI_NumeroPezziPresentiPostazione_A_Cavaleto+1;
 							HMI_NumeroPezziPresentiCavallete[Mission.PPick].HMI_NumeroPezziPresentiPostazione_A_Cavaleto := HMI_NumeroPezziPresentiCavallete[Mission.PPick].HMI_NumeroPezziPresentiPostazione_A_Cavaleto +1 ;
 						END_IF
-						IF PosicionJDestino = 180 THEN
+						IF PosicionJPplace = 180 THEN
 							WorkAreaState[Mission.PPick].P_Cava.HMI_NumeroPezziPresentiPostazione_B_Cavaleto := WorkAreaState[Mission.PPick].P_Cava.HMI_NumeroPezziPresentiPostazione_B_Cavaleto+1;
 							HMI_NumeroPezziPresentiCavallete[Mission.PPick].HMI_NumeroPezziPresentiPostazione_B_Cavaleto := HMI_NumeroPezziPresentiCavallete[Mission.PPick].HMI_NumeroPezziPresentiPostazione_B_Cavaleto +1 ;
 						END_IF 

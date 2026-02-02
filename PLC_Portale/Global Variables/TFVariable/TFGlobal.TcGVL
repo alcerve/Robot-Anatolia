@@ -249,8 +249,8 @@ VAR_GLOBAL
 	RobotCentroPosX							: BOOL ;
 	CotaCentroPosRobot						:LREAL ;
 	
-	PosicionJDestino						: LREAL;
-	PosicionJOrigen							: LREAL;
+	PosicionJPplace						: LREAL;
+	PosicionJPpick							: LREAL;
 	EjeYPosFueraIngombro					: BOOL;
 	EjeYPos0Ingombro						: BOOL;
 	EjeYPos180Ingombro						: BOOL;
@@ -489,7 +489,7 @@ VAR_GLOBAL PERSISTENT
 	HabilitapikingPruevas								: BOOL;
 	HabilitacionPetEntradaNueva							: BOOL ;
 	Array_PeticionIngreso								: ARRAY [1..2] OF Es_PeticionIngreseo ;
-	aa :BOOL ;
+	PosAcEjeY											: Es_PosEjey ;
 	
 END_VAR
 
