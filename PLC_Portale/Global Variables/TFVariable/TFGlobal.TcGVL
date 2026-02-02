@@ -489,7 +489,7 @@ VAR_GLOBAL PERSISTENT
 	HabilitapikingPruevas								: BOOL;
 	HabilitacionPetEntradaNueva							: BOOL ;
 	Array_PeticionIngreso								: ARRAY [1..2] OF Es_PeticionIngreseo ;
-	hh :BOOL ;
+	aa :BOOL ;
 	
 END_VAR
 
