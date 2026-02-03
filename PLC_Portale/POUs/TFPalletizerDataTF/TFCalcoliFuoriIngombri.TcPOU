@@ -1679,8 +1679,7 @@ CASE VERSO_PALLETTIZZATORE OF
 																			+ Max (OffsetSicurezza.Y.Avuoto ,Dimensioni_Pinza.Spessore)           )  ;
 									NuIngombroYCalculado180G_Depuracion := 6;
 									// Añadido 2-2-2026
-								ELSIF ( PosicionJActual = 180  AND  (PosAcEjeY.PosActual_180Grados OR PosAcEjeY.PosActualFueraIngombroCAL ) ) OR 
-									 ( PosicionJActual = 0  AND PosicionJPplace = 180 AND  (PosAcEjeY.PosActual_0Grados OR PosAcEjeY.PosActualFueraIngombroCAL ) ) 																								 THEN
+								ELSIF ( PosicionJActual = 180 or PosicionJActual = 0 ) AND  WorkAreaManager^.State = 	WAMANAGER_CICLO_PRELIEVO_LASTRA_WA_RUN   THEN
 										QuotaFuoriIngombro_Y_Calcolata := 
 													   //%%%%%%%%%%%%%%%%modificado 18-7-2025
 																			MAX(QuotaFuoriIngombro_Y_Calcolata,
@@ -3183,7 +3182,6 @@ END_IF*)]]></ST>
       <LineId Id="1892" Count="0" />
       <LineId Id="1940" Count="0" />
       <LineId Id="1932" Count="0" />
-      <LineId Id="1943" Count="0" />
       <LineId Id="1934" Count="5" />
       <LineId Id="1933" Count="0" />
       <LineId Id="1758" Count="0" />

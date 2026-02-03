@@ -226,6 +226,7 @@ VAR
 	CavalletesEstacionesRobot: INT;
 	PruCiclo: BOOL;
 	CotaPosyGiroPieza: LREAL;
+	VentanaPosCabeza: REAL;
 END_VAR
 
 ]]></Declaration>
@@ -250,6 +251,7 @@ IF NOT Init THEN
 	Init := TRUE;
 END_IF
 PosRobot := 0 ;
+PosCabeza := 0 ;
 RobotWorkAreaCavallete := FALSE ;
 
 NuEstacionesConCavallete := 0;	
@@ -399,6 +401,56 @@ FOR In_PosRobot := 1 TO MAXAREAPRESENT DO
 		
 	END_IF
 END_FOR 
+
+IF PX_GripPresenceFiltrata THEN
+	VentanaPosCabeza := max(Mission^.XDim,3000 ) ;
+ELSE
+	VentanaPosCabeza := Dimensioni_Pinza.Lunghezza ;
+END_IF
+ posXCabeza := Modules^.AX_X.Ax^.AxRef^.NcToPlc.ActPos + VentanaPosCabeza /2 ;
+ posXCabeza1 := Modules^.AX_X.Ax^.AxRef^.NcToPlc.ActPos - VentanaPosCabeza /2 ;
+FOR In_PosRobot := 1 TO MAXAREAPRESENT DO
+	IF TFAsseInFinestra(Posizione_Attuale:= posXCabeza ,Posizione_Finale:= WorkArea^[In_PosRobot].X ,
+								FinestraDiControllo :=  WorkAreaState^[In_PosRobot].Supporto.XDim   ) OR 
+	TFAsseInFinestra(Posizione_Attuale:= posXCabeza1 ,Posizione_Finale:= WorkArea^[In_PosRobot].X ,
+								FinestraDiControllo :=  WorkAreaState^[In_PosRobot].Supporto.XDim  ) THEN
+								
+					
+		PosCabeza := In_PosRobot ;
+		CabezaCentroPosX := TRUE ;	
+			IF WorkAreaState^[PosCabeza].Supporto.Tipologia = CAVALLETTO THEN
+				CabezaWorkAreaCavallete := TRUE ;
+				
+			ELSE
+				CabezaWorkAreaCavallete := FALSE ;	
+			END_IF
+		    
+			IF TFAsseInFinestra(Posizione_Attuale:= posXCabeza  ,Posizione_Finale:= WorkArea^[In_PosRobot +1].X ,
+							FinestraDiControllo := WorkAreaState^[In_PosRobot +1].Supporto.XDim   ) OR 
+				TFAsseInFinestra(Posizione_Attuale:= posXCabeza1  ,Posizione_Finale:= WorkArea^[In_PosRobot +1].X ,
+							FinestraDiControllo := WorkAreaState^[In_PosRobot + 1].Supporto.XDim   ) THEN
+				PosCabeza2 := In_PosRobot + 1 ;		
+				CabezaCentroPosX1 := TRUE ;
+				IF WorkAreaState^[PosCabeza2].Supporto.Tipologia = CAVALLETTO THEN
+					CabezaWorkAreaCavallete1 := TRUE ;
+				
+				ELSE
+					CabezaWorkAreaCavallete1 := FALSE ;	
+				END_IF
+			ELSE 
+				PosCabeza2 := 0 ;		
+				CabezaCentroPosX1 := FALSE ;	
+				
+			END_IF 	
+		EXIT;
+		ELSE
+		CabezaCentroPosX := FALSE ;		
+		
+	END_IF
+END_FOR 
+
+
+
 
 IF PosRobot < Mission^.PPick THEN 
 	FOR CaballeteEntrayectoria := PosRobot TO Mission^.PPick  DO
@@ -4809,6 +4861,7 @@ END_IF	  ]]></ST>
     </Action>
     <LineIds Name="TFMachinePalletizer_TF">
       <LineId Id="112080" Count="19" />
+      <LineId Id="119781" Count="0" />
       <LineId Id="115838" Count="0" />
       <LineId Id="118036" Count="3" />
       <LineId Id="118053" Count="1" />
@@ -4905,6 +4958,30 @@ END_IF	  ]]></ST>
       <LineId Id="117068" Count="2" />
       <LineId Id="115604" Count="0" />
       <LineId Id="115598" Count="0" />
+      <LineId Id="119761" Count="0" />
+      <LineId Id="119764" Count="3" />
+      <LineId Id="119762" Count="1" />
+      <LineId Id="119720" Count="0" />
+      <LineId Id="119724" Count="1" />
+      <LineId Id="119754" Count="0" />
+      <LineId Id="119771" Count="1" />
+      <LineId Id="119768" Count="1" />
+      <LineId Id="119726" Count="7" />
+      <LineId Id="119757" Count="0" />
+      <LineId Id="119743" Count="0" />
+      <LineId Id="119755" Count="0" />
+      <LineId Id="119773" Count="1" />
+      <LineId Id="119746" Count="1" />
+      <LineId Id="119776" Count="4" />
+      <LineId Id="119775" Count="0" />
+      <LineId Id="119750" Count="1" />
+      <LineId Id="119753" Count="0" />
+      <LineId Id="119752" Count="0" />
+      <LineId Id="119748" Count="0" />
+      <LineId Id="119744" Count="0" />
+      <LineId Id="119737" Count="3" />
+      <LineId Id="119721" Count="2" />
+      <LineId Id="119719" Count="0" />
       <LineId Id="118355" Count="0" />
       <LineId Id="118359" Count="51" />
       <LineId Id="118356" Count="2" />
