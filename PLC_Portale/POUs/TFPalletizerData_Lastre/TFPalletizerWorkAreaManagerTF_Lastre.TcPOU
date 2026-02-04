@@ -160,6 +160,9 @@ VAR
 	OffSetY180Cavallete: REAL;
 	AguloDeRecogida: UINT;
 	AguloDeDeposito: UINT;
+	PunPos: UINT;
+	inicio: UINT;
+	P_final: UINT;
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -197,17 +200,59 @@ END_IF
 
 CASE WorkAreaManager^.State OF
 	WAMANAGER_NOP:
-			
+		
 		IF RichiestaIngZonaSX AND 
 				(ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_en_todo_el_paletizador OR 
 							ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_PrimeraMitad ) THEN
+							
+			FOR PunPos := NuEstacionPiking TO 4 DO
+				IF PosCavalleteEnRobot[PunPos] = e_Tipo_Pallet.CAVALLETTO THEN
+					CavalleteEnPasillo := TRUE ;
+					EXIT ;
+					ELSE
+					CavalleteEnPasillo := FALSE ;	
+				END_IF
+			END_FOR
+			IF PosCavalleteEnRobot[5] = e_Tipo_Pallet.CAVALLETTO THEN
+				CavalletePosEspera := TRUE ;
+			ELSE
+				CavalletePosEspera := FALSE ;				
+			END_IF		
 			Mission^.PPick			:= 5;
-			Mission^.TPick 			:= TPICK_NOT_DEFINED;
-			Mission^.XPick			:= WorkArea^[5].X;
-			Mission^.YPick			:= WorkSpace.Y/2 + OffSetPosYReposo;//Workarea^[5].Y;
-			Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto; // estaba 100
+		    IF NOT RichiestaIngZonaDX THEN
+				IF (CavalleteEnPasillo OR( NOT CavalleteEnPasillo AND CavalletePosEspera) ) AND RobotWorkAreaCavallete THEN 
+					Mission^.TPick 			:= TPICK_NOT_DEFINED;
+					Mission^.XPick			:= WorkArea^[5].X;
+					Mission^.YPick			:= ModuleAX_y^.Ax^.AxRef^.NcToPlc.ActPos;
+					Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto;
+					Mission^.JPick			:= ModuleAX_j^.Ax^.AxRef^.NcToPlc.ActPos ;
+					
+				ELSIF ( CavalleteEnPasillo OR( NOT CavalleteEnPasillo AND CavalletePosEspera) ) AND NOT RobotWorkAreaCavallete THEN 
+					Mission^.TPick 			:= TPICK_NOT_DEFINED;
+					Mission^.XPick			:= WorkArea^[5].X;
+					Mission^.YPick			:= CoordenadaPasillo0_PosRobot_Y ;
+					Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto;
+					Mission^.JPick			:= 0 ;  	
+				
+				ELSE
+					Mission^.TPick 			:= TPICK_NOT_DEFINED;
+					Mission^.XPick			:= WorkArea^[5].X;;
+					(* WorkArea^[PosFinOrdenPikingCaballete].X; *)
+					Mission^.YPick			:= (*2000   *)   WorkSpace.Y/2+OffSetPosYReposo;//Workarea^[1].Y ;
+					Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 - OffsetSicurezza.Z.Avuoto;
+					Mission^.JPick			:= 90;
+				END_IF	
+			ELSE
+				Mission^.TPick 			:= TPICK_NOT_DEFINED;
+				Mission^.XPick			:= ModuleAX_X^.Ax^.AxRef^.NcToPlc.ActPos ;
+				(* WorkArea^[PosFinOrdenPikingCaballete].X; *)
+				Mission^.YPick			:= ModuleAX_y^.Ax^.AxRef^.NcToPlc.ActPos;
+				Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto;
+				Mission^.JPick			:= ModuleAX_j^.Ax^.AxRef^.NcToPlc.ActPos ;
+					
+			END_IF			
 			
-			Mission^.JPick			:= 90;
+			
 			
 			Mission^.PPlace			:= Mission^.PPick;
 			Mission^.XPlace			:= Mission^.XPick;
@@ -237,13 +282,44 @@ CASE WorkAreaManager^.State OF
 		ELSIF RichiestaIngZonaDX AND 
 				(ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_en_todo_el_paletizador OR 
 							ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_SegundaMitad ) THEN
+							
+			FOR PunPos := 5 TO 8 DO
+				IF PosCavalleteEnRobot[PunPos] = e_Tipo_Pallet.CAVALLETTO THEN
+					CavalleteEnPasillo := TRUE ;
+					EXIT ;
+					ELSE
+					CavalleteEnPasillo := FALSE ;	
+				END_IF
+			END_FOR
+			IF PosCavalleteEnRobot[4] = e_Tipo_Pallet.CAVALLETTO THEN
+				CavalletePosEspera := TRUE ;
+			ELSE
+				CavalletePosEspera := FALSE ;				
+			END_IF		
 			Mission^.PPick			:= 1;
-			Mission^.TPick 			:= TPICK_NOT_DEFINED;
-			Mission^.XPick			:= WorkArea^[4].X;
-			Mission^.YPick			:= WorkSpace.Y/2 + OffSetPosYReposo;//Workarea^[1].Y;
-			Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto ;
-			Mission^.JPick			:= 90;
-			
+		    IF NOT RichiestaIngZonaSX THEN
+				IF CavalleteEnPasillo OR( NOT CavalleteEnPasillo AND CavalletePosEspera) OR RobotWorkAreaCavallete THEN 
+					Mission^.TPick 			:= TPICK_NOT_DEFINED;
+					Mission^.XPick			:= WorkArea^[5].X;
+					Mission^.YPick			:= ModuleAX_y^.Ax^.AxRef^.NcToPlc.ActPos;
+					Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto;
+					Mission^.JPick			:= ModuleAX_j^.Ax^.AxRef^.NcToPlc.ActPos ;
+				ELSE
+					Mission^.TPick 			:= TPICK_NOT_DEFINED;
+					Mission^.XPick			:= WorkArea^[5].X;
+					Mission^.YPick			:= WorkSpace.Y/2 + OffSetPosYReposo;//Workarea^[5].Y;
+					Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto; // estaba 100
+					Mission^.JPick			:= 90;
+				END_IF	
+			ELSE
+				Mission^.XPick			:= ModuleAX_X^.Ax^.AxRef^.NcToPlc.ActPos ;
+				(* WorkArea^[PosFinOrdenPikingCaballete].X; *)
+				Mission^.YPick			:= ModuleAX_y^.Ax^.AxRef^.NcToPlc.ActPos;
+				Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto;
+				Mission^.JPick			:= ModuleAX_j^.Ax^.AxRef^.NcToPlc.ActPos ;
+					
+			END_IF							
+							
 			Mission^.PPlace			:= Mission^.PPick;
 			Mission^.XPlace			:= Mission^.XPick;
 			Mission^.YPlace			:= Mission^.YPick;
@@ -268,14 +344,69 @@ CASE WorkAreaManager^.State OF
 			ELSE	//Se la macchina è ferma e a riposo -> verifica eventuali cambi di produzione
 				ReadyToChange := TRUE;
 			END_IF
+		
+		
 		ELSE
-		 	Mission^.PPick			:= 1;
-			Mission^.TPick 			:= TPICK_NOT_DEFINED;
-			Mission^.XPick			:= ModuleAX_X^.Ax^.Status.ActPosition;// WorkArea^[1].X;
-			Mission^.YPick			:= WorkSpace.Y/2 + OffSetPosYReposo;//Workarea^[1].Y;
-			Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 - OffsetSicurezza.Z.Avuoto; 
-			Mission^.JPick			:= 90;
 			
+			IF ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_SegundaMitad  THEN 
+				inicio := 5 ;
+				P_final := 8 ;
+			END_IF
+			
+			IF ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_PrimeraMitad  THEN 
+				inicio := 1 ;
+				P_final := 4 ;
+			END_IF
+							
+							
+			FOR PunPos := inicio TO P_final DO
+				IF PosCavalleteEnRobot[PunPos] = e_Tipo_Pallet.CAVALLETTO THEN
+					CavalleteEnPasillo := TRUE ;
+					EXIT ;
+					ELSE
+					CavalleteEnPasillo := FALSE ;	
+				END_IF
+			END_FOR
+			IF PosCavalleteEnRobot[5] = e_Tipo_Pallet.CAVALLETTO THEN
+				CavalletePosEspera := TRUE ;
+			ELSE
+				CavalletePosEspera := FALSE ;				
+			END_IF		
+			Mission^.PPick			:= 1;
+				IF PosFinOrdenPikingCaballete = 0 THEN
+					IF PosCavalleteEnRobot[PosRobot] <> e_Tipo_Pallet.CAVALLETTO THEN
+						PosRepos := PosRobot ;
+					ELSE
+						FOR PunPos := inicio TO P_final DO
+						IF PosCavalleteEnRobot[PunPos] <> e_Tipo_Pallet.CAVALLETTO THEN
+							PosRepos := PunPos ;
+							EXIT ;
+							ELSE
+								;
+							//CavalleteEnPasillo := FALSE ;	
+							END_IF
+						END_FOR
+					END_IF
+				ELSE
+					PosRepos := PosFinOrdenPikingCaballete ;
+				END_IF
+			IF CavalleteEnPasillo OR( NOT CavalleteEnPasillo AND CavalletePosEspera)  AND RobotWorkAreaCavallete THEN 
+					Mission^.XPick			:= WorkArea^[PosRepos].X;
+					Mission^.YPick			:= ModuleAX_y^.Ax^.AxRef^.NcToPlc.ActPos;
+					Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto;
+					Mission^.JPick			:= ModuleAX_j^.Ax^.AxRef^.NcToPlc.ActPos ;
+			ELSIF CavalleteEnPasillo OR( NOT CavalleteEnPasillo AND CavalletePosEspera)  AND NOT RobotWorkAreaCavallete THEN 		
+					Mission^.XPick			:= WorkArea^[PosRepos].X;
+					Mission^.YPick			:= ModuleAX_y^.Ax^.AxRef^.NcToPlc.ActPos;
+					Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto;
+					Mission^.JPick			:= ModuleAX_j^.Ax^.AxRef^.NcToPlc.ActPos ;	
+					
+			ELSE
+					Mission^.XPick			:= ModuleAX_X^.Ax^.Status.ActPosition;
+					Mission^.YPick			:= WorkSpace.Y/2+OffSetPosYReposo;
+					Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 - OffsetSicurezza.Z.Avuoto;
+					Mission^.JPick			:= 90;
+			END_IF	
 			Mission^.PPlace			:= Mission^.PPick;
 			Mission^.XPlace			:= Mission^.XPick;
 			Mission^.YPlace			:= Mission^.YPick;
@@ -290,6 +421,10 @@ CASE WorkAreaManager^.State OF
 			Y_Riposo := Mission^.YPick;
 			Z_Riposo := Mission^.ZPick;
 			J_Riposo := Mission^.JPick;
+		
+			
+		
+		 
 
 			(* Set della condizione di posizione di riposo Wait Position *)
 			InWaitPosition := TFPalletizerInPosizioneRiposo(ModuleAX_X,ModuleAX_Y,ModuleAX_Z,ModuleAX_J,Mission);
@@ -300,10 +435,13 @@ CASE WorkAreaManager^.State OF
 			ELSE	//Se la macchina è ferma e a riposo -> verifica eventuali cambi di produzione
 				ReadyToChange := TRUE;
 			END_IF
-		END_IF
-						
-	WAMANAGER_CICLO_RIPOSO_INIT:
-	 	
+		
+		//END_IF
+	END_IF	
+		
+			
+	WAMANAGER_CICLO_RIPOSO_INIT :
+	 (*	
 		IF RichiestaIngZonaSX AND 
 				(ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_en_todo_el_paletizador OR 
 							ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_PrimeraMitad ) THEN
@@ -403,6 +541,7 @@ CASE WorkAreaManager^.State OF
 			Z_Riposo := Mission^.ZPick;
 			J_Riposo := Mission^.JPick;
 		END_IF
+		*)
 	WorkAreaManager^.State  := WAMANAGER_CICLO_RIPOSO_RUN;
 		
 	WAMANAGER_CICLO_RIPOSO_RUN:
@@ -2822,8 +2961,44 @@ END_IF	]]></ST>
       <LineId Id="46620" Count="3" />
       <LineId Id="48445" Count="0" />
       <LineId Id="49563" Count="1" />
-      <LineId Id="48446" Count="4" />
-      <LineId Id="49025" Count="0" />
+      <LineId Id="49929" Count="1" />
+      <LineId Id="49932" Count="0" />
+      <LineId Id="49935" Count="0" />
+      <LineId Id="49940" Count="0" />
+      <LineId Id="49937" Count="1" />
+      <LineId Id="49936" Count="0" />
+      <LineId Id="49933" Count="0" />
+      <LineId Id="49931" Count="0" />
+      <LineId Id="49941" Count="0" />
+      <LineId Id="49939" Count="0" />
+      <LineId Id="49942" Count="0" />
+      <LineId Id="49922" Count="0" />
+      <LineId Id="49944" Count="0" />
+      <LineId Id="49923" Count="0" />
+      <LineId Id="49927" Count="0" />
+      <LineId Id="49947" Count="0" />
+      <LineId Id="50094" Count="0" />
+      <LineId Id="50101" Count="1" />
+      <LineId Id="49950" Count="0" />
+      <LineId Id="50122" Count="0" />
+      <LineId Id="50125" Count="4" />
+      <LineId Id="50123" Count="1" />
+      <LineId Id="49951" Count="0" />
+      <LineId Id="50103" Count="0" />
+      <LineId Id="50097" Count="1" />
+      <LineId Id="50105" Count="0" />
+      <LineId Id="50107" Count="0" />
+      <LineId Id="49957" Count="0" />
+      <LineId Id="49945" Count="0" />
+      <LineId Id="49928" Count="0" />
+      <LineId Id="50104" Count="0" />
+      <LineId Id="49958" Count="0" />
+      <LineId Id="49962" Count="0" />
+      <LineId Id="49961" Count="0" />
+      <LineId Id="49960" Count="0" />
+      <LineId Id="49925" Count="1" />
+      <LineId Id="49924" Count="0" />
+      <LineId Id="48446" Count="0" />
       <LineId Id="48451" Count="15" />
       <LineId Id="48529" Count="0" />
       <LineId Id="48556" Count="1" />
@@ -2832,19 +3007,66 @@ END_IF	]]></ST>
       <LineId Id="48467" Count="0" />
       <LineId Id="48537" Count="0" />
       <LineId Id="49565" Count="1" />
-      <LineId Id="48468" Count="21" />
+      <LineId Id="48468" Count="0" />
+      <LineId Id="49966" Count="0" />
+      <LineId Id="49968" Count="15" />
+      <LineId Id="50108" Count="3" />
+      <LineId Id="49988" Count="14" />
+      <LineId Id="49967" Count="0" />
+      <LineId Id="49963" Count="1" />
+      <LineId Id="48477" Count="12" />
       <LineId Id="48560" Count="0" />
       <LineId Id="48558" Count="1" />
       <LineId Id="48522" Count="0" />
       <LineId Id="48524" Count="4" />
       <LineId Id="48523" Count="0" />
-      <LineId Id="48490" Count="21" />
+      <LineId Id="48490" Count="0" />
+      <LineId Id="50115" Count="0" />
+      <LineId Id="50114" Count="0" />
+      <LineId Id="50045" Count="0" />
+      <LineId Id="50049" Count="0" />
+      <LineId Id="50079" Count="1" />
+      <LineId Id="50077" Count="0" />
+      <LineId Id="50083" Count="0" />
+      <LineId Id="50085" Count="0" />
+      <LineId Id="50087" Count="1" />
+      <LineId Id="50084" Count="0" />
+      <LineId Id="50078" Count="0" />
+      <LineId Id="50050" Count="13" />
+      <LineId Id="50046" Count="0" />
+      <LineId Id="50137" Count="0" />
+      <LineId Id="50173" Count="0" />
+      <LineId Id="50175" Count="1" />
+      <LineId Id="50164" Count="4" />
+      <LineId Id="50172" Count="0" />
+      <LineId Id="50169" Count="2" />
+      <LineId Id="50138" Count="1" />
+      <LineId Id="50162" Count="0" />
+      <LineId Id="50174" Count="0" />
+      <LineId Id="50008" Count="0" />
+      <LineId Id="50134" Count="0" />
+      <LineId Id="50069" Count="1" />
+      <LineId Id="50013" Count="0" />
+      <LineId Id="50116" Count="0" />
+      <LineId Id="50119" Count="2" />
+      <LineId Id="50131" Count="0" />
+      <LineId Id="50118" Count="0" />
+      <LineId Id="50014" Count="0" />
+      <LineId Id="50089" Count="2" />
+      <LineId Id="50019" Count="2" />
+      <LineId Id="50033" Count="11" />
+      <LineId Id="50005" Count="2" />
+      <LineId Id="50004" Count="0" />
+      <LineId Id="48511" Count="0" />
       <LineId Id="48561" Count="2" />
       <LineId Id="48512" Count="0" />
       <LineId Id="48517" Count="4" />
       <LineId Id="48513" Count="0" />
+      <LineId Id="50074" Count="0" />
       <LineId Id="48438" Count="0" />
-      <LineId Id="46630" Count="2" />
+      <LineId Id="46630" Count="0" />
+      <LineId Id="50112" Count="1" />
+      <LineId Id="46631" Count="1" />
       <LineId Id="49567" Count="1" />
       <LineId Id="48175" Count="0" />
       <LineId Id="48208" Count="0" />
@@ -2885,6 +3107,7 @@ END_IF	]]></ST>
       <LineId Id="48198" Count="3" />
       <LineId Id="48203" Count="3" />
       <LineId Id="48169" Count="0" />
+      <LineId Id="50130" Count="0" />
       <LineId Id="46656" Count="21" />
       <LineId Id="48411" Count="0" />
       <LineId Id="46679" Count="12" />

@@ -82,15 +82,20 @@ CASE AccessCase OF
 					
 			ELSIF  In_zonaTraRobot = E_ZonaTrabajoRobot.Trabajo_PrimeraMitad AND 
 									In_PenticioIngreso.zonaTrabajo = E_ZonaTrabajoRobot.Trabajo_SegundaMitad 
-											AND In_PenticioIngreso.LadoPaletizador = 2 THEN	
+											AND In_PenticioIngreso.LadoPaletizador = 2  THEN	
+					AccessCase := 25;
+					AccesActive := TRUE;
+				
+					
+			
+			ELSIF  In_zonaTraRobot = E_ZonaTrabajoRobot.Trabajo_SegundaMitad AND 
+									In_PenticioIngreso.zonaTrabajo = E_ZonaTrabajoRobot.Trabajo_PrimeraMitad 
+											AND In_PenticioIngreso.LadoPaletizador = 1  THEN	
 					AccessCase := 25;
 					AccesActive := TRUE;
 					
-			ELSIF  In_zonaTraRobot = E_ZonaTrabajoRobot.Trabajo_SegundaMitad AND 
-									In_PenticioIngreso.zonaTrabajo = E_ZonaTrabajoRobot.Trabajo_PrimeraMitad 
-											AND In_PenticioIngreso.LadoPaletizador = 1 THEN	
-					AccessCase := 25;
-					AccesActive := TRUE;
+		
+			
 			ELSIF TFIsModuleError(MachineError^) THEN
 				AccessERRORCode := ErrMACHINEPALLETIZER_ERRORE_MACCHINA_IN_RICHIN;
 				AccessERROR := TRUE;
@@ -208,9 +213,14 @@ AccessLamp := 	((AccessOK AND NOT AccessReqOUT) OR
       <LineId Id="1348" Count="1" />
       <LineId Id="1351" Count="1" />
       <LineId Id="1350" Count="0" />
-      <LineId Id="1353" Count="1" />
-      <LineId Id="1356" Count="3" />
-      <LineId Id="1355" Count="0" />
+      <LineId Id="1353" Count="0" />
+      <LineId Id="1416" Count="1" />
+      <LineId Id="1354" Count="0" />
+      <LineId Id="1356" Count="2" />
+      <LineId Id="1439" Count="1" />
+      <LineId Id="1445" Count="0" />
+      <LineId Id="1426" Count="0" />
+      <LineId Id="1411" Count="0" />
       <LineId Id="1240" Count="3" />
       <LineId Id="1212" Count="0" />
       <LineId Id="845" Count="0" />

@@ -1051,7 +1051,7 @@ IF NOT InterrompiCiclo THEN
 								Programma_X[X_PosGiroPiezaTraCavallete].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
 								ProgrammaToModule_X 									:= Programma_X[X_PosGiroPiezaTraCavallete];
 								Ciclo^.Passo := 31;
-					ELSIF WorkAreaState[Mission^.PPlace].Supporto.Tipologia <> CAVALLETTO THEN	
+					ELSIF WorkAreaState[Mission^.PPlace].Supporto.Tipologia <> CAVALLETTO  and not RobotWorkAreaCavallete THEN	
 							Programma_Y[Y_PosgiroPieza].Stato 			:= DA_ESEGUIRE;
 							Programma_Y[Y_PosgiroPieza].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
 							ProgrammaToModule_Y 										:= Programma_Y[Y_PosgiroPieza];

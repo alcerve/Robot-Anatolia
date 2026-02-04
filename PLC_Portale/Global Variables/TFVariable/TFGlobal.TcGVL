@@ -245,7 +245,10 @@ VAR_GLOBAL
 	QuotaCentroPostazioneIni				: LREAL;
 	QuotaCentroPostazionePiking				: LREAL;
 	PosicionJActual							: LREAL;
+	
+	EnPosicionCavallete						: BOOL ;
 	RobotWorkAreaCavallete 					: BOOL ;
+	
 	RobotCentroPosX							: BOOL ;
 	CotaCentroPosRobot						:LREAL ;
 	
@@ -299,6 +302,9 @@ VAR_GLOBAL
 	CabezaCentroPosX1			: BOOL;
 	posXCabeza					: LREAL;
 	posXCabeza1					: LREAL;
+	CavalleteEnPasillo: BOOL;
+	CavalletePosEspera: BOOL;
+	PosRepos: INT;
 END_VAR
 
 VAR_GLOBAL PERSISTENT

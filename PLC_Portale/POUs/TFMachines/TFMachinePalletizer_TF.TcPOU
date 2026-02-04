@@ -252,9 +252,15 @@ IF NOT Init THEN
 END_IF
 PosRobot := 0 ;
 PosCabeza := 0 ;
+PosCabeza2 := 0 ;
+EnPosicionCavallete := FALSE;
+
 RobotWorkAreaCavallete := FALSE ;
 
 NuEstacionesConCavallete := 0;	
+
+//Compruevo Cuantas Estaciones son caballetes
+
 FOR CavalletesEstacionesRobot := 1 TO MAXAREAPRESENT DO 
 	IF	HMI_WorkAreaDataPicking[CavalletesEstacionesRobot].Typology = CAVALLETTO THEN 
 		PosCavalleteEnRobot[CavalletesEstacionesRobot] := e_Tipo_Pallet.CAVALLETTO ;
@@ -271,11 +277,16 @@ FOR CavalletesEstacionesRobot := 1 TO MAXAREAPRESENT DO
 		CoordenadaFueraIngombroConPiezaPlataforma_Z := WorkArea^[1].Z + Dimensioni_Pinza.Spessore + WorkFootprint^[6].Z + MAX( Dimensioni_Pinza.Larghezza /2 ,Mission^.YDim/2) ;
 		NuEstacionesConCavallete := NuEstacionesConCavallete + 1 ;
 		ELSE 
-		PosCavalleteEnRobot[CavalletesEstacionesRobot] := 0 ;		 
+		
+		
+		
+		PosCavalleteEnRobot[CavalletesEstacionesRobot] :=  HMI_WorkAreaDataPicking[CavalletesEstacionesRobot].Typology  ;		 
 	
 	END_IF	 
 		 
 END_FOR
+
+// Comprobacion de la zona del robot que esta trabajando
 FOR Ja := 1 TO 3 DO
 	ZonaTraRobot := E_ZonaTrabajoRobot.Sin_Trabajo_Asignado ;
 	IF ActualPickingListFromHMI[Ja].State <> 0 THEN
@@ -388,10 +399,10 @@ FOR In_PosRobot := 1 TO MAXAREAPRESENT DO
 		PosRobot := In_PosRobot ;
 		RobotCentroPosX := TRUE ;	
 			IF WorkAreaState^[PosRobot].Supporto.Tipologia = CAVALLETTO THEN
-				RobotWorkAreaCavallete := TRUE ;
+				EnPosicionCavallete := TRUE ;
 				
 			ELSE
-				RobotWorkAreaCavallete := False ;	
+				EnPosicionCavallete := FALSE ;	
 			END_IF
 		
 		 	
@@ -449,7 +460,12 @@ FOR In_PosRobot := 1 TO MAXAREAPRESENT DO
 	END_IF
 END_FOR 
 
-
+IF EnPosicionCavallete OR CabezaWorkAreaCavallete OR CabezaWorkAreaCavallete1 THEN
+	RobotWorkAreaCavallete := TRUE ;
+	
+ELSE
+	RobotWorkAreaCavallete := FALSE ;
+END_IF
 
 
 IF PosRobot < Mission^.PPick THEN 
@@ -3258,10 +3274,16 @@ IF WorkFlow[NumeroWF].Enable THEN
 				TFProgramma_Ciclo_Riposo.Quota_Riposo_Z := Mission^.ZPick;
 				TFProgramma_Ciclo_Riposo.Quota_Riposo_J := Mission^.JPick;
 				(******************************************************************************)
+				(*
 				TFProgramma_Ciclo_Riposo.Quota_Fuori_Ingombro_X := QuotaFuoriIngombro_X_AVUOTO; 
 				TFProgramma_Ciclo_Riposo.Quota_Fuori_Ingombro_Y := QuotaFuoriIngombro_Y_AVUOTO;
  				TFProgramma_Ciclo_Riposo.Quota_Fuori_Ingombro_Z := QuotaFuoriIngombro_Z_AVUOTO;
-				TFProgramma_Ciclo_Riposo.Quota_Fuori_Ingombro_J := QuotaFuoriIngombro_J_AVUOTO;
+				TFProgramma_Ciclo_Riposo.Quota_Fuori_Ingombro_J := QuotaFuoriIngombro_J_AVUOTO; *)
+				
+				TFProgramma_Ciclo_Riposo.Quota_Fuori_Ingombro_X := QuotaFuoriIngombro_X_AVUOTO; 
+				TFProgramma_Ciclo_Riposo.Quota_Fuori_Ingombro_Y := Mission^.YPick ;
+ 				TFProgramma_Ciclo_Riposo.Quota_Fuori_Ingombro_Z := Mission^.ZPick;
+				TFProgramma_Ciclo_Riposo.Quota_Fuori_Ingombro_J := Mission^.JPick;
 				
 				TFProgramma_Ciclo_Riposo();
 				(* Valuto se è abilitata l'interpolazione degli assi *)
@@ -4862,16 +4884,28 @@ END_IF	  ]]></ST>
     <LineIds Name="TFMachinePalletizer_TF">
       <LineId Id="112080" Count="19" />
       <LineId Id="119781" Count="0" />
+      <LineId Id="120023" Count="0" />
+      <LineId Id="120016" Count="0" />
+      <LineId Id="120015" Count="0" />
       <LineId Id="115838" Count="0" />
-      <LineId Id="118036" Count="3" />
+      <LineId Id="118036" Count="1" />
+      <LineId Id="120011" Count="1" />
+      <LineId Id="120010" Count="0" />
+      <LineId Id="118038" Count="1" />
       <LineId Id="118053" Count="1" />
       <LineId Id="118057" Count="0" />
       <LineId Id="118056" Count="0" />
       <LineId Id="118058" Count="2" />
       <LineId Id="118048" Count="1" />
       <LineId Id="118061" Count="2" />
-      <LineId Id="118041" Count="5" />
+      <LineId Id="118041" Count="1" />
+      <LineId Id="120028" Count="0" />
+      <LineId Id="120026" Count="0" />
+      <LineId Id="120025" Count="0" />
+      <LineId Id="118043" Count="3" />
       <LineId Id="118032" Count="0" />
+      <LineId Id="120014" Count="0" />
+      <LineId Id="120013" Count="0" />
       <LineId Id="118982" Count="0" />
       <LineId Id="119001" Count="0" />
       <LineId Id="118985" Count="1" />
@@ -4981,6 +5015,10 @@ END_IF	  ]]></ST>
       <LineId Id="119744" Count="0" />
       <LineId Id="119737" Count="3" />
       <LineId Id="119721" Count="2" />
+      <LineId Id="120020" Count="1" />
+      <LineId Id="120017" Count="0" />
+      <LineId Id="120019" Count="0" />
+      <LineId Id="120018" Count="0" />
       <LineId Id="119719" Count="0" />
       <LineId Id="118355" Count="0" />
       <LineId Id="118359" Count="51" />
@@ -5092,7 +5130,11 @@ END_IF	  ]]></ST>
       <LineId Id="9" Count="0" />
     </LineIds>
     <LineIds Name="TFMachinePalletizer_TF.WF02_CicloDiRiposo">
-      <LineId Id="2" Count="98" />
+      <LineId Id="2" Count="45" />
+      <LineId Id="145" Count="0" />
+      <LineId Id="142" Count="2" />
+      <LineId Id="138" Count="1" />
+      <LineId Id="48" Count="52" />
       <LineId Id="131" Count="6" />
       <LineId Id="105" Count="25" />
       <LineId Id="1" Count="0" />

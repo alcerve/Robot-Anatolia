@@ -1353,6 +1353,7 @@ QuotaYColonnaDx := WorkFootprint^[6].Y;
 NuIngombroYCalculado180G_Depuracion := 0 ;
 NuIngombroYCalculado0G_Depuracion 	:= 0 ;
 NuIngombroYCalculado90G_Depuracion 	:= 0 ;
+QuotaFuoriIngombro_Y_Calcolata := 0;
 							
 CASE VERSO_PALLETTIZZATORE OF
 	{region " Pallettizzatore DX "}					
@@ -1679,14 +1680,27 @@ CASE VERSO_PALLETTIZZATORE OF
 																			+ Max (OffsetSicurezza.Y.Avuoto ,Dimensioni_Pinza.Spessore)           )  ;
 									NuIngombroYCalculado180G_Depuracion := 6;
 									// Añadido 2-2-2026
-								ELSIF ( PosicionJActual = 180 or PosicionJActual = 0 ) AND  WorkAreaManager^.State = 	WAMANAGER_CICLO_PRELIEVO_LASTRA_WA_RUN   THEN
-										QuotaFuoriIngombro_Y_Calcolata := 
-													   //%%%%%%%%%%%%%%%%modificado 18-7-2025
+									ELSIF ( PosicionJActual = 180 OR PosicionJActual = 0 ) AND  WorkAreaManager^.State = 	WAMANAGER_CICLO_PRELIEVO_LASTRA_WA_RUN   THEN
+												IF 	WorkAreaState^[Mission^.PPick].Supporto.Tipologia = CAVALLETTO THEN   
+															QuotaFuoriIngombro_Y_Calcolata := 
+													   				//%%%%%%%%%%%%%%%%modificado 18-7-2025
 																			MAX(QuotaFuoriIngombro_Y_Calcolata,
-																			QuotaCentroPostazionePiking + 						(* Quota Y Postazione *)																									
-																			WorkAreaState^[Mission^.PPlace].Supporto.YDim/2 (*-	        (* Dimensione/2 del Pallet/Cassa/Cavallina *)
-																			IngombroDestinazioneY_Pos - *) 
-																			+ Max (OffsetSicurezza.Y.Avuoto ,Dimensioni_Pinza.Spessore)           )  ;
+																			QuotaCentroPostazione + 						(* Quota Y Postazione *)																									
+																			WorkAreaState^[Mission^.PPick].Supporto.YDim/2 (*-	        (* Dimensione/2 del Pallet/Cassa/Cavallina *)
+																			IngombroDestinazioneY_Pos - *) + INGOMBRO_RISCONTRO_FRAME
+																			+ MAX (OffsetSicurezza.Y.Avuoto ,Dimensioni_Pinza.Spessore)           )  ;
+													NuIngombroYCalculado180G_Depuracion := 16;
+												ELSIF WorkAreaState^[Mission^.PPick].Supporto.Tipologia = BUNDLE THEN 
+															QuotaFuoriIngombro_Y_Calcolata := 
+													   				//%%%%%%%%%%%%%%%%modificado 18-7-2025
+																			MAX(QuotaFuoriIngombro_Y_Calcolata,
+																			QuotaCentroPostazione + 						(* Quota Y Postazione *)																									
+																			WorkAreaState^[Mission^.PPick].Supporto.YDim  (*-	        (* Dimensione/2 del Pallet/Cassa/Cavallina *)
+																			IngombroDestinazioneY_Pos - *) +INGOMBRO_RISCONTRO_BUNDLE
+																			+ MAX (OffsetSicurezza.Y.Avuoto ,Dimensioni_Pinza.Spessore)           )  ;
+													NuIngombroYCalculado180G_Depuracion := 17;			   
+																   
+												END_IF								  
 									ELSE
 										IF Mission^.PPick = PosRobot AND( Mission^.JPick <> Mission^.JPlace OR ModuleAX_J^.Ax^.Status.ActPosition < 85) THEN
 														   
@@ -1755,12 +1769,10 @@ CASE VERSO_PALLETTIZZATORE OF
 											QuotaFuoriIngombro_Y_Calcolata := 
 											 //%%%%%%%%%%%%%%%%modificado 2-9-2025
 																			MAX(QuotaFuoriIngombro_Y_Calcolata,
-																			QuotaCentroPostazione  + 						(* Quota Y Postazione *)	
-																			//	WorkAreaState^[Mission^.PPick].Supporto.YDim/2				
-																			WorkAreaState^[Mission^.PPick].Supporto.YDim /2 (*-	        (* Dimensione/2 del Pallet/Cassa/Cavallina *)
-																			
-																			IngombroDestinazioneY_Pos - *) 
-																			+ OffsetSicurezza.Y.Avuoto )  ;		
+																			QuotaCentroPostazione  + 																									//	WorkAreaState^[Mission^.PPick].Supporto.YDim/2				
+																			WorkAreaState^[Mission^.PPick].Supporto.YDim 
+																			+ MAX( Dimensioni_Pinza.Spessore 
+																			 ,OffsetSicurezza.Y.Avuoto)+ INGOMBRO_RISCONTRO_BUNDLE )  ;		
 										NuIngombroYCalculado180G_Depuracion := 12;	   		   			
 										END_IF
 										 
@@ -3117,6 +3129,7 @@ END_IF*)]]></ST>
       <LineId Id="1873" Count="0" />
       <LineId Id="1880" Count="0" />
       <LineId Id="1886" Count="0" />
+      <LineId Id="1941" Count="0" />
       <LineId Id="1217" Count="0" />
       <LineId Id="29" Count="2" />
       <LineId Id="1684" Count="0" />
@@ -3182,8 +3195,14 @@ END_IF*)]]></ST>
       <LineId Id="1892" Count="0" />
       <LineId Id="1940" Count="0" />
       <LineId Id="1932" Count="0" />
+      <LineId Id="1957" Count="0" />
       <LineId Id="1934" Count="5" />
       <LineId Id="1933" Count="0" />
+      <LineId Id="1955" Count="0" />
+      <LineId Id="1958" Count="0" />
+      <LineId Id="1962" Count="6" />
+      <LineId Id="1961" Count="0" />
+      <LineId Id="1959" Count="1" />
       <LineId Id="1758" Count="0" />
       <LineId Id="1768" Count="0" />
       <LineId Id="1788" Count="0" />
@@ -3221,8 +3240,10 @@ END_IF*)]]></ST>
       <LineId Id="1817" Count="8" />
       <LineId Id="1816" Count="0" />
       <LineId Id="1897" Count="0" />
-      <LineId Id="1827" Count="9" />
-      <LineId Id="1826" Count="0" />
+      <LineId Id="1827" Count="5" />
+      <LineId Id="1834" Count="0" />
+      <LineId Id="1983" Count="0" />
+      <LineId Id="1835" Count="0" />
       <LineId Id="1898" Count="0" />
       <LineId Id="1771" Count="0" />
       <LineId Id="1759" Count="0" />

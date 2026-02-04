@@ -90,21 +90,24 @@ IF NOT InterrompiCiclo THEN
 			(* Case 20 - PROGRAMMA[106] ASSE Z -> TRASLAZIONE A QUOTA DI FUORI INGOMBRO *)	
 			20:	
 				IF StepInto THEN
-					IF PinzaVerticale AND NOT AsseXInFinestraDiPrelievo THEN
+					IF (PinzaVerticale AND NOT AsseXInFinestraDiPrelievo) OR Mission.JPick <> 90 THEN
 						Programma_Z[Z_PosFuoriIngombroRiposo].Stato 			:= DA_ESEGUIRE;
 						//Programma_Z[Z_PosFuoriIngombroRiposo].InterpolaAsse 	:= INTERPOLAZIONE_ASSE (* INTERPOLAZIONE_ASSE*);
 						Programma_Z[Z_PosFuoriIngombroRiposo].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE (* INTERPOLAZIONE_ASSE*);
 						ProgrammaToModule_Z 									:= Programma_Z[Z_PosFuoriIngombroRiposo];
 
 						Programma_Y[Y_PosFuoriIngombroRiposo].Stato 			:= DA_ESEGUIRE;
-						Programma_Y[Y_PosFuoriIngombroRiposo].InterpolaAsse 	:= INTERPOLAZIONE_ASSE (* INTERPOLAZIONE_ASSE*);
-						ProgrammaToModule_Y 										:= Programma_Y[Y_PosFuoriIngombroRiposo];
+						//Programma_Y[Y_PosFuoriIngombroRiposo].InterpolaAsse 	:= INTERPOLAZIONE_ASSE (* INTERPOLAZIONE_ASSE*);
+						Programma_Y[Y_PosFuoriIngombroRiposo].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE (* INTERPOLAZIONE_ASSE*);
+						ProgrammaToModule_Y 									:= Programma_Y[Y_PosFuoriIngombroRiposo];
 
 						Programma_J[J_PosFuoriIngombro].Stato 			:= DA_ESEGUIRE;
-						Programma_J[J_PosFuoriIngombro].InterpolaAsse 	:= INTERPOLAZIONE_ASSE (* INTERPOLAZIONE_ASSE*);
+						//Programma_J[J_PosFuoriIngombro].InterpolaAsse 	:= INTERPOLAZIONE_ASSE (* INTERPOLAZIONE_ASSE*);
+						Programma_J[J_PosFuoriIngombro].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE (* INTERPOLAZIONE_ASSE*);
 						ProgrammaToModule_J 							:= Programma_J[J_PosFuoriIngombro];
 
-						StartInterpolazioneAssi^ 	:= TRUE; //Abilito l'interpolazione degli assi
+						//StartInterpolazioneAssi^ 	:= TRUE; //Abilito l'interpolazione degli assi
+						StartInterpolazioneAssi^ 	:= FALSE; //Abilito l'interpolazione degli assi
 					ELSE
 						Programma_Z[Z_PosFuoriIngombroRiposo].Stato 			:= DA_ESEGUIRE;
 						//Programma_Z[Z_PosFuoriIngombroRiposo].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
@@ -441,7 +444,13 @@ END_IF]]></ST>
       <LineId Id="1622" Count="0" />
       <LineId Id="1597" Count="4" />
       <LineId Id="1783" Count="0" />
-      <LineId Id="1602" Count="13" />
+      <LineId Id="1602" Count="4" />
+      <LineId Id="1841" Count="0" />
+      <LineId Id="1607" Count="3" />
+      <LineId Id="1842" Count="0" />
+      <LineId Id="1611" Count="2" />
+      <LineId Id="1843" Count="0" />
+      <LineId Id="1614" Count="1" />
       <LineId Id="1782" Count="0" />
       <LineId Id="1616" Count="4" />
       <LineId Id="42" Count="0" />
