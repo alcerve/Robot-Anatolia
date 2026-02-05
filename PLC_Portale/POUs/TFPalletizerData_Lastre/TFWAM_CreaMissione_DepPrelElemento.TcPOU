@@ -940,8 +940,10 @@ CASE VERSO_PALLETTIZZATORE OF
 						Quota_DestX := Apprendimento.X.Lato180.QuotaRilevata;
 					END_IF
 					//Posizionamento lungo Y lato 180°
-					IF Apprendimento.Y.Lato180.Stato = APPRENDIMENTO_ESEGUITO AND Temp_Bool[20] THEN
-						Quota_DestY := Apprendimento.Y.Lato180.QuotaRilevata - 20;
+					IF Apprendimento.Y.Lato180.Stato = APPRENDIMENTO_ESEGUITO AND habilitoTasteggioPreVertical THEN
+						QuotadestinoSintasteggio := Quota_DestY ;			  
+						Quota_DestY := Apprendimento.Y.Lato180.QuotaRilevata - OffsetTasteggio;
+						QuotadestinoContasteggio := Quota_DestY ;	
 					END_IF
 					//Posizionamento lungo Z
 					IF Apprendimento.Z.Lato180.Stato = APPRENDIMENTO_ESEGUITO THEN
@@ -1005,7 +1007,7 @@ CASE VERSO_PALLETTIZZATORE OF
 						Quota_DestX := Apprendimento.X.Lato0.QuotaRilevata;
 					END_IF
 					//Posizionamento lungo Y lato 0°
-					IF Apprendimento.Y.Lato0.Stato = APPRENDIMENTO_ESEGUITO AND Temp_Bool[20] THEN
+					IF Apprendimento.Y.Lato0.Stato = APPRENDIMENTO_ESEGUITO AND habilitoTasteggioPreVertical THEN
 						Quota_DestY := Apprendimento.Y.Lato0.QuotaRilevata;
 					 
 								   
@@ -1790,7 +1792,11 @@ END_CASE
       <LineId Id="1244" Count="0" />
       <LineId Id="2990" Count="0" />
       <LineId Id="2989" Count="0" />
-      <LineId Id="1245" Count="32" />
+      <LineId Id="1245" Count="17" />
+      <LineId Id="3332" Count="0" />
+      <LineId Id="1263" Count="0" />
+      <LineId Id="3333" Count="0" />
+      <LineId Id="1264" Count="13" />
       <LineId Id="3249" Count="0" />
       <LineId Id="3247" Count="1" />
       <LineId Id="3245" Count="1" />

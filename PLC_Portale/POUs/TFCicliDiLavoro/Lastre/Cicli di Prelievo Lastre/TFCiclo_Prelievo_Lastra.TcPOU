@@ -43,13 +43,15 @@ VAR
 	TimerPartenzaOk : Tc2_Standard.TON;
 	QuotaJPerAsseInPiano : LREAL;
 	TimerAttesaFiltroFtc : Tc2_Standard.TON;
-	PosicionJSalida: LREAL;
+	PosicionJSalida    : LREAL;
 
 	
 	PruLineaContactos: BOOL;
 	
 	prueva11: BOOL;
 	ProgramaCocerPieza: EN_TIPOCOGERLASTRA;
+	PosicionJsalidaOri: LREAL;
+	Case25: INT;
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -102,6 +104,7 @@ IF NOT InterrompiCiclo THEN
 	CASE Ciclo^.Passo OF
 			(* Case 0 *)
 			0:  Ciclo^.Stato 	:= IN_ESECUZIONE;
+				PosicionJsalidaOri := PosicionJActual ;
 				Ciclo^.Passo 	:= 10;
 				STEPDone 		:= FALSE;
 				
@@ -144,7 +147,7 @@ IF NOT InterrompiCiclo THEN
 					
 				END_IF *)
 				
-				IF PosicionPasillo_GradosCoger and PosRobot <> Mission^.PPick THEN 
+				IF (PosicionPasillo_GradosCoger or PosicionJsalidaOri <>90) and PosRobot <> Mission^.PPick THEN 
 					Ciclo^.Passo := 120;	
 					ELSE
 					Ciclo^.Passo := 20;	
@@ -788,7 +791,7 @@ IF NOT InterrompiCiclo THEN
 				STEPDone := FALSE;
 				Ciclo^.Passo := 25;
 			
-			(* Case 25 - Vado a quota di CORRIDOIO PER ROTAZIONE con Y *)
+				(* Case 25 - Vado a quota di CORRIDOIO PER ROTAZIONE con Y *)
 			25:	IF Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = INTERROTTO THEN
 					Ciclo^.Passo := 25;										
 				ELSE
@@ -835,9 +838,9 @@ IF NOT InterrompiCiclo THEN
 										END_IF
 										
 									END_IF
-									IF PosicionJActual = 180 THEN
+									IF PosicionJActual = 180  THEN
 										Cnt_Int[2] := Cnt_Int [2]+1;
-										IF  PosicionJActual = PosicionJPpick    THEN
+										IF  PosicionJActual = PosicionJPpick AND  PosRobot <> NuPosGuiroPiking   THEN
 											Cnt_Int[3] := Cnt_Int [3]+1;
 											Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
 											Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
@@ -852,10 +855,11 @@ IF NOT InterrompiCiclo THEN
 											END_IF
 										END_IF
 										
-										IF AngulosDiferentes AND NOT  RobotWorkAreaCavallete  THEN 
+										IF AngulosDiferentes AND NOT  RobotWorkAreaCavallete AND  PosRobot = NuPosGuiroPiking THEN 
 											Cnt_Int[4] := Cnt_Int [4]+1;
-											Programma_Y[Y_PosgiroPieza].Stato 			:= DA_ESEGUIRE;
-											Programma_Y[Y_PosgiroPieza].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
+											
+											Programma_Y[Y_PosgiroPieza].Stato 							:= DA_ESEGUIRE;
+											Programma_Y[Y_PosgiroPieza].InterpolaAsse 					:= NO_INTERPOLAZIONE_ASSE;
 											ProgrammaToModule_Y 										:= Programma_Y[Y_PosgiroPieza];
 											(*
 											Programma_J[J_PosFuoriIngombro].Stato 						:= DA_ESEGUIRE;
@@ -1045,7 +1049,7 @@ IF NOT InterrompiCiclo THEN
 					
 				ELSE	
 				//IF PosicionJDestino <> PosicionJActual AND  PosRobot <> NuPosGuiroPiking  THEN
-				IF PosicionJPpick <> PosicionJActual AND  (PosRobot <> NuPosGuiroPiking AND NuPosGuiroPiking <> 0 or WorkAreaState[Mission^.PPlace].Supporto.Tipologia <> CAVALLETTO)  THEN
+				IF PosicionJPpick <> PosicionJActual AND  (PosRobot <> NuPosGuiroPiking AND NuPosGuiroPiking <> 0 OR WorkAreaState[Mission^.PPlace].Supporto.Tipologia <> CAVALLETTO) AND NOT AngulosDiferentes  THEN
 					IF (EjeYPos0Ingombro OR EjeYPos180Ingombro) AND Temp_Bool[57] AND PosRobot <> NuPosGuiroPiking AND NuPosGuiroPiking <> 0  THEN 
 								Programma_X[X_PosGiroPiezaTraCavallete].Stato 			:= DA_ESEGUIRE;
 								Programma_X[X_PosGiroPiezaTraCavallete].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
@@ -1067,7 +1071,7 @@ IF NOT InterrompiCiclo THEN
 									AND Temp_Bool[51] THEN
 						Programma_X[X_PosStartLentaPrelievoLastra].Stato 			:= DA_ESEGUIRE;
 						Programma_X[X_PosStartLentaPrelievoLastra].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
-						ProgrammaToModule_X 										:= Programma_X[X_PosStartLentaPrelievoLastra];
+						ProgrammaToModule_X											:= Programma_X[X_PosStartLentaPrelievoLastra];
 						Ciclo^.Passo := 28;
 					END_IF
 								
@@ -1089,7 +1093,10 @@ IF NOT InterrompiCiclo THEN
 						Programma_J[J_PosFuoriIngombro].Stato 						:= DA_ESEGUIRE;
 						Programma_J[J_PosFuoriIngombro].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
 						ProgrammaToModule_J 										:= Programma_J[J_PosFuoriIngombro];	
-						Ciclo^.Passo := 34;
+						IF preLasP33 THEN
+							Ciclo^.Passo := 34;	
+						END_IF
+						
 					END_IF
 				END_IF
 			34: (* Añadido Trabajo Bundel  *)
@@ -1237,7 +1244,7 @@ IF NOT InterrompiCiclo THEN
 						Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = TERMINATO AND
 						
 						((Programma_J[Pos0TrasporteCavallete].Stato = TERMINATO AND PosicionJSalida = 0 )OR
-						(Programma_J[Pos180TrasporteCavallete].Stato = TERMINATO AND PosicionJSalida = 180) ) AND PosicionJActual <> PosicionJPpick AND PosicionJPplace <> 90 THEN 
+						(Programma_J[Pos180TrasporteCavallete].Stato = TERMINATO AND PosicionJSalida = 180) ) AND PosicionJActual <> PosicionJPpick AND( PosicionJPplace <> 90 OR WorkAreaState[Mission^.PPick].Supporto.Tipologia = BUNDLE ) THEN 
 						// Muevo El Eje J Cota De DejarPieza
 						Programma_J[J_PosFuoriIngombro].Stato 						:= DA_ESEGUIRE;
 						Programma_J[J_PosFuoriIngombro].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
@@ -1714,7 +1721,9 @@ END_IF]]></ST>
       <LineId Id="547" Count="0" />
       <LineId Id="549" Count="4" />
       <LineId Id="548" Count="0" />
-      <LineId Id="18" Count="23" />
+      <LineId Id="18" Count="14" />
+      <LineId Id="554" Count="0" />
+      <LineId Id="33" Count="8" />
       <LineId Id="393" Count="0" />
       <LineId Id="42" Count="7" />
       <LineId Id="388" Count="0" />
@@ -1860,116 +1869,11 @@ END_IF]]></ST>
       <LineId Id="1106" Count="2" />
       <LineId Id="1105" Count="0" />
       <LineId Id="714" Count="26" />
-      <LineId Id="742" Count="9" />
-      <LineId Id="2127" Count="0" />
-      <LineId Id="752" Count="0" />
-      <LineId Id="1559" Count="0" />
-      <LineId Id="1137" Count="0" />
-      <LineId Id="2143" Count="1" />
-      <LineId Id="2141" Count="1" />
-      <LineId Id="1138" Count="0" />
-      <LineId Id="1119" Count="0" />
-      <LineId Id="1124" Count="0" />
-      <LineId Id="754" Count="1" />
-      <LineId Id="1116" Count="0" />
-      <LineId Id="756" Count="1" />
-      <LineId Id="2121" Count="1" />
-      <LineId Id="1718" Count="0" />
-      <LineId Id="1964" Count="0" />
-      <LineId Id="2311" Count="0" />
-      <LineId Id="1729" Count="0" />
-      <LineId Id="2312" Count="0" />
-      <LineId Id="1978" Count="0" />
-      <LineId Id="1969" Count="0" />
-      <LineId Id="1966" Count="2" />
-      <LineId Id="1970" Count="1" />
-      <LineId Id="1730" Count="2" />
-      <LineId Id="1738" Count="0" />
-      <LineId Id="1740" Count="1" />
-      <LineId Id="1739" Count="0" />
-      <LineId Id="1931" Count="2" />
-      <LineId Id="1930" Count="0" />
-      <LineId Id="1895" Count="0" />
-      <LineId Id="1733" Count="1" />
-      <LineId Id="2313" Count="0" />
-      <LineId Id="2249" Count="0" />
-      <LineId Id="2314" Count="0" />
-      <LineId Id="2252" Count="5" />
-      <LineId Id="2250" Count="0" />
-      <LineId Id="2308" Count="2" />
-      <LineId Id="2307" Count="0" />
-      <LineId Id="2251" Count="0" />
-      <LineId Id="2258" Count="1" />
-      <LineId Id="2315" Count="0" />
-      <LineId Id="2263" Count="5" />
-      <LineId Id="2260" Count="0" />
-      <LineId Id="2262" Count="0" />
-      <LineId Id="2304" Count="2" />
-      <LineId Id="2303" Count="0" />
-      <LineId Id="2261" Count="0" />
-      <LineId Id="2366" Count="0" />
-      <LineId Id="2368" Count="1" />
-      <LineId Id="2383" Count="2" />
-      <LineId Id="2372" Count="0" />
-      <LineId Id="2391" Count="1" />
-      <LineId Id="2373" Count="0" />
-      <LineId Id="2390" Count="0" />
-      <LineId Id="2374" Count="6" />
-      <LineId Id="2367" Count="0" />
-      <LineId Id="1899" Count="0" />
-      <LineId Id="2381" Count="0" />
-      <LineId Id="2336" Count="12" />
-      <LineId Id="2335" Count="0" />
-      <LineId Id="1926" Count="0" />
-      <LineId Id="1728" Count="0" />
-      <LineId Id="2147" Count="0" />
-      <LineId Id="2173" Count="0" />
-      <LineId Id="2316" Count="0" />
-      <LineId Id="2174" Count="11" />
-      <LineId Id="2352" Count="0" />
-      <LineId Id="2351" Count="0" />
-      <LineId Id="2186" Count="0" />
-      <LineId Id="2317" Count="0" />
-      <LineId Id="2187" Count="10" />
-      <LineId Id="1725" Count="0" />
-      <LineId Id="1719" Count="0" />
-      <LineId Id="1746" Count="0" />
-      <LineId Id="2145" Count="0" />
-      <LineId Id="1752" Count="2" />
-      <LineId Id="1751" Count="0" />
-      <LineId Id="1747" Count="0" />
-      <LineId Id="1757" Count="2" />
-      <LineId Id="1756" Count="0" />
-      <LineId Id="1923" Count="2" />
-      <LineId Id="1922" Count="0" />
-      <LineId Id="1903" Count="0" />
-      <LineId Id="1886" Count="0" />
-      <LineId Id="2137" Count="0" />
-      <LineId Id="2319" Count="0" />
-      <LineId Id="1887" Count="7" />
-      <LineId Id="1761" Count="0" />
-      <LineId Id="2326" Count="2" />
-      <LineId Id="2325" Count="0" />
-      <LineId Id="2320" Count="1" />
-      <LineId Id="2333" Count="1" />
-      <LineId Id="2332" Count="0" />
-      <LineId Id="2329" Count="2" />
-      <LineId Id="2323" Count="1" />
-      <LineId Id="2322" Count="0" />
-      <LineId Id="1918" Count="0" />
-      <LineId Id="1762" Count="0" />
-      <LineId Id="1935" Count="0" />
-      <LineId Id="2146" Count="0" />
-      <LineId Id="1979" Count="1" />
-      <LineId Id="1974" Count="3" />
-      <LineId Id="1972" Count="1" />
-      <LineId Id="1936" Count="13" />
-      <LineId Id="2318" Count="0" />
-      <LineId Id="1950" Count="10" />
-      <LineId Id="1934" Count="0" />
-      <LineId Id="1720" Count="0" />
-      <LineId Id="1297" Count="0" />
-      <LineId Id="770" Count="1" />
+      <LineId Id="742" Count="5" />
+      <LineId Id="2423" Count="66" />
+      <LineId Id="2656" Count="0" />
+      <LineId Id="2490" Count="165" />
+      <LineId Id="771" Count="0" />
       <LineId Id="1154" Count="0" />
       <LineId Id="1694" Count="0" />
       <LineId Id="1675" Count="0" />
@@ -2008,6 +1912,7 @@ END_IF]]></ST>
       <LineId Id="2382" Count="0" />
       <LineId Id="2283" Count="1" />
       <LineId Id="2282" Count="0" />
+      <LineId Id="2400" Count="2" />
       <LineId Id="2277" Count="1" />
       <LineId Id="2270" Count="0" />
       <LineId Id="2285" Count="2" />

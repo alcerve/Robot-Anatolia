@@ -305,6 +305,10 @@ VAR_GLOBAL
 	CavalleteEnPasillo: BOOL;
 	CavalletePosEspera: BOOL;
 	PosRepos: INT;
+	ErrorPinzaDebug: INT;
+	QuotadestinoSintasteggio: LREAL;
+	QuotadestinoContasteggio: LREAL;
+	EjeY_CotaPrograma: BOOL;
 END_VAR
 
 VAR_GLOBAL PERSISTENT
@@ -507,10 +511,16 @@ VAR_GLOBAL PERSISTENT
 	HabilitacionPetEntradaNueva							: BOOL ;
 	Array_PeticionIngreso								: ARRAY [1..2] OF Es_PeticionIngreseo ;
 	PosAcEjeY											: Es_PosEjey ;
+	habilitoTasteggioPreVertical: BOOL;
+	OffsetTasteggio: LREAL;
 	
+	preLasP33: BOOL;
 END_VAR
 
 
-]]></Declaration>
+
+VAR_GLOBAL RETAIN
+	
+END_VAR]]></Declaration>
   </GVL>
 </TcPlcObject>

@@ -90,7 +90,7 @@ IF NOT InterrompiCiclo THEN
 			(* Case 20 - PROGRAMMA[106] ASSE Z -> TRASLAZIONE A QUOTA DI FUORI INGOMBRO *)	
 			20:	
 				IF StepInto THEN
-					IF (PinzaVerticale AND NOT AsseXInFinestraDiPrelievo) OR Mission.JPick <> 90 THEN
+					IF (PinzaVerticale AND NOT AsseXInFinestraDiPrelievo) OR Mission.JPick <> 90 and false THEN
 						Programma_Z[Z_PosFuoriIngombroRiposo].Stato 			:= DA_ESEGUIRE;
 						//Programma_Z[Z_PosFuoriIngombroRiposo].InterpolaAsse 	:= INTERPOLAZIONE_ASSE (* INTERPOLAZIONE_ASSE*);
 						Programma_Z[Z_PosFuoriIngombroRiposo].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE (* INTERPOLAZIONE_ASSE*);
@@ -108,15 +108,69 @@ IF NOT InterrompiCiclo THEN
 
 						//StartInterpolazioneAssi^ 	:= TRUE; //Abilito l'interpolazione degli assi
 						StartInterpolazioneAssi^ 	:= FALSE; //Abilito l'interpolazione degli assi
+						
+						Ciclo^.Passo := 21;
+						STEPDone := FALSE;
 					ELSE
 						Programma_Z[Z_PosFuoriIngombroRiposo].Stato 			:= DA_ESEGUIRE;
 						//Programma_Z[Z_PosFuoriIngombroRiposo].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
 						Programma_Z[Z_PosFuoriIngombroRiposo].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
 						ProgrammaToModule_Z 									:= Programma_Z[Z_PosFuoriIngombroRiposo];
+						Ciclo^.Passo := 60;
+						STEPDone := FALSE;
 					END_IF
-					Ciclo^.Passo := 21;
-					STEPDone := FALSE;
+					
 				END_IF
+				// voy con Y posicion dereposo
+			60:   
+				IF Programma_Z[Z_PosFuoriIngombroRiposo].Stato = TERMINATO  THEN
+					Programma_Y[Y_PosFuoriIngombroRiposo].Stato 			:= DA_ESEGUIRE;
+					//Programma_Y[Y_PosFuoriIngombroRiposo].InterpolaAsse 	:= INTERPOLAZIONE_ASSE (* INTERPOLAZIONE_ASSE*);
+					Programma_Y[Y_PosFuoriIngombroRiposo].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE (* INTERPOLAZIONE_ASSE*);
+					ProgrammaToModule_Y 									:= Programma_Y[Y_PosFuoriIngombroRiposo];
+
+					Programma_J[J_PosFuoriIngombro].Stato 			:= DA_ESEGUIRE;
+					//Programma_J[J_PosFuoriIngombro].InterpolaAsse 	:= INTERPOLAZIONE_ASSE (* INTERPOLAZIONE_ASSE*);
+					Programma_J[J_PosFuoriIngombro].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE (* INTERPOLAZIONE_ASSE*);
+					ProgrammaToModule_J 							:= Programma_J[J_PosFuoriIngombro];
+				
+						Ciclo^.Passo := 61;
+						STEPDone := TRUE;
+				ELSIF Programma_Z[Z_PosFuoriIngombroRiposo].Stato = INTERROTTO THEN
+					Ciclo^.Passo := 60;										
+				END_IF
+			
+			
+			
+			
+			61:		
+				IF Programma_Z[Z_PosFuoriIngombroRiposo].Stato = INTERROTTO OR 
+					Programma_Y[Y_PosFuoriIngombroRiposo].Stato = INTERROTTO OR 
+					Programma_J[J_PosFuoriIngombro].Stato = INTERROTTO THEN
+						Ciclo^.Passo := 61;										
+				ELSE
+					IF StepInto AND Programma_Z[Z_PosFuoriIngombroRiposo].Stato = e_StatoWorkOrder.TERMINATO AND 
+					Programma_Y[Y_PosFuoriIngombroRiposo].Stato = TERMINATO AND 
+					Programma_J[J_PosFuoriIngombro].Stato = TERMINATO THEN 
+						
+						Programma_X[X_PosDiRiposo].Stato := DA_ESEGUIRE;
+						Programma_X[X_PosDiRiposo].InterpolaAsse := NO_INTERPOLAZIONE_ASSE;
+						ProgrammaToModule_X := Programma_X[X_PosDiRiposo];
+					
+						Ciclo^.Passo := 30;
+						STEPDone := FALSE;
+					END_IF
+				END_IF			
+			
+			
+				
+			
+			
+					;
+			62:
+					;
+			63:
+					;		
 				
 			(* Case 21 - Attesa completamento del comando MOVETOPOS o del raggiungimento quota di Pre-Movimento se abilitata la funzione*)
 			21: IF (Programma_Z[Z_PosFuoriIngombroRiposo].Stato = TERMINATO OR
@@ -450,10 +504,29 @@ END_IF]]></ST>
       <LineId Id="1842" Count="0" />
       <LineId Id="1611" Count="2" />
       <LineId Id="1843" Count="0" />
+      <LineId Id="1879" Count="2" />
       <LineId Id="1614" Count="1" />
       <LineId Id="1782" Count="0" />
-      <LineId Id="1616" Count="4" />
+      <LineId Id="1616" Count="1" />
+      <LineId Id="1877" Count="1" />
+      <LineId Id="1618" Count="1" />
       <LineId Id="42" Count="0" />
+      <LineId Id="1882" Count="0" />
+      <LineId Id="1869" Count="0" />
+      <LineId Id="1890" Count="0" />
+      <LineId Id="1904" Count="7" />
+      <LineId Id="1902" Count="1" />
+      <LineId Id="1898" Count="3" />
+      <LineId Id="1883" Count="5" />
+      <LineId Id="1919" Count="4" />
+      <LineId Id="1932" Count="1" />
+      <LineId Id="1924" Count="1" />
+      <LineId Id="1934" Count="0" />
+      <LineId Id="1926" Count="5" />
+      <LineId Id="1916" Count="2" />
+      <LineId Id="1914" Count="0" />
+      <LineId Id="1912" Count="1" />
+      <LineId Id="1872" Count="4" />
       <LineId Id="1621" Count="0" />
       <LineId Id="45" Count="0" />
       <LineId Id="1627" Count="11" />

@@ -7444,10 +7444,6 @@ TFCalcoloFormaturaRT();
     <Action Name="TEST_Variabili" Id="{d1477142-a8d1-4d92-b199-364b2f7edc0e}">
       <Implementation>
         <ST><![CDATA[
-	Temp_Bool[8] := MachinePalletizer_TF.OUT.ClockSegnalazioni;
-	Temp_Bool[9] := MachinePalletizer_TF.OUT.ClockSegnalazioniAlternato;
-
-	Temp_Bool[0] := HMI_Status_BarrieraPall_OK;
 
   
  Temp_uint[0] := ElementiDaDepositare[1];	
@@ -7483,30 +7479,11 @@ Temp_Real[1]:= HMI_DepressioneOVEM_SX2;
 	
 //Presenza
 //FormaturaAFRAMERT;
-Temp_bool[0] := I_PresenzaSupporto[1];
-Temp_bool[0] := I_PresenzaBundle[1];
-Temp_bool[0] := I_PresenzaCentrale[1];
-Temp_bool[0] := I_PHPresenzaPallet[1];
-Temp_bool[0] := I_PHPresenzaPalletVirtuale[1];
 
-Temp_bool[0] := I_PresenzaSupporto[2];
-Temp_bool[0] := I_PresenzaBundle[2];
-Temp_bool[0] := I_PresenzaCentrale[2];
-Temp_bool[0] := I_PHPresenzaPallet[2];
-Temp_bool[0] := I_PHPresenzaPalletVirtuale[2];
-
-Temp_bool[0] := I_PresenzaSupporto[3];
-Temp_bool[0] := I_PresenzaBundle[3];
-Temp_bool[0] := I_PresenzaCentrale[3];
-Temp_bool[0] := I_PHPresenzaPallet[3];
-Temp_bool[0] := I_PHPresenzaPalletVirtuale[3];
 
 //*** Calcola Lista produzione  ***	
 
- Temp_bool[0] := HMI_WorkAreaDataPicking[1].Destinazione; // (0=Prelievo, 1= deposito).	
- Temp_bool[0] := HMI_WorkAreaDataPicking[2].Destinazione;
- Temp_bool[0] := HMI_WorkAreaDataPicking[3].Destinazione;
- Temp_bool[0] := HMI_WorkAreaDataPicking[4].Destinazione;
+
  
 //valori dei supporti della lista 2
 Temp_Real[1]:= RequestPickingListFromHMI[2].SupportPianoLegno.XDim;
@@ -9877,9 +9854,6 @@ END_IF
       <LineId Id="12" Count="0" />
     </LineIds>
     <LineIds Name="TFMachinePalletizerMain.TEST_Variabili">
-      <LineId Id="2" Count="0" />
-      <LineId Id="8" Count="1" />
-      <LineId Id="3" Count="0" />
       <LineId Id="1" Count="0" />
       <LineId Id="207" Count="0" />
       <LineId Id="255" Count="6" />
@@ -9904,17 +9878,11 @@ END_IF
       <LineId Id="26" Count="0" />
       <LineId Id="13" Count="0" />
       <LineId Id="15" Count="1" />
-      <LineId Id="216" Count="4" />
-      <LineId Id="222" Count="4" />
-      <LineId Id="221" Count="0" />
-      <LineId Id="209" Count="0" />
-      <LineId Id="211" Count="4" />
+      <LineId Id="215" Count="0" />
       <LineId Id="38" Count="0" />
       <LineId Id="35" Count="0" />
       <LineId Id="42" Count="0" />
-      <LineId Id="17" Count="0" />
-      <LineId Id="36" Count="0" />
-      <LineId Id="39" Count="2" />
+      <LineId Id="40" Count="1" />
       <LineId Id="43" Count="0" />
       <LineId Id="57" Count="0" />
       <LineId Id="60" Count="0" />

@@ -256,7 +256,8 @@ PosCabeza2 := 0 ;
 EnPosicionCavallete := FALSE;
 
 RobotWorkAreaCavallete := FALSE ;
-
+CabezaWorkAreaCavallete1  := FALSE ;
+CabezaWorkAreaCavallete  := FALSE ;
 NuEstacionesConCavallete := 0;	
 
 //Compruevo Cuantas Estaciones son caballetes
@@ -4888,6 +4889,7 @@ END_IF	  ]]></ST>
       <LineId Id="120016" Count="0" />
       <LineId Id="120015" Count="0" />
       <LineId Id="115838" Count="0" />
+      <LineId Id="120257" Count="0" />
       <LineId Id="118036" Count="1" />
       <LineId Id="120011" Count="1" />
       <LineId Id="120010" Count="0" />

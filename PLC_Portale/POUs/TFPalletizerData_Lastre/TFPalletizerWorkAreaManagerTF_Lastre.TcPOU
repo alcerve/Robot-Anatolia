@@ -232,7 +232,12 @@ CASE WorkAreaManager^.State OF
 					Mission^.XPick			:= WorkArea^[5].X;
 					Mission^.YPick			:= CoordenadaPasillo0_PosRobot_Y ;
 					Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto;
-					Mission^.JPick			:= 0 ;  	
+					IF PosicionJActual = 90 THEN 
+						Mission^.JPick			:= 180 ;
+					ELSE 
+						Mission^.JPick			:= ModuleAX_j^.Ax^.AxRef^.NcToPlc.ActPos ;
+					END_IF	
+						
 				
 				ELSE
 					Mission^.TPick 			:= TPICK_NOT_DEFINED;
@@ -298,28 +303,43 @@ CASE WorkAreaManager^.State OF
 			END_IF		
 			Mission^.PPick			:= 1;
 		    IF NOT RichiestaIngZonaSX THEN
-				IF CavalleteEnPasillo OR( NOT CavalleteEnPasillo AND CavalletePosEspera) OR RobotWorkAreaCavallete THEN 
+				IF (CavalleteEnPasillo OR( NOT CavalleteEnPasillo AND CavalletePosEspera) ) AND RobotWorkAreaCavallete THEN 
 					Mission^.TPick 			:= TPICK_NOT_DEFINED;
-					Mission^.XPick			:= WorkArea^[5].X;
+					Mission^.XPick			:= WorkArea^[4].X;
 					Mission^.YPick			:= ModuleAX_y^.Ax^.AxRef^.NcToPlc.ActPos;
 					Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto;
 					Mission^.JPick			:= ModuleAX_j^.Ax^.AxRef^.NcToPlc.ActPos ;
+					
+				ELSIF ( CavalleteEnPasillo OR( NOT CavalleteEnPasillo AND CavalletePosEspera) ) AND NOT RobotWorkAreaCavallete THEN 
+					Mission^.TPick 			:= TPICK_NOT_DEFINED;
+					Mission^.XPick			:= WorkArea^[4].X;
+					Mission^.YPick			:= CoordenadaPasillo0_PosRobot_Y ;
+					Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto;
+					IF PosicionJActual = 90 THEN 
+						Mission^.JPick			:= 180 ;
+					ELSE 
+						Mission^.JPick			:= ModuleAX_j^.Ax^.AxRef^.NcToPlc.ActPos ;
+					END_IF	
+						
+				
 				ELSE
 					Mission^.TPick 			:= TPICK_NOT_DEFINED;
-					Mission^.XPick			:= WorkArea^[5].X;
-					Mission^.YPick			:= WorkSpace.Y/2 + OffSetPosYReposo;//Workarea^[5].Y;
-					Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto; // estaba 100
+					Mission^.XPick			:= WorkArea^[4].X;;
+					(* WorkArea^[PosFinOrdenPikingCaballete].X; *)
+					Mission^.YPick			:= (*2000   *)   WorkSpace.Y/2+OffSetPosYReposo;//Workarea^[1].Y ;
+					Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 - OffsetSicurezza.Z.Avuoto;
 					Mission^.JPick			:= 90;
 				END_IF	
 			ELSE
+				Mission^.TPick 			:= TPICK_NOT_DEFINED;
 				Mission^.XPick			:= ModuleAX_X^.Ax^.AxRef^.NcToPlc.ActPos ;
 				(* WorkArea^[PosFinOrdenPikingCaballete].X; *)
 				Mission^.YPick			:= ModuleAX_y^.Ax^.AxRef^.NcToPlc.ActPos;
 				Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto;
 				Mission^.JPick			:= ModuleAX_j^.Ax^.AxRef^.NcToPlc.ActPos ;
 					
-			END_IF							
-							
+			END_IF			
+			
 			Mission^.PPlace			:= Mission^.PPick;
 			Mission^.XPlace			:= Mission^.XPick;
 			Mission^.YPlace			:= Mission^.YPick;
@@ -399,7 +419,11 @@ CASE WorkAreaManager^.State OF
 					Mission^.XPick			:= WorkArea^[PosRepos].X;
 					Mission^.YPick			:= ModuleAX_y^.Ax^.AxRef^.NcToPlc.ActPos;
 					Mission^.ZPick			:= ModuleAX_Z^.Ax^.Parameter.MAXPosition - 100 -OffsetSicurezza.Z.Avuoto;
-					Mission^.JPick			:= ModuleAX_j^.Ax^.AxRef^.NcToPlc.ActPos ;	
+					IF PosicionJActual = 90 THEN 
+						Mission^.JPick			:= 180 ;
+					ELSE 
+						Mission^.JPick			:= ModuleAX_j^.Ax^.AxRef^.NcToPlc.ActPos ;
+					END_IF	
 					
 			ELSE
 					Mission^.XPick			:= ModuleAX_X^.Ax^.Status.ActPosition;
@@ -2982,7 +3006,10 @@ END_IF	]]></ST>
       <LineId Id="49950" Count="0" />
       <LineId Id="50122" Count="0" />
       <LineId Id="50125" Count="4" />
-      <LineId Id="50123" Count="1" />
+      <LineId Id="50347" Count="3" />
+      <LineId Id="50346" Count="0" />
+      <LineId Id="50340" Count="0" />
+      <LineId Id="50124" Count="0" />
       <LineId Id="49951" Count="0" />
       <LineId Id="50103" Count="0" />
       <LineId Id="50097" Count="1" />
@@ -3009,10 +3036,9 @@ END_IF	]]></ST>
       <LineId Id="49565" Count="1" />
       <LineId Id="48468" Count="0" />
       <LineId Id="49966" Count="0" />
-      <LineId Id="49968" Count="15" />
-      <LineId Id="50108" Count="3" />
-      <LineId Id="49988" Count="14" />
-      <LineId Id="49967" Count="0" />
+      <LineId Id="49968" Count="14" />
+      <LineId Id="50586" Count="34" />
+      <LineId Id="50578" Count="0" />
       <LineId Id="49963" Count="1" />
       <LineId Id="48477" Count="12" />
       <LineId Id="48560" Count="0" />
@@ -3049,7 +3075,9 @@ END_IF	]]></ST>
       <LineId Id="50013" Count="0" />
       <LineId Id="50116" Count="0" />
       <LineId Id="50119" Count="2" />
-      <LineId Id="50131" Count="0" />
+      <LineId Id="50341" Count="1" />
+      <LineId Id="50344" Count="1" />
+      <LineId Id="50343" Count="0" />
       <LineId Id="50118" Count="0" />
       <LineId Id="50014" Count="0" />
       <LineId Id="50089" Count="2" />

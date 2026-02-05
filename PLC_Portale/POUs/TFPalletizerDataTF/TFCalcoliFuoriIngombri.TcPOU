@@ -819,8 +819,16 @@ CASE WorkAreaManager^.State OF
 												CalcolaFuoriIngombroY();
 												QuotaFuoriIngombro_Y_AVUOTO 	:= QuotaFuoriIngombro_Y_Calcolata;
 												QuotaFuoriIngombro_Y_ConCARICO 	:= QuotaFuoriIngombro_Y_Calcolata;
+											ELSIF PosAttualeRotazionePinza = 0  AND PosAttualePinza = e_PosizionePinza.POS_CORRIDOIO_SX THEN
+												QuotaFuoriIngombro_J_ConCARICO 		:= 0; 
+												QuotaFuoriIngombro_J_AVUOTO			:= 0; 
+												AngoloRotazioneDestinazionePinza := QuotaFuoriIngombro_J_AVUOTO;
+												CalcolaFuoriIngombroY();
+												QuotaFuoriIngombro_Y_AVUOTO 	:= QuotaFuoriIngombro_Y_Calcolata;
+												QuotaFuoriIngombro_Y_ConCARICO 	:= QuotaFuoriIngombro_Y_Calcolata;
 											ELSE
-												Errore := ErrPOSIZIONE_PINZA_ANOMALA;//Err Posizione 
+												Errore := ErrPOSIZIONE_PINZA_ANOMALA;//Err Posizione
+													ErrorPinzaDebug :=1 ; 
 											END_IF 		
 									END_FOR 
 								ELSE
@@ -1154,6 +1162,8 @@ CASE WorkAreaManager^.State OF
 												QuotaFuoriIngombro_Y_ConCARICO 	:= QuotaFuoriIngombro_Y_Calcolata;
 											ELSE
 												Errore := ErrPOSIZIONE_PINZA_ANOMALA;//Err Posizione Pinza Non Definita
+												ErrorPinzaDebug :=2 ;
+												
 											END_IF 		
 									END_FOR 
 								ELSE
@@ -1698,7 +1708,16 @@ CASE VERSO_PALLETTIZZATORE OF
 																			WorkAreaState^[Mission^.PPick].Supporto.YDim  (*-	        (* Dimensione/2 del Pallet/Cassa/Cavallina *)
 																			IngombroDestinazioneY_Pos - *) +INGOMBRO_RISCONTRO_BUNDLE
 																			+ MAX (OffsetSicurezza.Y.Avuoto ,Dimensioni_Pinza.Spessore)           )  ;
-													NuIngombroYCalculado180G_Depuracion := 17;			   
+													NuIngombroYCalculado180G_Depuracion := 17;	
+												ELSIF WorkAreaState^[Mission^.PPlace].Supporto.Tipologia = CAVALLETTO AND RobotWorkAreaCavallete THEN 
+															QuotaFuoriIngombro_Y_Calcolata := 
+													   				//%%%%%%%%%%%%%%%%modificado 18-7-2025
+																			MAX(QuotaFuoriIngombro_Y_Calcolata,
+																			QuotaCentroPostazionePiking + 						(* Quota Y Postazione *)																									
+																			WorkAreaState^[Mission^.PPlace].Supporto.YDim /2  (*-	        (* Dimensione/2 del Pallet/Cassa/Cavallina *)
+																			IngombroDestinazioneY_Pos - *) +INGOMBRO_RISCONTRO_BUNDLE
+																			+ MAX (OffsetSicurezza.Y.Avuoto ,Dimensioni_Pinza.Spessore)           )  ;
+													NuIngombroYCalculado180G_Depuracion := 18;			   
 																   
 												END_IF								  
 									ELSE
@@ -3009,7 +3028,12 @@ END_IF*)]]></ST>
       <LineId Id="25314" Count="0" />
       <LineId Id="25301" Count="0" />
       <LineId Id="25292" Count="1" />
-      <LineId Id="22934" Count="40" />
+      <LineId Id="22934" Count="31" />
+      <LineId Id="25655" Count="5" />
+      <LineId Id="25654" Count="0" />
+      <LineId Id="22966" Count="1" />
+      <LineId Id="25653" Count="0" />
+      <LineId Id="22968" Count="6" />
       <LineId Id="23368" Count="0" />
       <LineId Id="22975" Count="1" />
       <LineId Id="23367" Count="0" />
@@ -3073,6 +3097,7 @@ END_IF*)]]></ST>
       <LineId Id="24623" Count="0" />
       <LineId Id="22784" Count="30" />
       <LineId Id="22833" Count="1" />
+      <LineId Id="25651" Count="1" />
       <LineId Id="22815" Count="16" />
       <LineId Id="22759" Count="0" />
       <LineId Id="22756" Count="0" />
@@ -3202,6 +3227,8 @@ END_IF*)]]></ST>
       <LineId Id="1958" Count="0" />
       <LineId Id="1962" Count="6" />
       <LineId Id="1961" Count="0" />
+      <LineId Id="1985" Count="7" />
+      <LineId Id="1984" Count="0" />
       <LineId Id="1959" Count="1" />
       <LineId Id="1758" Count="0" />
       <LineId Id="1768" Count="0" />

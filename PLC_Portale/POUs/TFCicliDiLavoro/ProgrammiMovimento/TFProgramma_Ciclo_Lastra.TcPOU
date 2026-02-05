@@ -170,7 +170,13 @@ Programma_Y[101].Velocita			:= Y_Par.Vel_Vuoto;
 Programma_Y[101].Accelerazione		:= Y_Par.Acc_Vuoto;
 Programma_Y[101].Decelerazione		:= Y_Par.Dec_Vuoto;
 Programma_Y[101].Jerk				:= Y_Par.Jerk_Vuoto;
-Programma_Y[101].DisabilitaTasteggio	:= FALSE;
+IF habilitoTasteggioPreVertical THEN
+	Programma_Y[101].DisabilitaTasteggio	:= TRUE;
+ELSE
+	Programma_Y[101].DisabilitaTasteggio	:= FALSE;	
+END_IF
+
+
 
 (* Programma 102 Asse Y : Traslazione in lenta fino alla posizione di prelievo*)
 Programma_Y[102].ID 				:= 102;
@@ -179,8 +185,15 @@ Programma_Y[102].Velocita			:= Y_Par.Vel_Ridotta;
 Programma_Y[102].Accelerazione		:= Y_Par.Acc_Carico;
 Programma_Y[102].Decelerazione		:= Y_Par.Dec_Carico;
 Programma_Y[102].Jerk				:= Y_Par.Jerk_Carico;
+IF habilitoTasteggioPreVertical THEN
+	Programma_Y[102].DisabilitaTasteggio	:= TRUE;
+ELSE
+	Programma_Y[102].DisabilitaTasteggio	:= FALSE;	
+END_IF
+
+
 //Programma_Y[102].DisabilitaTasteggio	:= FALSE;
-Programma_Y[102].DisabilitaTasteggio	:= TRUE;
+
 
 (* Programma 103 Asse Y : Traslazione in lenta per distacco della lastra *)
 Programma_Y[103].ID 				:= 103;
@@ -199,7 +212,13 @@ Programma_Y[104].Accelerazione		:= Y_Par.Acc_Carico;
 Programma_Y[104].Decelerazione		:= Y_Par.Dec_Carico;
 Programma_Y[104].Jerk				:= Y_Par.Jerk_Carico;
 Programma_Y[104].InnestoDiretto		:= TRUE;
-Programma_Y[104].DisabilitaTasteggio := FALSE;
+IF habilitoTasteggioPreVertical THEN
+	Programma_Y[104].DisabilitaTasteggio := TRUE;
+ELSE
+	Programma_Y[104].DisabilitaTasteggio := FALSE;	
+END_IF
+
+
 
 (* Programma 105 Asse Y : Traslazione LENTA alla quota di deposito *)
 Programma_Y[105].ID 				:= 105;
@@ -209,7 +228,13 @@ Programma_Y[105].Accelerazione		:= Y_Par.Acc_Carico;
 Programma_Y[105].Decelerazione		:= Y_Par.Dec_Carico;
 Programma_Y[105].Jerk				:= Y_Par.Jerk_Carico;
 Programma_Y[105].InnestoDiretto		:= TRUE;
-Programma_Y[105].DisabilitaTasteggio	:= FALSE;
+
+IF habilitoTasteggioPreVertical THEN
+	Programma_Y[105].DisabilitaTasteggio	:= TRUE;
+ELSE
+	Programma_Y[105].DisabilitaTasteggio	:= FALSE;	
+END_IF
+
 
 (* Programma 6 Asse Y : Traslazione a quota "Fuori Ingombro"  a Vuoto *)
 Programma_Y[106].ID 				:= 106;
@@ -502,13 +527,29 @@ Inizializzato := TRUE;
       <LineId Id="2985" Count="6" />
       <LineId Id="2984" Count="0" />
       <LineId Id="2175" Count="10" />
+      <LineId Id="3283" Count="3" />
+      <LineId Id="3282" Count="0" />
+      <LineId Id="3281" Count="0" />
       <LineId Id="2567" Count="0" />
-      <LineId Id="2186" Count="8" />
+      <LineId Id="2186" Count="7" />
+      <LineId Id="3289" Count="4" />
+      <LineId Id="3288" Count="0" />
+      <LineId Id="3287" Count="0" />
+      <LineId Id="2194" Count="0" />
       <LineId Id="2854" Count="0" />
       <LineId Id="2436" Count="0" />
       <LineId Id="2195" Count="16" />
+      <LineId Id="3277" Count="3" />
+      <LineId Id="3276" Count="0" />
+      <LineId Id="3275" Count="0" />
       <LineId Id="2737" Count="0" />
       <LineId Id="2212" Count="8" />
+      <LineId Id="3269" Count="0" />
+      <LineId Id="3268" Count="0" />
+      <LineId Id="3274" Count="0" />
+      <LineId Id="3270" Count="0" />
+      <LineId Id="3272" Count="0" />
+      <LineId Id="3271" Count="0" />
       <LineId Id="2437" Count="0" />
       <LineId Id="2221" Count="15" />
       <LineId Id="2566" Count="0" />
