@@ -816,7 +816,7 @@ IF NOT InterrompiCiclo THEN
 								IF (AngulosDiferentes OR PosicionJPplace <> PosicionJActual)  AND (RobotWorkAreaCavallete OR MultiplesCavalletesReceta) THEN 
 									Temp_UINT [1] := Temp_UINT [1]+1;
 									
-									IF PosicionJActual = 0 THEN
+									IF PosicionJActual = 0  AND Ciclo^.Passo = 25 THEN
 										Cnt_Int[1] := Cnt_Int [1]+1;
 										(*
 										//********************************************************************
@@ -838,7 +838,7 @@ IF NOT InterrompiCiclo THEN
 										END_IF
 										
 									END_IF
-									IF PosicionJActual = 180  THEN
+									IF PosicionJActual = 180 AND Ciclo^.Passo = 25 THEN
 										Cnt_Int[2] := Cnt_Int [2]+1;
 										IF  PosicionJActual = PosicionJPpick AND  PosRobot <> NuPosGuiroPiking   THEN
 											Cnt_Int[3] := Cnt_Int [3]+1;
@@ -855,7 +855,7 @@ IF NOT InterrompiCiclo THEN
 											END_IF
 										END_IF
 										
-										IF AngulosDiferentes AND NOT  RobotWorkAreaCavallete AND  PosRobot = NuPosGuiroPiking THEN 
+									IF AngulosDiferentes AND NOT  RobotWorkAreaCavallete AND  PosRobot = NuPosGuiroPiking AND Ciclo^.Passo = 25 THEN 
 											Cnt_Int[4] := Cnt_Int [4]+1;
 											
 											Programma_Y[Y_PosgiroPieza].Stato 							:= DA_ESEGUIRE;
@@ -867,12 +867,14 @@ IF NOT InterrompiCiclo THEN
 											ProgrammaToModule_J 										:= Programma_J[J_PosFuoriIngombro];	
 											*)
 											IF Temp_Bool[50] THEN
-											StartInterpolazioneAssi^ := TRUE;
+											StartInterpolazioneAssi^ := FALSE;
+											//proibirPaso := TRUE; 
 											Ciclo^.Passo := 33;
+											//Ciclo^.Passo := 125;
 											END_IF
 										END_IF
 										
-										IF AngulosDiferentes AND PosicionJPpick = 0  THEN 
+									IF AngulosDiferentes AND PosicionJPpick = 0 AND Ciclo^.Passo = 25 THEN 
 											Cnt_Int[4] := Cnt_Int [4]+1;
 											
 											Programma_J[Pos180TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
@@ -892,7 +894,7 @@ IF NOT InterrompiCiclo THEN
 											END_IF
 										END_IF
 										
-										IF  PosicionJPpick = 90   THEN
+										IF  PosicionJPpick = 90 AND Ciclo^.Passo = 25   THEN
 											Cnt_Int[3] := Cnt_Int [3]+1;
 											Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
 											Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
@@ -919,7 +921,7 @@ IF NOT InterrompiCiclo THEN
 										Programma_J[Pos0TrasporteCavallete].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
 										ProgrammaToModule_J 											:= Programma_J[Pos0TrasporteCavallete];
 										IF Temp_Bool[50] THEN
-											StartInterpolazioneAssi^ := TRUE;
+											StartInterpolazioneAssi^ := FALSE;
 											Ciclo^.Passo := 27;
 										END_IF
 									END_IF
@@ -1026,6 +1028,9 @@ IF NOT InterrompiCiclo THEN
 						END_IF
 					END_IF
 				END_IF
+				
+			125:
+					;	
 			27:	 
 				Temp_Bool[84] := 
 							PosicionJPpick = PosicionJActual OR NOT MultiplesCavalletesReceta	 ; 
@@ -1079,8 +1084,9 @@ IF NOT InterrompiCiclo THEN
 		END_IF	
 			33: 
 				IF Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = INTERROTTO OR 
-					Programma_Y[Y_PosgiroPieza].Stato 			= INTERROTTO THEN
+					Programma_Y[Y_PosgiroPieza].Stato 			= INTERROTTO OR  proibirPaso THEN
 					Ciclo^.Passo := 33;
+					
 				ELSE	
 					IF Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = TERMINATO OR 
 							Programma_Y[Y_PosgiroPieza].Stato 			= TERMINATO THEN
@@ -1619,12 +1625,13 @@ IF NOT InterrompiCiclo THEN
 							Programma_Z[Z_PosDistaccoLastraInLentaLastra].Stato 			:= DA_ESEGUIRE;
 							Programma_Z[Z_PosDistaccoLastraInLentaLastra].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
 							ProgrammaToModule_Z 											:= Programma_Z[Z_PosDistaccoLastraInLentaLastra];
-	
+						IF  Modules^.AX_Y.QuotaAsseLetturaTasteggio  <> 0 THEN
 							IF Modules^.AX_J.Ax^.Status.ActPosition > 90 THEN		
 								Programma_Y[Y_PosDistaccoLastraInLentaLastra].Quota_Destinazione 	:= Modules^.AX_Y.QuotaAsseLetturaTasteggio + OffsetDistacco.Lastra.Y;
 							ELSIF Modules^.AX_J.Ax^.Status.ActPosition < 90 THEN	
 								Programma_Y[Y_PosDistaccoLastraInLentaLastra].Quota_Destinazione 	:= Modules^.AX_Y.QuotaAsseLetturaTasteggio - OffsetDistacco.Lastra.Y;
 							END_IF
+						END_IF
 							Programma_Y[Y_PosDistaccoLastraInLentaLastra].Stato 			:= DA_ESEGUIRE;
 							Programma_Y[Y_PosDistaccoLastraInLentaLastra].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
 							ProgrammaToModule_Y 											:= Programma_Y[Y_PosDistaccoLastraInLentaLastra];
@@ -1872,8 +1879,13 @@ END_IF]]></ST>
       <LineId Id="742" Count="5" />
       <LineId Id="2423" Count="66" />
       <LineId Id="2656" Count="0" />
-      <LineId Id="2490" Count="165" />
+      <LineId Id="2490" Count="8" />
+      <LineId Id="2658" Count="0" />
+      <LineId Id="2499" Count="0" />
+      <LineId Id="2663" Count="0" />
+      <LineId Id="2500" Count="155" />
       <LineId Id="771" Count="0" />
+      <LineId Id="2659" Count="2" />
       <LineId Id="1154" Count="0" />
       <LineId Id="1694" Count="0" />
       <LineId Id="1675" Count="0" />
@@ -1905,6 +1917,7 @@ END_IF]]></ST>
       <LineId Id="2275" Count="0" />
       <LineId Id="2269" Count="0" />
       <LineId Id="2273" Count="0" />
+      <LineId Id="2657" Count="0" />
       <LineId Id="2276" Count="0" />
       <LineId Id="2279" Count="2" />
       <LineId Id="2387" Count="2" />
@@ -2045,7 +2058,9 @@ END_IF]]></ST>
       <LineId Id="1209" Count="0" />
       <LineId Id="996" Count="4" />
       <LineId Id="1208" Count="0" />
-      <LineId Id="1001" Count="14" />
+      <LineId Id="1001" Count="11" />
+      <LineId Id="2664" Count="0" />
+      <LineId Id="1013" Count="2" />
       <LineId Id="1102" Count="0" />
       <LineId Id="1016" Count="0" />
       <LineId Id="1103" Count="0" />

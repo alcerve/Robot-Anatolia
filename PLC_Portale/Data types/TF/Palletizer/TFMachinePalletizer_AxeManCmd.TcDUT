@@ -4,10 +4,11 @@
     <Declaration><![CDATA[TYPE TFMachinePalletizer_AxeManCmd :
 STRUCT
 	
-	Home	: BOOL	:= FALSE;	(* READ	- Home (Ricerca Posizione di Home) *)
-	JogPos	: BOOL	:= FALSE;	(* READ	- Jog + *)
-	JogNeg	: BOOL	:= FALSE;	(* READ	- Jog - *)
-	JogFast	: BOOL	:= FALSE;	(* READ	- Jog +/- in Fast Speed *)
+	Home			: BOOL	:= FALSE;	(* READ	- Home (Ricerca Posizione di Home) *)
+	JogPos			: BOOL	:= FALSE;	(* READ	- Jog + *)
+	JogNeg			: BOOL	:= FALSE;	(* READ	- Jog - *)
+	JogFast			: BOOL	:= FALSE;	(* READ	- Jog +/- in Fast Speed *)
+	BolqueoJogFast	: BOOL	:= FALSE;	(* READ	- Jog +/- in Fast Speed *)
 	
 END_STRUCT
 END_TYPE]]></Declaration>

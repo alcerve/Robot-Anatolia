@@ -371,13 +371,16 @@ CASE WorkAreaManager^.State OF
 			IF ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_SegundaMitad  THEN 
 				inicio := 5 ;
 				P_final := 8 ;
-			END_IF
-			
-			IF ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_PrimeraMitad  THEN 
+			ELSIF	ZonaTraRobot = E_ZonaTrabajoRobot.Trabajo_PrimeraMitad  THEN 
 				inicio := 1 ;
 				P_final := 4 ;
+			ELSIF ZonaTraRobot = E_ZonaTrabajoRobot.Sin_Trabajo_Asignado THEN 
+				inicio := 1 ;
+				P_final := 8 ;
+				
 			END_IF
-							
+			
+				
 							
 			FOR PunPos := inicio TO P_final DO
 				IF PosCavalleteEnRobot[PunPos] = e_Tipo_Pallet.CAVALLETTO THEN
@@ -3052,11 +3055,11 @@ END_IF	]]></ST>
       <LineId Id="50045" Count="0" />
       <LineId Id="50049" Count="0" />
       <LineId Id="50079" Count="1" />
+      <LineId Id="50784" Count="3" />
+      <LineId Id="50789" Count="1" />
+      <LineId Id="50788" Count="0" />
       <LineId Id="50077" Count="0" />
       <LineId Id="50083" Count="0" />
-      <LineId Id="50085" Count="0" />
-      <LineId Id="50087" Count="1" />
-      <LineId Id="50084" Count="0" />
       <LineId Id="50078" Count="0" />
       <LineId Id="50050" Count="13" />
       <LineId Id="50046" Count="0" />

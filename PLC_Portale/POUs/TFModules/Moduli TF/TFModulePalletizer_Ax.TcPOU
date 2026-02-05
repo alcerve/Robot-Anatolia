@@ -718,7 +718,7 @@ CASE CmdExe.Code OF
 				IF TFCommandParRead(CmdExe.Cmd.Parameter,ADR(ParametersArray),2) THEN
 					MAN_Actuator	:= STRING_TO_UINT(ParametersArray.Parameters[0]);
 					MAN_Cmd		:= STRING_TO_UINT(ParametersArray.Parameters[1]);
-					IF ManCmd^.JogFast THEN
+					IF ManCmd^.JogFast AND NOT ManCmd^.BolqueoJogFast  THEN
 						Ax^.Parameter.JogVelocity := AxisPar^.ManFastVel / 100.0 * AxisPar^.MaxVel;
 					ELSE
 						Ax^.Parameter.JogVelocity := AxisPar^.ManSlowVel / 100.0 * AxisPar^.MaxVel;

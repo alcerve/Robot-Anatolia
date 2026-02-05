@@ -1225,6 +1225,7 @@ MachinePalletizerModules.AX_Y.ManCmd					:= ADR(ManCmd.Y);
 MachinePalletizerModules.AX_Y.Cfg.TimeBase 				:= TimeBase;
 MachinePalletizerModules.AX_Y.Programma					:= ADR(ProgrammaToModule_Y);
 
+
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 ProgramaEjes.EjeY := ProgrammaToModule_Y.ID;
 ProgramaEjes.CoordenadaEjeY := ProgrammaToModule_Y.Quota_Destinazione;
@@ -1889,9 +1890,12 @@ IF MachinePalletizer_TF.IN.Mode.Man AND
 		TFCommandSend(CmdMAN,ParametersArray,MachinePalletizer_TF.Modules^.AX_X.Cmd);
 	END_IF
 	
+	
+	
+	
 	CmdJogPos_X := FALSE;
 	CmdJogNeg_X := FALSE;
-
+	
 	(* Y *)
 	IF ManCmdYHomeTRIG AND MachinePalletizer_TF.Modules^.AX_Y.CmdExe.Code = CmdNOP THEN
 		ManCmdYHomeTRIG := FALSE;
@@ -1914,6 +1918,8 @@ IF MachinePalletizer_TF.IN.Mode.Man AND
 		ParametersArray.Parameters[1] := '12';
 		TFCommandSend(CmdMAN,ParametersArray,MachinePalletizer_TF.Modules^.AX_Y.Cmd);
 	END_IF
+	
+	MachinePalletizer_TF.ManCmd^.y.BolqueoJogFast := RobotWorkAreaCavallete OR CabezaWorkAreaCavallete OR CabezaWorkAreaCavallete1 ;
 
 	(* Z *)
 	IF ManCmdZHomeTRIG AND MachinePalletizer_TF.Modules^.AX_Z.CmdExe.Code = CmdNOP THEN
@@ -7953,6 +7959,7 @@ END_IF
       <LineId Id="9129" Count="0" />
       <LineId Id="9162" Count="0" />
       <LineId Id="8484" Count="31" />
+      <LineId Id="9227" Count="0" />
       <LineId Id="9093" Count="2" />
       <LineId Id="9153" Count="0" />
       <LineId Id="9092" Count="0" />
@@ -8057,7 +8064,13 @@ END_IF
       <LineId Id="1" Count="0" />
     </LineIds>
     <LineIds Name="TFMachinePalletizerMain._05_ManualCmds">
-      <LineId Id="586" Count="242" />
+      <LineId Id="586" Count="88" />
+      <LineId Id="1012" Count="2" />
+      <LineId Id="675" Count="1" />
+      <LineId Id="1011" Count="0" />
+      <LineId Id="678" Count="21" />
+      <LineId Id="1015" Count="1" />
+      <LineId Id="700" Count="128" />
       <LineId Id="926" Count="0" />
       <LineId Id="938" Count="1" />
       <LineId Id="982" Count="0" />

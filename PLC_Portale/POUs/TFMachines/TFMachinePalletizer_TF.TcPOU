@@ -4318,6 +4318,9 @@ IF WorkFlow[NumeroWF].Enable THEN
 				ELSIF PosicionPasillo_GradosCoger AND WorkAreaState^[Mission^.PPlace].Supporto.Tipologia = CASSA_STANDARD THEN
 					TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_ConCarico_Z			:= CoordenadaFueraIngombroConPiezaPlataforma_Z;
 					TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_SenzaCarico_Z			:= CoordenadaFueraIngombroSinPiezaPlataforma_Z;
+				ELSE
+					TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_ConCarico_Z			:= QuotaFuoriIngombro_Z_ConPEZZO;
+					TFProgramma_Ciclo_Lastra.Quota_Fuori_Ingombro_SenzaCarico_Z			:= QuotaFuoriIngombro_Z_AVUOTO;
 				END_IF
 				TFProgramma_Ciclo_Lastra.Quota_Distacco_Lastra_Z					:= Traiettoria^.PuntoDiPostPosizionamentoStartPoint.Z;
 				TFProgramma_Ciclo_Lastra.Quota_PostScarico							:= Z_Riposo;
@@ -5225,6 +5228,7 @@ END_IF	  ]]></ST>
       <LineId Id="179" Count="1" />
       <LineId Id="293" Count="0" />
       <LineId Id="295" Count="1" />
+      <LineId Id="303" Count="2" />
       <LineId Id="294" Count="0" />
       <LineId Id="181" Count="1" />
       <LineId Id="289" Count="0" />
