@@ -93,6 +93,8 @@ VAR
 	p2: BOOL;
 	p3: BOOL;
 	p4: BOOL;
+	
+
 END_VAR
 
 
@@ -1724,12 +1726,7 @@ END_IF
 
 
 TimerAggancioBloccoDicurezza(IN:=I_EmergenzeOK AND PowerEnableAssi,PT:=T#2S);									
-O_SbloccoFermoSicurezza := TimerAggancioBloccoDicurezza.Q;									
-
-
-
-
-]]></ST>
+O_SbloccoFermoSicurezza := TimerAggancioBloccoDicurezza.Q;	]]></ST>
       </Implementation>
     </Action>
     <Action Name="_04_Comunicazione" Id="{69410ae8-a506-4ad3-ab4e-b4b673581bd0}">
@@ -8048,8 +8045,6 @@ END_IF
       <LineId Id="9173" Count="0" />
       <LineId Id="8966" Count="0" />
       <LineId Id="8971" Count="1" />
-      <LineId Id="8967" Count="3" />
-      <LineId Id="1" Count="0" />
     </LineIds>
     <LineIds Name="TFMachinePalletizerMain._04_Comunicazione">
       <LineId Id="2" Count="14" />

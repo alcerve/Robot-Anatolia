@@ -4,6 +4,10 @@
     <Declaration><![CDATA[
 VAR_GLOBAL
 	preLasP33: BOOL;
+	jj :BOOL ;
+	pp :BOOL ;
+	
+	hh :BOOL ;
 END_VAR]]></Declaration>
   </GVL>
 </TcPlcObject>

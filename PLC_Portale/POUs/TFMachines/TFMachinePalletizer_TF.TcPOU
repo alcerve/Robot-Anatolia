@@ -227,6 +227,8 @@ VAR
 	PruCiclo: BOOL;
 	CotaPosyGiroPieza: LREAL;
 	VentanaPosCabeza: REAL;
+	
+	Test : BOOL;
 END_VAR
 
 ]]></Declaration>
@@ -260,6 +262,7 @@ CabezaWorkAreaCavallete1  := FALSE ;
 CabezaWorkAreaCavallete  := FALSE ;
 NuEstacionesConCavallete := 0;	
 
+		
 //Compruevo Cuantas Estaciones son caballetes
 
 FOR CavalletesEstacionesRobot := 1 TO MAXAREAPRESENT DO 
@@ -3374,7 +3377,7 @@ END_IF]]></ST>
       <Implementation>
         <ST><![CDATA[(*-------------------------------------------------------------------------------------------*)
 (* WorkFlow 3 -  CICLO PRELIEVO FALDA *)
-(*-------------------------------------------------------------------------------------------*)		
+(*-------------------------------------------------------------------------------------------*)	
 NumeroWF:=3;	
 IF WorkFlow[NumeroWF].Enable THEN
 
@@ -3652,7 +3655,7 @@ END_IF]]></ST>
       <Implementation>
         <ST><![CDATA[(*-------------------------------------------------------------------------------------------*)
 (* WorkFlow 5 -  CICLO PRELIEVO LASTRA DA PP *)
-(*-------------------------------------------------------------------------------------------*)	
+(*-------------------------------------------------------------------------------------------*)		
 NumeroWF := 5;	
 IF WorkFlow[NumeroWF].Enable THEN
 
@@ -4575,7 +4578,7 @@ END_IF]]></ST>
       <Implementation>
         <ST><![CDATA[(*-------------------------------------------------------------------------------------------*)
 (* WorkFlow 11 -  CICLO DEPOSITO FALDE DEPAL *)
-(*-------------------------------------------------------------------------------------------*)		
+(*-------------------------------------------------------------------------------------------*)	
 NumeroWF := 11;
 IF WorkFlow[NumeroWF].Enable THEN
 
@@ -4891,7 +4894,8 @@ END_IF	  ]]></ST>
       <LineId Id="115838" Count="0" />
       <LineId Id="120257" Count="0" />
       <LineId Id="118036" Count="1" />
-      <LineId Id="120011" Count="1" />
+      <LineId Id="120486" Count="1" />
+      <LineId Id="120012" Count="0" />
       <LineId Id="120010" Count="0" />
       <LineId Id="118038" Count="1" />
       <LineId Id="118053" Count="1" />
@@ -5142,7 +5146,9 @@ END_IF	  ]]></ST>
       <LineId Id="1" Count="0" />
     </LineIds>
     <LineIds Name="TFMachinePalletizer_TF.WF03_CicloPrelFalda">
-      <LineId Id="2" Count="129" />
+      <LineId Id="2" Count="1" />
+      <LineId Id="144" Count="0" />
+      <LineId Id="5" Count="126" />
       <LineId Id="1" Count="0" />
     </LineIds>
     <LineIds Name="TFMachinePalletizer_TF.WF04_CicloDepFalda">
