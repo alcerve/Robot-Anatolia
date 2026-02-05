@@ -514,13 +514,10 @@ VAR_GLOBAL PERSISTENT
 	habilitoTasteggioPreVertical: BOOL;
 	OffsetTasteggio: LREAL;
 	
-	preLasP33: BOOL;
+	
 END_VAR
 
 
-
-VAR_GLOBAL RETAIN
-	
-END_VAR]]></Declaration>
+]]></Declaration>
   </GVL>
 </TcPlcObject>

@@ -37,7 +37,11 @@
             <v n="GuidShowChangeConfigDialogFunction">{00000000-0000-0000-0000-000000000000}</v>
             <v n="UseStandardKeyboardHandling">false</v>
             <v n="PaintDeactiveElementsGrayedOut">true</v>
-            <n n="GlobalOpenNumpadKeypadSettings" />
+            <o n="GlobalOpenNumpadKeypadSettings" t="VisualManagerGlobalOpenNumpadKeypadSettings">
+              <v n="GlobalOpenNumpadKeypadType" t="GlobalOpenNumpadKeypadType">OpenCentered</v>
+              <n n="PositionX" />
+              <n n="PositionY" />
+            </o>
             <v n="ConvertImages">false</v>
             <v n="ConversionType">""</v>
           </o>
@@ -50,7 +54,7 @@
               <v>FB_Reinit</v>
               <v>5843c2cb-4fbd-46a4-84e8-0c984fa11666</v>
             </d>
-            <v n="FbName">"NotImportant"</v>
+            <v n="FbName">"__VisuInitInstantiation_Fb"</v>
             <v n="FbGuid">{8c12ed21-a513-4498-92e8-6d532bc22e22}</v>
           </o>
           <o n="TargetProperties" t="VisualizationTargetProperties">
@@ -466,22 +470,20 @@
             <d n="FbMethods" t="CaseInsensitiveHashtable" ckt="String" cvt="Guid">
               <v>ExecuteLooseCapture</v>
               <v>1daaeaca-98a4-415e-9d01-edd2e1ce99cd</v>
-              <v>ExecuteMouseUp</v>
-              <v>3d8f0e8b-1f2b-45f5-bbac-7f19a6660fdd</v>
               <v>Init</v>
               <v>4c6822e3-2bf4-4048-b1a1-ea9868329224</v>
               <v>FB_Exit</v>
               <v>66e58ec8-79e0-451f-8fda-1d199e1c37c4</v>
               <v>ExecuteMouseDblClick</v>
               <v>65a13d4d-3a8f-4609-ad4e-ab5d268b4a35</v>
-              <v>GetElementInfo</v>
-              <v>2ba8d969-b82b-46d6-9afb-e7b449acaf9a</v>
               <v>ExecuteMouseDown</v>
               <v>6b387736-e248-4c36-8496-c10e191a4371</v>
+              <v>ExecuteMouseUp</v>
+              <v>3d8f0e8b-1f2b-45f5-bbac-7f19a6660fdd</v>
               <v>FB_Reinit</v>
               <v>7b5ce001-2913-4666-bf34-9d26ad5a9c90</v>
-              <v>Initialize</v>
-              <v>c562be5f-85de-4c9c-bd39-3e5fd0686792</v>
+              <v>GetElementInfo</v>
+              <v>2ba8d969-b82b-46d6-9afb-e7b449acaf9a</v>
               <v>ExecuteMouseMove</v>
               <v>34dca683-a83b-4ca5-9c5f-dc78a754b807</v>
               <v>ExecuteDialogClosed</v>
@@ -492,6 +494,8 @@
               <v>81157589-45d1-4e96-be8a-a60bf5871ad5</v>
               <v>abstrGetDefaultCursor</v>
               <v>e06e3a62-1765-4603-baa1-385907e2b55e</v>
+              <v>Initialize</v>
+              <v>c562be5f-85de-4c9c-bd39-3e5fd0686792</v>
               <v>ExecuteMouseEnter</v>
               <v>c683a486-8b55-40c2-94e4-ed78b80f5c75</v>
               <v>ExecuteMouseLeave</v>
@@ -566,6 +570,7 @@
         <Type n="DeviceBasedHotkeyItem">{11a86981-4b02-4f98-b432-96e385cb41b7}</Type>
         <Type n="DeviceBasedHotkeysProvider">{c91fc5aa-1e38-43b2-9a05-c52cc5d7f5b6}</Type>
         <Type n="GenericFbDescription">{40d6dd8d-dfd0-493a-8e29-c9a35e1e6539}</Type>
+        <Type n="GlobalOpenNumpadKeypadType">{550f8ee0-c42e-42f0-b253-4fadf0c12bdf}</Type>
         <Type n="Guid">System.Guid</Type>
         <Type n="HotkeyConfiguration">{6b108d46-58af-4e41-a3f4-174d8f160cc4}</Type>
         <Type n="IdCalculationHelper">{2e25ebe8-bd76-4922-82a8-9e4b7ca5f741}</Type>
@@ -578,6 +583,7 @@
         <Type n="VisualizationInstantiationExplicitEntry">{28102c5e-89a3-48b7-8c0c-c747111b6ab8}</Type>
         <Type n="VisualizationInstantiationStorage">{c09fe9ce-40ed-4120-834d-355161aee99b}</Type>
         <Type n="VisualizationTargetProperties">{997fedbb-1888-4256-b61c-2933d8056bfd}</Type>
+        <Type n="VisualManagerGlobalOpenNumpadKeypadSettings">{422ed780-41e9-4352-8132-b322b16154c1}</Type>
         <Type n="VisualManagerObject">{4d3fdb8f-ab50-4c35-9d3a-d4bb9bb9a628}</Type>
         <Type n="VisualManagerViewSettings">{ec9b2ec6-92a2-4856-be72-7866fb274c64}</Type>
       </TypeList>

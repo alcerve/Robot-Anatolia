@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
+  <GVL Name="G_Alberto" Id="{b10c75a1-f475-4cfb-8083-5d5016c7e27c}">
+    <Declaration><![CDATA[
+VAR_GLOBAL
+	preLasP33: BOOL;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>
