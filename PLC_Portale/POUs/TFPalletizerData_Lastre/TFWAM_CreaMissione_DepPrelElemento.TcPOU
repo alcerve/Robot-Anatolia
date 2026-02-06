@@ -942,7 +942,7 @@ CASE VERSO_PALLETTIZZATORE OF
 					//Posizionamento lungo Y lato 180°
 					IF Apprendimento.Y.Lato180.Stato = APPRENDIMENTO_ESEGUITO AND habilitoTasteggioPreVertical THEN
 						QuotadestinoSintasteggio := Quota_DestY ;			  
-						Quota_DestY := Apprendimento.Y.Lato180.QuotaRilevata - OffsetTasteggio;
+						Quota_DestY := Apprendimento.Y.Lato180.QuotaRilevata - Offset_Apprendimento_Y;
 						QuotadestinoContasteggio := Quota_DestY ;	
 					END_IF
 					//Posizionamento lungo Z
@@ -1008,7 +1008,7 @@ CASE VERSO_PALLETTIZZATORE OF
 					END_IF
 					//Posizionamento lungo Y lato 0°
 					IF Apprendimento.Y.Lato0.Stato = APPRENDIMENTO_ESEGUITO AND habilitoTasteggioPreVertical THEN
-						Quota_DestY := Apprendimento.Y.Lato0.QuotaRilevata;
+						Quota_DestY := Apprendimento.Y.Lato0.QuotaRilevata + Offset_Apprendimento_Y;
 					 
 								   
 					END_IF
