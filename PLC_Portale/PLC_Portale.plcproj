@@ -167,6 +167,9 @@
     <Compile Include="Data types\Alberto\Estructuras\ProgramaEjecucion.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Data types\Alberto\E_PosicionRobot.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Data types\Alberto\Funciones\FuncionesFormaciones\Fun_CalculoCoordenadasFinalesFormacion.TcPOU">
       <SubType>Code</SubType>
     </Compile>
