@@ -621,6 +621,7 @@ IF NOT InterrompiCiclo THEN
 						Ciclo^.Passo := 65;
 				ELSE	
 						IF ((Programma_Y[Y_PosFuoriIngombroCaricoLastra].Stato =  TERMINATO AND ProgramaEjes.EjeY = 126) OR 
+							( Programma_Y[Y_PosPasillo0grados].Stato =  TERMINATO AND ProgramaEjes.EjeY = 128 ) OR
 								( Programma_Y[Y_PosPasillo180grados].Stato =  TERMINATO AND ProgramaEjes.EjeY = 129 )) AND 	
 							Programma_Z[Z_PosFuoriIngombroCaricoLastra].Stato = TERMINATO AND
 							Programma_J[J_PosFuoriIngombro].Stato = TERMINATO AND 
@@ -1472,7 +1473,9 @@ END_IF]]></ST>
       <LineId Id="2879" Count="7" />
       <LineId Id="2862" Count="0" />
       <LineId Id="3746" Count="1" />
-      <LineId Id="3750" Count="10" />
+      <LineId Id="3750" Count="5" />
+      <LineId Id="3805" Count="0" />
+      <LineId Id="3756" Count="4" />
       <LineId Id="3772" Count="0" />
       <LineId Id="3761" Count="10" />
       <LineId Id="3744" Count="1" />

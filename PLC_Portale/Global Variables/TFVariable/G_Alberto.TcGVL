@@ -4,11 +4,13 @@
     <Declaration><![CDATA[
 VAR_GLOBAL
 	preLasP33: BOOL;
-
 	proibirpaso: BOOL;
+	
+	
 END_VAR
 VAR_GLOBAL PERSISTENT
-	
+	ControlPreLastatra : Es_ControlCicloPreLastra ;
+	ControlDepLastatra : Es_ControlCicloPreLastra ;
 END_VAR]]></Declaration>
   </GVL>
 </TcPlcObject>

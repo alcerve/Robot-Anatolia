@@ -125,6 +125,9 @@
     <Compile Include="Data types\Alberto\Estructuras\En_TipoCogerLastra.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Data types\Alberto\Estructuras\Es_ControlCicloPreLastra.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Data types\Alberto\Estructuras\Es_FormacionCaballete\EstructuraCaballetePiking\ES_DatosPosCaballete.TcDUT">
       <SubType>Code</SubType>
     </Compile>
