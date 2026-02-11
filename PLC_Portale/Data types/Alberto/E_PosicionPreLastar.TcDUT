@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
+  <DUT Name="E_PosicionPreLastar" Id="{d86c3421-eec5-49e0-900c-84b9ceead51a}">
+    <Declaration><![CDATA[
+TYPE E_PosicionPreLastar :
+(
+	SinAsignar							:= 0 ,
+	PosicionRobotGiroPieza 				:= 1 ,
+	PosicionDespuesGirarPieza           := 2 ,
+	posicionPasillocalculado			:= 3 ,
+	PosicionPasilloForzado0Grados		:= 4 ,
+	PosicionPasilloForzado180Grados		:= 5
+);
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

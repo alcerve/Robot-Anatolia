@@ -170,7 +170,7 @@ Programma_Y[101].Velocita			:= Y_Par.Vel_Vuoto;
 Programma_Y[101].Accelerazione		:= Y_Par.Acc_Vuoto;
 Programma_Y[101].Decelerazione		:= Y_Par.Dec_Vuoto;
 Programma_Y[101].Jerk				:= Y_Par.Jerk_Vuoto;
-IF habilitoTasteggioPreVertical THEN
+IF DeshabilitoTasteggioPreVertical THEN
 	Programma_Y[101].DisabilitaTasteggio	:= TRUE;
 ELSE
 	Programma_Y[101].DisabilitaTasteggio	:= FALSE;	
@@ -185,7 +185,7 @@ Programma_Y[102].Velocita			:= Y_Par.Vel_Ridotta;
 Programma_Y[102].Accelerazione		:= Y_Par.Acc_Carico;
 Programma_Y[102].Decelerazione		:= Y_Par.Dec_Carico;
 Programma_Y[102].Jerk				:= Y_Par.Jerk_Carico;
-IF habilitoTasteggioPreVertical THEN
+IF DeshabilitoTasteggioPreVertical THEN
 	Programma_Y[102].DisabilitaTasteggio	:= TRUE;
 ELSE
 	Programma_Y[102].DisabilitaTasteggio	:= FALSE;	
@@ -212,7 +212,7 @@ Programma_Y[104].Accelerazione		:= Y_Par.Acc_Carico;
 Programma_Y[104].Decelerazione		:= Y_Par.Dec_Carico;
 Programma_Y[104].Jerk				:= Y_Par.Jerk_Carico;
 Programma_Y[104].InnestoDiretto		:= TRUE;
-IF habilitoTasteggioPreVertical THEN
+IF DeshabilitoTasteggioPreVertical THEN
 	Programma_Y[104].DisabilitaTasteggio := TRUE;
 ELSE
 	Programma_Y[104].DisabilitaTasteggio := FALSE;	
@@ -229,7 +229,7 @@ Programma_Y[105].Decelerazione		:= Y_Par.Dec_Carico;
 Programma_Y[105].Jerk				:= Y_Par.Jerk_Carico;
 Programma_Y[105].InnestoDiretto		:= TRUE;
 
-IF habilitoTasteggioPreVertical THEN
+IF DeshabilitoTasteggioPreVertical THEN
 	Programma_Y[105].DisabilitaTasteggio	:= TRUE;
 ELSE
 	Programma_Y[105].DisabilitaTasteggio	:= FALSE;	

@@ -940,7 +940,7 @@ CASE VERSO_PALLETTIZZATORE OF
 						Quota_DestX := Apprendimento.X.Lato180.QuotaRilevata;
 					END_IF
 					//Posizionamento lungo Y lato 180°
-					IF Apprendimento.Y.Lato180.Stato = APPRENDIMENTO_ESEGUITO AND habilitoTasteggioPreVertical THEN
+					IF Apprendimento.Y.Lato180.Stato = APPRENDIMENTO_ESEGUITO AND NOT DeshabilitoTasteggioPreVertical THEN
 						QuotadestinoSintasteggio := Quota_DestY ;			  
 						Quota_DestY := Apprendimento.Y.Lato180.QuotaRilevata - Offset_Apprendimento_Y;
 						QuotadestinoContasteggio := Quota_DestY ;	
@@ -1007,10 +1007,10 @@ CASE VERSO_PALLETTIZZATORE OF
 						Quota_DestX := Apprendimento.X.Lato0.QuotaRilevata;
 					END_IF
 					//Posizionamento lungo Y lato 0°
-					IF Apprendimento.Y.Lato0.Stato = APPRENDIMENTO_ESEGUITO AND habilitoTasteggioPreVertical THEN
+					IF Apprendimento.Y.Lato0.Stato = APPRENDIMENTO_ESEGUITO AND NOT DeshabilitoTasteggioPreVertical THEN
 						Quota_DestY := Apprendimento.Y.Lato0.QuotaRilevata + Offset_Apprendimento_Y;
-					 
-								   
+					 ELSIF Apprendimento.Y.Lato0.Stato = APPRENDIMENTO_DA_ESEGUIRE AND NOT DeshabilitoTasteggioPreVertical  THEN 
+						Quota_DestY := Quota_DestY + 60;		   
 					END_IF
 					//Posizionamento lungo Z
 					IF Apprendimento.Z.Lato0.Stato = APPRENDIMENTO_ESEGUITO THEN
@@ -1025,9 +1025,9 @@ CASE VERSO_PALLETTIZZATORE OF
 				(*****************************************************************************************************************)										
 					Quota_ApproccioDestX	:= Quota_DestX;				(* Quota di deposito X *)
 					IF 	Apprendimento.Y.Lato0.Stato = APPRENDIMENTO_ESEGUITO THEN
-						Quota_ApproccioDestY 	:= Quota_DestY; 			(* Quota di deposito Y *)
+						Quota_ApproccioDestY 	:= Quota_DestY -100; 			(* Quota di deposito Y *)
 					ELSE	
-						Quota_ApproccioDestY  	:= Quota_DestY (*-100*); 			(* Quota di deposito Y *)	  
+						Quota_ApproccioDestY  	:= Quota_DestY -100; 			(* Quota di deposito Y *)	  
 					END_IF								
 					
 											

@@ -511,7 +511,7 @@ VAR_GLOBAL PERSISTENT
 	HabilitacionPetEntradaNueva							: BOOL ;
 	Array_PeticionIngreso								: ARRAY [1..2] OF Es_PeticionIngreseo ;
 	PosAcEjeY											: Es_PosEjey ;
-	habilitoTasteggioPreVertical: BOOL;
+	DeshabilitoTasteggioPreVertical: BOOL;
 	OffsetTasteggio: LREAL;
 	
 	

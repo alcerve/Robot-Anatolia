@@ -19,7 +19,7 @@ VAR_INPUT
 	TempoRisalitaTastatori : REAL := 1;
 	ByPassTastatoriInUscitaTasteggio : BOOL := FALSE;//Bypass sensore in uscita tastatori
 	InterventoPxASpazio : BOOL := FALSE;
-	SpazioInteventoPX : REAL := 20;
+	SpazioInteventoPX : REAL := 8; // Antes 20
 END_VAR
 VAR_OUTPUT
 	CmdExe : CommandExe;
@@ -1028,7 +1028,7 @@ CASE CmdExe.Code OF
 						IF NOT Programma^.DisabilitaTasteggio AND SIMULAZIONE_NO_HW THEN
 							QuotaAsseLetturaTasteggio := Ax^.Status.ActPosition;
 							RegistroCotaApolloY := 1 ;
-						ELSIF Programma^.DisabilitaTasteggio AND Programma^.ID = 102  THEN
+						ELSIF Programma^.DisabilitaTasteggio AND (Programma^.ID = 102 OR Programma^.ID = 101)  THEN
 							QuotaAsseLetturaTasteggio := Ax^.Status.ActPosition;
 							RegistroCotaApolloY := 2 ;
 						END_IF
