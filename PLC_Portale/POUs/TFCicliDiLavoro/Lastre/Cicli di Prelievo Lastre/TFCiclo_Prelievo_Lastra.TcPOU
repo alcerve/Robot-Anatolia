@@ -674,7 +674,7 @@ IF NOT InterrompiCiclo THEN
 		ControlPreLastatra.IndiceMision := ControlPreLastatra.IndiceMision +1 ;
 		END_IF
 		
-		MEMSET(destAddr := ADR(ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision,1]),fillByte := 0 , n := SIZEOF(ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision,1]));
+		MEMSET(destAddr := ADR(ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision,1]),fillByte := 0 , n := (SIZEOF(ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision,1])* 50));
 		ControlPreLastatra.IndicPasosMision := 0 ;
 		
 		
@@ -892,8 +892,8 @@ IF NOT InterrompiCiclo THEN
 					//Modificacion  control pasos 
 				Ciclo^.Passo := 25;
 			
-			
-(*
+	(*		
+
 			(*Sistema Nuevo*)
 			(* Case 25 - Vado a quota di CORRIDOIO PER ROTAZIONE con Y *)
 			25:	IF Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = INTERROTTO THEN
@@ -993,6 +993,7 @@ IF NOT InterrompiCiclo THEN
 									;
 								4: 	
 									;
+								
 									
 								IF case25 = 20 THEN 
 									case25 := 1 ;
@@ -1042,9 +1043,9 @@ IF NOT InterrompiCiclo THEN
 						END_CASE
 					END_IF
 				END_IF	
-				*)
 				
 				
+	*)			
 				
 				
 			
@@ -1300,7 +1301,7 @@ IF NOT InterrompiCiclo THEN
 											END_IF
 										 END_IF	
 										 
-										 IF AngulosDiferentes  AND NOT  PikingConCavallete AND PosicionJActual <> PosicionJPpick THEN 
+										 IF AngulosDiferentes  AND NOT  PikingConCavallete AND PosicionJActual <> PosicionJPpick AND  PosRobot <> Mission^.PPick THEN 
 											Programma_Y[Y_PosgiroPieza].Stato 			:= DA_ESEGUIRE;
 											Programma_Y[Y_PosgiroPieza].InterpolaAsse 	:= no_INTERPOLAZIONE_ASSE;
 											ProgrammaToModule_Y 										:= Programma_Y[Y_PosgiroPieza];
@@ -1386,7 +1387,7 @@ IF NOT InterrompiCiclo THEN
 						END_IF
 					END_IF
 				END_IF
-			
+				
 			125:
 					;	
 			27:	 
@@ -2521,7 +2522,9 @@ END_IF]]></ST>
       <LineId Id="3515" Count="0" />
       <LineId Id="3463" Count="2" />
       <LineId Id="3393" Count="0" />
-      <LineId Id="3131" Count="10" />
+      <LineId Id="3131" Count="4" />
+      <LineId Id="3619" Count="0" />
+      <LineId Id="3136" Count="5" />
       <LineId Id="3466" Count="1" />
       <LineId Id="3471" Count="2" />
       <LineId Id="3483" Count="13" />
