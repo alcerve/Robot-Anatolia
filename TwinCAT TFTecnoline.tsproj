@@ -1081,6 +1081,12 @@ External Setpoint Generation:
 			</ArrayInfo>
 		</DataType>
 		<DataType>
+			<Name GUID="{3BD42FCA-85FC-C899-2F71-A9346CD54EAB}" Namespace="Tc2_System" AutoDeleteType="true">T_AmsNetIdArr</Name>
+			<Comment><![CDATA[ TwinCAT AMS netID address bytes. ]]></Comment>
+			<BitSize>48</BitSize>
+			<BaseType GUID="{18071995-0000-0000-0000-000000000041}">AMSNETID</BaseType>
+		</DataType>
+		<DataType>
 			<Name GUID="{D375DDDA-CEF0-4071-A06A-CE925D22E9A7}" PersistentType="true">DATI_RICETTA_CONDIVISA</Name>
 			<BitSize>1184</BitSize>
 			<SubItem>
@@ -1273,12 +1279,6 @@ External Setpoint Generation:
 				<BitSize>64</BitSize>
 				<BitOffs>1216</BitOffs>
 			</SubItem>
-		</DataType>
-		<DataType>
-			<Name GUID="{3BD42FCA-85FC-C899-2F71-A9346CD54EAB}" Namespace="Tc2_System" AutoDeleteType="true">T_AmsNetIdArr</Name>
-			<Comment><![CDATA[ TwinCAT AMS netID address bytes. ]]></Comment>
-			<BitSize>48</BitSize>
-			<BaseType GUID="{18071995-0000-0000-0000-000000000041}">AMSNETID</BaseType>
 		</DataType>
 		<DataType>
 			<Name GUID="{875D2B22-B7EB-497E-B933-0C004593CCF3}" Namespace="MC" TcBaseType="true" HideType="true" IecDeclaration="DWORD;">PLCTONC_AXIS_REF_CTRL</Name>
@@ -1870,7 +1870,7 @@ External Setpoint Generation:
 		</Motion>
 		<Plc>
 			<Project GUID="{F5E1106F-7BEA-4E24-8B06-B4FF587F31D3}" Name="PLC_Portale" PrjFilePath="PLC_Portale\PLC_Portale.plcproj" TmcFilePath="PLC_Portale\PLC_Portale.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" CopyTmcToTarget="true" SymbolicMapping="true">
-				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="PLC_Portale\PLC_Portale.tmc" TmcHash="{752B4D83-72F3-5FC4-D9A7-184012D58B87}">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="PLC_Portale\PLC_Portale.tmc" TmcHash="{8C5A6EF9-2E00-1FD1-249F-BB3AB731C44F}">
 					<Name>PLC_Portale Instance</Name>
 					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 					<Vars VarGrpType="1">
@@ -2558,6 +2558,10 @@ I_PresenzaVeicolo[8]	: BOOL; // 4=
 							<Type GUID="{064EA673-04B6-D0C1-CD14-82E56022843A}">ARRAY [1..4] OF BOOL</Type>
 						</Var>
 						<Var>
+							<Name>.AmsNetId</Name>
+							<Type GUID="{3BD42FCA-85FC-C899-2F71-A9346CD54EAB}" Namespace="Tc2_System">T_AmsNetIdArr</Type>
+						</Var>
+						<Var>
 							<Name>.DatiCambioProduzione_IN</Name>
 							<Comment><![CDATA[ Dati in scambio - EAP]]></Comment>
 							<Type GUID="{A5AA0D45-34F1-4694-914C-E08F40675103}">DATI_CAMBIO_PRODUZIONE_GENERAL</Type>
@@ -2565,10 +2569,6 @@ I_PresenzaVeicolo[8]	: BOOL; // 4=
 						<Var>
 							<Name>.StatoElementoPrecedente</Name>
 							<Type GUID="{B7521CBB-DB17-4CB9-A034-95599FDCF49F}">STATO_ELEMENTO_GENERAL</Type>
-						</Var>
-						<Var>
-							<Name>.AmsNetId</Name>
-							<Type GUID="{3BD42FCA-85FC-C899-2F71-A9346CD54EAB}" Namespace="Tc2_System">T_AmsNetIdArr</Type>
 						</Var>
 					</Vars>
 					<Vars VarGrpType="2" AreaNo="1">

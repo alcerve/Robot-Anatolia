@@ -5,13 +5,14 @@
 VAR_GLOBAL
 	preLasP33: BOOL;
 	proibirpaso: BOOL;
-	
-	
+	fbGetCurTaskIdxAl  				: GETCURTASKINDEX;
+	PCiclo : UINT ;
 	BloHorizontal: BOOL;
 END_VAR
 VAR_GLOBAL PERSISTENT
 	ControlPreLastatra : Es_ControlCicloPreLastra ;
 	ControlDepLastatra : Es_ControlCicloPreLastra ;
+	ControlDepLastatra2 : Es_ControlCicloPreLastra ;
 END_VAR]]></Declaration>
   </GVL>
 </TcPlcObject>

@@ -144,7 +144,7 @@ IF _TaskInfo[fbGetCurTaskIdx.index].FirstCycle THEN
 	ELSE
 		HMI_AbilitaPosJPrelConFTC := FALSE;
 	END_IF
-		
+	
 	
 END_IF
 
