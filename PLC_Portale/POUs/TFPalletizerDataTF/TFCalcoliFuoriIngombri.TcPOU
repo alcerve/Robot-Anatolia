@@ -1717,6 +1717,16 @@ CASE VERSO_PALLETTIZZATORE OF
 																			WorkAreaState^[Mission^.PPlace].Supporto.YDim /2  (*-	        (* Dimensione/2 del Pallet/Cassa/Cavallina *)
 																			IngombroDestinazioneY_Pos - *) +INGOMBRO_RISCONTRO_BUNDLE
 																			+ MAX (OffsetSicurezza.Y.Avuoto ,Dimensioni_Pinza.Spessore)           )  ;
+													NuIngombroYCalculado180G_Depuracion := 18;		
+												ELSIF WorkAreaState^[Mission^.PPlace].Supporto.Tipologia = CAVALLETTO AND NOT RobotWorkAreaCavallete AND 
+														WorkAreaState^[Mission^.PPick].Supporto.Tipologia <> CAVALLETTO AND Mission^.JPick = 90 THEN 
+															QuotaFuoriIngombro_Y_Calcolata := 
+													   				//%%%%%%%%%%%%%%%%modificado 18-7-2025
+																			MAX(QuotaFuoriIngombro_Y_Calcolata,
+																			QuotaCentroPostazionePiking + 						(* Quota Y Postazione *)																									
+																			WorkAreaState^[Mission^.PPlace].Supporto.YDim /2  (*-	        (* Dimensione/2 del Pallet/Cassa/Cavallina *)
+																			IngombroDestinazioneY_Pos - *) +INGOMBRO_RISCONTRO_BUNDLE
+																			+ MAX (OffsetSicurezza.Y.Avuoto ,Dimensioni_Pinza.Spessore)           )  ;
 													NuIngombroYCalculado180G_Depuracion := 18;			   
 																   
 												END_IF								  
@@ -3229,6 +3239,10 @@ END_IF*)]]></ST>
       <LineId Id="1961" Count="0" />
       <LineId Id="1985" Count="7" />
       <LineId Id="1984" Count="0" />
+      <LineId Id="1994" Count="0" />
+      <LineId Id="2002" Count="0" />
+      <LineId Id="1995" Count="6" />
+      <LineId Id="1993" Count="0" />
       <LineId Id="1959" Count="1" />
       <LineId Id="1758" Count="0" />
       <LineId Id="1768" Count="0" />

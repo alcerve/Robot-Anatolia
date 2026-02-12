@@ -55,13 +55,21 @@ END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[//Decido qualce ciclo eseguire
-IF Mission^.JPick >= 87 AND Mission^.JPick <= 93 AND  WorkAreaState[PosRobot].Supporto.Tipologia <> CAVALLETTO THEN//Se il deposito è a 90 gradi... quindi in orizzontale
+
+
+BloHorizontal := RobotWorkAreaCavallete OR  WorkAreaManager.State  =  WAMANAGER_CICLO_PRELIEVO_LASTRA_WA_RUN AND PosicionJActual <> 90 ;
+
+IF Mission^.JPick >= 87 AND Mission^.JPick <= 93 AND NOT BloHorizontal THEN//Se il deposito è a 90 gradi... quindi in orizzontale
 	Orizzontale();
 	ProgramaCocerPieza := En_TipoCogerLastra.CogerPiezaHorizontal ;
 ELSE//Se ho deposito in verticale...
 	Verticale();
 	ProgramaCocerPieza := En_TipoCogerLastra.CogerPiezaVertical ;
-END_IF]]></ST>
+END_IF
+
+
+
+]]></ST>
     </Implementation>
     <Action Name="Orizzontale" Id="{c501d646-5cf9-4cd1-bcff-cb9cb8d54b05}">
       <Implementation>
@@ -660,9 +668,9 @@ IF NOT InterrompiCiclo THEN
 		Ciclo^.Passo 	:= 0;
 		Errore 			:= 0;
 		// Añadido para control programa
-		IF ControlPreLastatra.IndiceMision = 50 OR ControlPreLastatra.IndiceMision = 0 THEN 
+		IF ControlPreLastatra.IndiceMision = 20 OR ControlPreLastatra.IndiceMision = 0 THEN 
 			ControlPreLastatra.IndiceMision := 1 ;
-		ELSIF ControlPreLastatra.IndiceMision >= 1 OR ControlPreLastatra.IndiceMision <= 49   THEN 	
+		ELSIF ControlPreLastatra.IndiceMision >= 1 OR ControlPreLastatra.IndiceMision <= 19   THEN 	
 		ControlPreLastatra.IndiceMision := ControlPreLastatra.IndiceMision +1 ;
 		END_IF
 		
@@ -792,10 +800,11 @@ IF NOT InterrompiCiclo THEN
 				//ELSIF Programma_Z[Z_PosFuoriIngombroCaricoLastra].Stato = TERMINATO OR
 				ELSIF Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = TERMINATO OR
 					Asse_Z_InFinestraDiPassMode THEN
-					IF PinzaVerticale THEN//Se la pinza è già verticale in finestra di prelievo
-
+					IF PinzaVerticale  THEN//Se la pinza è già verticale in finestra di prelievo
+						//AND RobotWorkAreaCavallete AND  WorkAreaState[Mission^.PPlace].Supporto.Tipologia = BUNDLE
+						
 						//IF Modules^.AX_Y.Ax^.AxRef^.NcToPlc.ActPos <= Programma_Y[Y_PosFuoriIngombroVuotoLastra].Quota_Destinazione AND NOT RobotWorkAreaCavallete AND NOT WorkAreaState[PosRobot].Supporto.Tipologia = BUNDLE THEN
-						IF Modules^.AX_Y.Ax^.AxRef^.NcToPlc.ActPos >= WorkSpace.Y /2 AND NOT RobotWorkAreaCavallete  THEN
+						IF Modules^.AX_Y.Ax^.AxRef^.NcToPlc.ActPos >= WorkSpace.Y /2 AND NOT RobotWorkAreaCavallete   THEN
 							
 							
 						
@@ -1075,18 +1084,18 @@ IF NOT InterrompiCiclo THEN
 										//*********************************************************************
 										*)
 										Programma_Y[Y_PosPasillo0grados].Stato 			:= DA_ESEGUIRE;
-										Programma_Y[Y_PosPasillo0grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
+										Programma_Y[Y_PosPasillo0grados].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
 										ProgrammaToModule_Y 							:= Programma_Y[Y_PosPasillo0grados];
 										
 										Programma_J[Pos0TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
 										Programma_J[Pos0TrasporteCavallete].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
 										ProgrammaToModule_J 											:= Programma_J[Pos0TrasporteCavallete];	
 										IF Temp_Bool[50] THEN
-											StartInterpolazioneAssi^ := TRUE;
+											StartInterpolazioneAssi^ := FALSE;
 											//Modificacion  control pasos 
-										ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
-										ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
-										//Modificacion  control pasos 
+											ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
+											ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
+											//Modificacion  control pasos 
 											Ciclo^.Passo := 27;
 										
 										END_IF
@@ -1097,18 +1106,18 @@ IF NOT InterrompiCiclo THEN
 										IF  PosicionJActual = PosicionJPpick AND  PosRobot <> NuPosGuiroPiking   THEN
 											Cnt_Int[3] := Cnt_Int [3]+1;
 											Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
-											Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
+											Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
 											ProgrammaToModule_Y 								:= Programma_Y[Y_PosPasillo180grados];
 											
 											Programma_J[Pos180TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
 											Programma_J[Pos180TrasporteCavallete].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
-											ProgrammaToModule_J 											:= Programma_J[Pos180TrasporteCavallete];
+											ProgrammaToModule_J 												:= Programma_J[Pos180TrasporteCavallete];
 											IF Temp_Bool[50] THEN
 												//Modificacion  control pasos 
 										ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
 										ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
 										//Modificacion  control pasos 
-												StartInterpolazioneAssi^ := TRUE;
+												StartInterpolazioneAssi^ := FALSE;
 												Ciclo^.Passo := 27;
 										
 											END_IF
@@ -1117,7 +1126,7 @@ IF NOT InterrompiCiclo THEN
 										IF  PosicionJActual = PosicionJPpick AND  (PosRobot <> NuPosGuiroPiking OR (NOT PikingConCavallete AND RobotWorkAreaCavallete) ) THEN
 											Cnt_Int[3] := Cnt_Int [3]+1;
 											Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
-											Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
+											Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
 											ProgrammaToModule_Y 								:= Programma_Y[Y_PosPasillo180grados];
 											
 											Programma_J[Pos180TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
@@ -1128,7 +1137,7 @@ IF NOT InterrompiCiclo THEN
 										ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
 										ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
 										//Modificacion  control pasos 
-												StartInterpolazioneAssi^ := TRUE;
+												StartInterpolazioneAssi^ := FALSE;
 												Ciclo^.Passo := 27;
 										
 											END_IF
@@ -1161,12 +1170,13 @@ IF NOT InterrompiCiclo THEN
 									IF AngulosDiferentes AND PosicionJPpick = 0 AND Ciclo^.Passo = 25 THEN 
 											Cnt_Int[4] := Cnt_Int [4]+1;
 											
-											Programma_J[Pos180TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
-											Programma_J[Pos180TrasporteCavallete].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
+											Programma_J[Pos180TrasporteCavallete].Stato 					:= DA_ESEGUIRE;
+											Programma_J[Pos180TrasporteCavallete].InterpolaAsse 			:= No_INTERPOLAZIONE_ASSE;
 											ProgrammaToModule_J 											:= Programma_J[Pos180TrasporteCavallete];
-											Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
-											Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
-											ProgrammaToModule_Y 								:= Programma_Y[Y_PosPasillo180grados];
+											
+											Programma_Y[Y_PosPasillo180grados].Stato 						:= DA_ESEGUIRE;
+											Programma_Y[Y_PosPasillo180grados].InterpolaAsse 				:= INTERPOLAZIONE_ASSE;
+											ProgrammaToModule_Y 											:= Programma_Y[Y_PosPasillo180grados];
 											(*
 											Programma_J[J_PosFuoriIngombro].Stato 						:= DA_ESEGUIRE;
 											Programma_J[J_PosFuoriIngombro].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
@@ -1175,29 +1185,29 @@ IF NOT InterrompiCiclo THEN
 											IF Temp_Bool[50] THEN
 														Ciclo^.Passo := 27;
 												//Modificacion  control pasos 
-										ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
-										ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
-										//Modificacion  control pasos 
-												StartInterpolazioneAssi^ := TRUE;
+												ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
+												ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
+												//Modificacion  control pasos 
+												StartInterpolazioneAssi^ := FALSE;
 										
 											END_IF
 										END_IF
 										
 										IF  PosicionJPpick = 90 AND Ciclo^.Passo = 25   THEN
 											Cnt_Int[3] := Cnt_Int [3]+1;
-											Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
-											Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
-											ProgrammaToModule_Y 								:= Programma_Y[Y_PosPasillo180grados];
+											Programma_Y[Y_PosPasillo180grados].Stato 							:= DA_ESEGUIRE;
+											Programma_Y[Y_PosPasillo180grados].InterpolaAsse 					:= INTERPOLAZIONE_ASSE;
+											ProgrammaToModule_Y 												:= Programma_Y[Y_PosPasillo180grados];
 											
 											Programma_J[Pos180TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
 											Programma_J[Pos180TrasporteCavallete].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
-											ProgrammaToModule_J 											:= Programma_J[Pos180TrasporteCavallete];
+											ProgrammaToModule_J 												:= Programma_J[Pos180TrasporteCavallete];
 											IF Temp_Bool[50] THEN
-												StartInterpolazioneAssi^ := TRUE;
-													//Modificacion  control pasos 
-										ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
-										ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
-										//Modificacion  control pasos 
+												StartInterpolazioneAssi^ := FALSE;
+												//Modificacion  control pasos 
+												ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
+												ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
+												//Modificacion  control pasos 
 												Ciclo^.Passo := 27;
 											
 											END_IF
@@ -1207,9 +1217,9 @@ IF NOT InterrompiCiclo THEN
 									
 									IF PosicionJActual = 90 AND PosicionJPpick = 0 THEN
 										Cnt_Int[5] := Cnt_Int [5]+1;
-										Programma_Y[Y_PosPasillo0grados].Stato 			:= DA_ESEGUIRE;
-										Programma_Y[Y_PosPasillo0grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
-										ProgrammaToModule_Y 								:= Programma_Y[Y_PosPasillo0grados];
+										Programma_Y[Y_PosPasillo0grados].Stato 							:= DA_ESEGUIRE;
+										Programma_Y[Y_PosPasillo0grados].InterpolaAsse 					:= No_INTERPOLAZIONE_ASSE;
+										ProgrammaToModule_Y 											:= Programma_Y[Y_PosPasillo0grados];
 										
 										Programma_J[Pos0TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
 										Programma_J[Pos0TrasporteCavallete].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
@@ -1229,14 +1239,14 @@ IF NOT InterrompiCiclo THEN
 									IF PosicionJActual = 90 AND PosicionJPpick = 180 THEN
 										Cnt_Int[6] := Cnt_Int [6]+1;
 										Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
-										Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
+										Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
 										ProgrammaToModule_Y 								:= Programma_Y[Y_PosPasillo180grados];
 										
 										Programma_J[Pos180TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
 										Programma_J[Pos180TrasporteCavallete].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
 										ProgrammaToModule_J 											:= Programma_J[Pos180TrasporteCavallete];
 										IF Temp_Bool[50] THEN
-											StartInterpolazioneAssi^ := TRUE;
+											StartInterpolazioneAssi^ := FALSE;
 												//Modificacion  control pasos 
 										ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
 										ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
@@ -1251,14 +1261,14 @@ IF NOT InterrompiCiclo THEN
 										Programma_Y[Y_PosFuoriIngombroVuotoLastra].Stato 				:= DA_ESEGUIRE;
 										Programma_Y[Y_PosFuoriIngombroVuotoLastra].InterpolaAsse 		:= No_INTERPOLAZIONE_ASSE;
 										//Programma_Y[Y_PosFuoriIngombroVuotoLastra].InterpolaAsse 		:= INTERPOLAZIONE_ASSE;
-										ProgrammaToModule_Y 										:= Programma_Y[Y_PosFuoriIngombroVuotoLastra];
+										ProgrammaToModule_Y 											:= Programma_Y[Y_PosFuoriIngombroVuotoLastra];
 										
-										Programma_J[J_PosFuoriIngombro].Stato 						:= DA_ESEGUIRE;
+										Programma_J[J_PosFuoriIngombro].Stato 							:= DA_ESEGUIRE;
 										//Programma_J[J_PosFuoriIngombro].InterpolaAsse 				:= INTERPOLAZIONE_ASSE;
-										Programma_J[J_PosFuoriIngombro].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
-										ProgrammaToModule_J 										:= Programma_J[J_PosFuoriIngombro];
+										Programma_J[J_PosFuoriIngombro].InterpolaAsse 					:= No_INTERPOLAZIONE_ASSE;
+										ProgrammaToModule_J 											:= Programma_J[J_PosFuoriIngombro];
 										IF Temp_Bool[50] THEN
-											StartInterpolazioneAssi^ := TRUE;
+											StartInterpolazioneAssi^ := FALSE;
 												//Modificacion  control pasos 
 										ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
 										ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
@@ -1273,18 +1283,18 @@ IF NOT InterrompiCiclo THEN
 											Programma_Y[Y_PosFuoriIngombroVuotoLastra].Stato 				:= DA_ESEGUIRE;
 											Programma_Y[Y_PosFuoriIngombroVuotoLastra].InterpolaAsse 		:= No_INTERPOLAZIONE_ASSE;
 											//Programma_Y[Y_PosFuoriIngombroVuotoLastra].InterpolaAsse 		:= INTERPOLAZIONE_ASSE;
-											ProgrammaToModule_Y 										:= Programma_Y[Y_PosFuoriIngombroVuotoLastra];
+											ProgrammaToModule_Y 											:= Programma_Y[Y_PosFuoriIngombroVuotoLastra];
 											
-											Programma_J[J_PosFuoriIngombro].Stato 						:= DA_ESEGUIRE;
+											Programma_J[J_PosFuoriIngombro].Stato 							:= DA_ESEGUIRE;
 											//Programma_J[J_PosFuoriIngombro].InterpolaAsse 				:= INTERPOLAZIONE_ASSE;
-											Programma_J[J_PosFuoriIngombro].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
-											ProgrammaToModule_J 										:= Programma_J[J_PosFuoriIngombro];	
+											Programma_J[J_PosFuoriIngombro].InterpolaAsse 					:= No_INTERPOLAZIONE_ASSE;
+											ProgrammaToModule_J 											:= Programma_J[J_PosFuoriIngombro];	
 											IF Temp_Bool[50] THEN
-												StartInterpolazioneAssi^ := TRUE;
-														//Modificacion  control pasos 
-										ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
-										ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
-										//Modificacion  control pasos 
+												StartInterpolazioneAssi^ := FALSE;
+												//Modificacion  control pasos 
+												ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
+												ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
+												//Modificacion  control pasos 
 												Ciclo^.Passo := 27;
 										
 											END_IF
@@ -1292,7 +1302,7 @@ IF NOT InterrompiCiclo THEN
 										 
 										 IF AngulosDiferentes  AND NOT  PikingConCavallete AND PosicionJActual <> PosicionJPpick THEN 
 											Programma_Y[Y_PosgiroPieza].Stato 			:= DA_ESEGUIRE;
-											Programma_Y[Y_PosgiroPieza].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
+											Programma_Y[Y_PosgiroPieza].InterpolaAsse 	:= no_INTERPOLAZIONE_ASSE;
 											ProgrammaToModule_Y 										:= Programma_Y[Y_PosgiroPieza];
 											IF Temp_Bool[50] THEN
 												StartInterpolazioneAssi^ := FALSE;
@@ -1315,7 +1325,7 @@ IF NOT InterrompiCiclo THEN
 										Programma_J[J_PosFuoriIngombro].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
 										ProgrammaToModule_J 										:= Programma_J[J_PosFuoriIngombro];	
 										IF Temp_Bool[50] THEN
-											StartInterpolazioneAssi^ := TRUE;
+											StartInterpolazioneAssi^ := FALSE;
 											//Modificacion  control pasos 
 											ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
 											ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
@@ -1336,14 +1346,14 @@ IF NOT InterrompiCiclo THEN
 										//*********************************************************************
 										*)
 										Programma_Y[Y_PosPasillo0grados].Stato 			:= DA_ESEGUIRE;
-										Programma_Y[Y_PosPasillo0grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
+										Programma_Y[Y_PosPasillo0grados].InterpolaAsse 	:= no_INTERPOLAZIONE_ASSE;
 										ProgrammaToModule_Y 							:= Programma_Y[Y_PosPasillo0grados];
 										
 										Programma_J[Pos0TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
 										Programma_J[Pos0TrasporteCavallete].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
 										ProgrammaToModule_J 											:= Programma_J[Pos0TrasporteCavallete];	
 										IF Temp_Bool[50] THEN
-											StartInterpolazioneAssi^ := TRUE;
+											StartInterpolazioneAssi^ := FALSE;
 												//Modificacion  control pasos 
 										ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
 										ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
@@ -1356,14 +1366,14 @@ IF NOT InterrompiCiclo THEN
 									IF PosicionJPpick = 180 THEN
 										Cnt_Int[10] := Cnt_Int [10]+1;
 										Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
-										Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
+										Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= no_INTERPOLAZIONE_ASSE;
 										ProgrammaToModule_Y 								:= Programma_Y[Y_PosPasillo180grados];
 										
 										Programma_J[Pos180TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
 										Programma_J[Pos180TrasporteCavallete].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
 										ProgrammaToModule_J 											:= Programma_J[Pos180TrasporteCavallete];
 										IF Temp_Bool[50] THEN
-											StartInterpolazioneAssi^ := TRUE;
+											StartInterpolazioneAssi^ := FALSE;
 												//Modificacion  control pasos 
 										ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
 										ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
@@ -1459,9 +1469,9 @@ IF NOT InterrompiCiclo THEN
 						ProgrammaToModule_J 										:= Programma_J[J_PosFuoriIngombro];	
 						IF preLasP33 THEN
 							//Modificacion  control pasos 
-						ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
-						ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
-						//Modificacion  control pasos 
+							ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
+							ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
+							//Modificacion  control pasos 
 							Ciclo^.Passo := 34;	
 						END_IF
 						
@@ -1481,9 +1491,9 @@ IF NOT InterrompiCiclo THEN
 								
 							IF Temp_Bool[55]  THEN
 								//Modificacion  control pasos 
-						ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
-						ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
-						//Modificacion  control pasos 
+								ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
+								ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
+								//Modificacion  control pasos 
 								Ciclo^.Passo := 27;
 								STEPDone := TRUE;
 							END_IF
@@ -2198,6 +2208,8 @@ END_IF]]></ST>
     </Action>
     <LineIds Name="TFCiclo_Prelievo_Lastra">
       <LineId Id="1438" Count="0" />
+      <LineId Id="1549" Count="2" />
+      <LineId Id="1548" Count="0" />
       <LineId Id="2" Count="0" />
       <LineId Id="1437" Count="0" />
       <LineId Id="1489" Count="0" />
@@ -2205,6 +2217,8 @@ END_IF]]></ST>
       <LineId Id="1439" Count="0" />
       <LineId Id="1491" Count="0" />
       <LineId Id="1432" Count="0" />
+      <LineId Id="1544" Count="2" />
+      <LineId Id="1543" Count="0" />
     </LineIds>
     <LineIds Name="TFCiclo_Prelievo_Lastra.Orizzontale">
       <LineId Id="2" Count="15" />
@@ -2399,6 +2413,7 @@ END_IF]]></ST>
       <LineId Id="1482" Count="0" />
       <LineId Id="699" Count="1" />
       <LineId Id="1104" Count="0" />
+      <LineId Id="3618" Count="0" />
       <LineId Id="701" Count="0" />
       <LineId Id="3521" Count="0" />
       <LineId Id="3518" Count="2" />
@@ -2545,7 +2560,9 @@ END_IF]]></ST>
       <LineId Id="2499" Count="0" />
       <LineId Id="2752" Count="0" />
       <LineId Id="2663" Count="0" />
-      <LineId Id="2500" Count="17" />
+      <LineId Id="2500" Count="8" />
+      <LineId Id="3617" Count="0" />
+      <LineId Id="2509" Count="8" />
       <LineId Id="3000" Count="3" />
       <LineId Id="2999" Count="0" />
       <LineId Id="2518" Count="0" />
