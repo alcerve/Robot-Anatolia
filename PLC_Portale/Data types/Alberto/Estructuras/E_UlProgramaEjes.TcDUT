@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
+  <DUT Name="E_UlProgramaEjes" Id="{ae1ff099-44de-48a6-a6a8-6371b45e5bd1}">
+    <Declaration><![CDATA[TYPE E_UlProgramaEjes :
+STRUCT
+	ProEnEjecucionX : UINT ;
+	ProEnEjecucionY : UINT ;
+	ProEnEjecucionZ : UINT ;
+	ProEnEjecucionJ : UINT ;
+	
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

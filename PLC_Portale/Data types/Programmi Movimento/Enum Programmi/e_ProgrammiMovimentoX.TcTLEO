@@ -6,7 +6,7 @@
 TYPE e_ProgrammiMovimentoX :
 (
 	
-	X_PosDiRiposo					:= 0,
+	X_PosDiRiposo						:= 0,
 	X_PosFuoriIngombroRiposo 			:= 6,
 
 	X_PosPrelievoFalda					:= 51,

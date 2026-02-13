@@ -5,14 +5,24 @@
 VAR_GLOBAL
 	preLasP33: BOOL;
 	proibirpaso: BOOL;
-	
+	fbGetCurTaskIdxAl  				: GETCURTASKINDEX;
 	
 	BloHorizontal: BOOL;
+	C_Ciclos: INT;
+	
+	
+	tiposop : UINT ;
+	i_pos: UINT;
+	SoportePosInicio: E_TIPO_PALLET;
 END_VAR
 VAR_GLOBAL PERSISTENT
 	ControlPreLastatra : Es_ControlCicloPreLastra ;
 	ControlDepLastatra : Es_ControlCicloPreLastra ;
-	ControlDepLastatra3 : Es_ControlCicloPreLastra ;
+	ProgramasEnEjecucion : E_UlProgramaEjes ;
+END_VAR
+VAR_GLOBAL PERSISTENT
+	direcPas25						: BOOL;
+	HabiPreVerticalPos				: ARRAY [0..1000] OF BOOL ;
 END_VAR]]></Declaration>
   </GVL>
 </TcPlcObject>

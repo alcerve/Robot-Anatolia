@@ -234,6 +234,12 @@ END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[(* Init *)
+IF _TaskInfo[fbGetCurTaskIdxAl.index].FirstCycle THEN
+	TFCiclo_Prelievo_Lastra.Ciclo									:= ADR(Ciclo_Prelievo_Lastra);
+	TFCiclo_Prelievo_Lastra.Ciclo									:= ADR(CicloTrabajoAgarrarPiezaOrizontal);
+	TFCiclo_Prelievo_Lastra.Programma								:= ADR(TFProgramma_Ciclo_Lastra);
+	C_Ciclos := C_Ciclos +1 ;
+END_IF
 IF NOT Init THEN
 	TFCommandBufferClear(ADR(Cmd));
 	TFCommandClear(ADR(CmdNext));
@@ -4889,7 +4895,13 @@ END_IF	  ]]></ST>
       </Implementation>
     </Action>
     <LineIds Name="TFMachinePalletizer_TF">
-      <LineId Id="112080" Count="19" />
+      <LineId Id="112080" Count="0" />
+      <LineId Id="120719" Count="0" />
+      <LineId Id="120723" Count="1" />
+      <LineId Id="120721" Count="0" />
+      <LineId Id="120725" Count="0" />
+      <LineId Id="120718" Count="0" />
+      <LineId Id="112081" Count="18" />
       <LineId Id="119781" Count="0" />
       <LineId Id="120023" Count="0" />
       <LineId Id="120016" Count="0" />

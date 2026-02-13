@@ -444,7 +444,8 @@ IF NOT InterrompiCiclo THEN
 							(Programma_Y[Y_PosPasillo180grados].Stato 			= TERMINATO AND ProgramaEjes.EjeY = 129)) AND
 							Programma_Z[Z_PosFuoriIngombroCaricoLastra].Stato 	= TERMINATO AND
 							(Programma_J[J_PosSfogliatura].Stato 				= TERMINATO OR 
-										(Programma_J[Pos0TrasporteCavallete].Stato 	= TERMINATO AND ProgramaEjes.EjeJ = 0) )THEN
+										(Programma_J[Pos0TrasporteCavallete].Stato 	= TERMINATO AND ProgramaEjes.EjeJ = 0)OR 
+										(Programma_J[Pos180TrasporteCavallete].Stato 	= TERMINATO AND ProgramaEjes.EjeJ = 180))THEN
 								 	
 							IF 	NOT MultiplesCavalletesReceta OR 
 											PosicionJPplace = 90 OR 
@@ -530,7 +531,19 @@ IF NOT InterrompiCiclo THEN
 										IF Temp_Bool[12] THEN 
 										Ciclo^.Passo := 31;
 										STEPDone := FALSE;	
-									END_IF							
+									END_IF
+							ELSIF  ((Programma_Y[Y_PosFuoriIngombroCaricoLastra].Stato =  TERMINATO AND ProgramaEjes.EjeY = 127 )OR
+										(Programma_Y[Y_PosPasillo0grados].Stato =  TERMINATO AND   PosicionJActual = 0 AND ProgramaEjes.EjeY = 128) OR
+											(Programma_Y[Y_PosPasillo180grados].Stato =  TERMINATO AND  PosicionJActual = 180 AND ProgramaEjes.EjeY = 129 ))
+											(*Cambiar*)		AND	Programma_Z[Z_PosFuoriIngombroCaricoLastra].Stato = TERMINATO 
+															AND	((Programma_J[Pos0TrasporteCavallete].Stato = TERMINATO AND 
+																	ProgramaEjes.EjeJ = 0)OR (Programma_J[Pos180TrasporteCavallete].Stato = TERMINATO AND ProgramaEjes.EjeJ = 180) )
+																AND (Programma_X[X_PosStartLentaDepositoLastra].Stato =TERMINATO AND ProgramaEjes.EjeX = 104) AND ( PosicionJPplace = 180 )
+																AND PosicionPasillo_EnGradosDejar	 THEN 
+										IF Temp_Bool[12] THEN 
+										Ciclo^.Passo := 31;
+										STEPDone := FALSE;	
+									END_IF											
 						END_IF 
 					END_IF	
 			62: 	IF Programma_Y[Y_PosgiroPieza].Stato 	= INTERROTTO  OR 
@@ -1393,6 +1406,7 @@ END_IF]]></ST>
       <LineId Id="2686" Count="2" />
       <LineId Id="3209" Count="3" />
       <LineId Id="3554" Count="0" />
+      <LineId Id="3835" Count="0" />
       <LineId Id="2699" Count="0" />
       <LineId Id="2820" Count="0" />
       <LineId Id="3692" Count="1" />
@@ -1439,7 +1453,10 @@ END_IF]]></ST>
       <LineId Id="3556" Count="5" />
       <LineId Id="3566" Count="0" />
       <LineId Id="3563" Count="2" />
-      <LineId Id="3555" Count="0" />
+      <LineId Id="3847" Count="5" />
+      <LineId Id="3858" Count="0" />
+      <LineId Id="3853" Count="4" />
+      <LineId Id="3836" Count="0" />
       <LineId Id="2718" Count="0" />
       <LineId Id="2702" Count="0" />
       <LineId Id="2726" Count="3" />

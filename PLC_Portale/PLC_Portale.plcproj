@@ -167,6 +167,9 @@
     <Compile Include="Data types\Alberto\Estructuras\Es_PosiconEjes\Es_PosEjey.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Data types\Alberto\Estructuras\E_UlProgramaEjes.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Data types\Alberto\Estructuras\ProgramaEjecucion.TcDUT">
       <SubType>Code</SubType>
     </Compile>
