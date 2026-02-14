@@ -957,17 +957,34 @@ MachinePalletizer_TF.AbilitaAccostamentoAsseZ 								:= ADR(FROM_HMI_PAL.HMI_Ab
 MachinePalletizer_TF.GestioneAZoneAbilitata							:= ADR(FROM_HMI_PAL.HMI_AbilitaGestioneAZone);
 
 MachinePalletizer_TF.Modules										:= ADR(MachinePalletizerModules);	
-
+PrgEstadoPosicionRobot.Modules										:= ADR(MachinePalletizerModules);
+	 
 MachinePalletizer_TF.WorkSpace										:= ADR(WorkSpace);
+
+		  
 MachinePalletizer_TF.WorkFootprint									:= ADR(WorkFootprint);
+PrgEstadoPosicionRobot.WorkFootprint								:= ADR(WorkFootprint); 
+		  
+			   
+					
 MachinePalletizer_TF.WorkPickPoint									:= ADR(WorkPickPoint);
 
 MachinePalletizer_TF.WorkPickPointState								:= ADR(WorkPickPointState);
 MachinePalletizer_TF.WorkPickPointDimension							:= ADR(WorkPickPointDimension);
 MachinePalletizer_TF.WorkPickPointOffset							:= ADR(WorkPickPointOffset);
+	 
 MachinePalletizer_TF.WorkArea										:= ADR(WorkArea);
+PrgEstadoPosicionRobot.WorkArea										:= ADR(WorkArea);
+		  
 MachinePalletizer_TF.WorkAreaState									:= ADR(WorkAreaState);
+PrgEstadoPosicionRobot.WorkAreaState								:= ADR(WorkAreaState);	 
+		  
+			   
 MachinePalletizer_TF.WorkAreaOffset									:= ADR(WorkAreaOffset);
+PrgEstadoPosicionRobot.WorkAreaOffset								:= ADR(WorkAreaOffset); 
+		  
+			   
+					
 MachinePalletizer_TF.WorkAreaZone								    := ADR(WorkAreaZone);
 MachinePalletizer_TF.AxisOverride									:= ADR(AxisOverride);
 MachinePalletizer_TF.Pallet											:= ADR(Pallet);
@@ -976,7 +993,10 @@ MachinePalletizer_TF.Forming										:= ADR(Forming);
 //MachinePalletizer_TF.AxisParK										:= ADR(AxisPar_K);
 MachinePalletizer_TF.PickPlaceParameters			 				:= ADR(PickPlaceParameters);
 MachinePalletizer_TF.ManCmd											:= ADR(ManCmd);
+	 
 MachinePalletizer_TF.Mission										:= ADR(Mission);
+PrgEstadoPosicionRobot.Mission						 				:= ADR(Mission);
+		  
 MachinePalletizer_TF.Traiettoria									:= ADR(Traiettoria);
 MachinePalletizer_TF.MachineManCmd 									:= ADR(MachineManCmd);
 MachinePalletizer_TF.Cfg.CmdExeCaseEnable 							:= NOT MachinePalletizer_TF.IN.Mode.JogStep;
@@ -7882,7 +7902,26 @@ END_IF
       <LineId Id="8279" Count="0" />
       <LineId Id="8286" Count="0" />
       <LineId Id="8932" Count="12" />
-      <LineId Id="8287" Count="105" />
+      <LineId Id="8287" Count="67" />
+      <LineId Id="9228" Count="0" />
+      <LineId Id="8355" Count="0" />
+      <LineId Id="9231" Count="0" />
+      <LineId Id="9230" Count="0" />
+      <LineId Id="8356" Count="0" />
+      <LineId Id="9232" Count="3" />
+      <LineId Id="8357" Count="4" />
+      <LineId Id="9238" Count="0" />
+      <LineId Id="8362" Count="0" />
+      <LineId Id="9236" Count="1" />
+      <LineId Id="8363" Count="0" />
+      <LineId Id="9239" Count="2" />
+      <LineId Id="8364" Count="0" />
+      <LineId Id="9242" Count="3" />
+      <LineId Id="8365" Count="7" />
+      <LineId Id="9246" Count="0" />
+      <LineId Id="8373" Count="0" />
+      <LineId Id="9247" Count="1" />
+      <LineId Id="8374" Count="18" />
       <LineId Id="9078" Count="1" />
       <LineId Id="9082" Count="0" />
       <LineId Id="9081" Count="0" />

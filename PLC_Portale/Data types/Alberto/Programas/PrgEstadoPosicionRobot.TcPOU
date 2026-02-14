@@ -2,8 +2,20 @@
 <TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
   <POU Name="PrgEstadoPosicionRobot" Id="{4f344917-56e8-410e-854b-99e7debbc1ab}" SpecialFunc="None">
     <Declaration><![CDATA[PROGRAM PrgEstadoPosicionRobot
+VAR_INPUT
+	WorkArea 					: POINTER TO ARRAY [1..MAXAREA] OF TFMachinePalletizer_WorkArea; //-->
+	WorkAreaState 				: POINTER TO ARRAY [1..MAXAREA] OF TFMachinePalletizer_WorkAreaState;//-->
+	WorkFootprint 				: POINTER TO ARRAY [1..MAXFOOTPRINT] OF TFMachinePalletizer_WorkFootprint;//-->
+	Mission 					: POINTER TO TFMachinePalletizer_Mission;	//Indica la missione in esecuzione
+	Modules 					: POINTER TO TFPalletizerModules; //-->
+	WorkAreaOffset 				: POINTER TO ARRAY [1..MAXAREA] OF TFMachinePalletizer_WorkAreaOffset;
+END_VAR
 VAR
-	CavalletesEstacionesRobot: INT;
+	CavalletesEstacionesRobot				: INT;
+	In_GiCavallete							: UINT;
+	OkEstacionFinPiking						: BOOL;
+	VentanaPosCabeza						: REAL;
+	PX_GripPresenceFiltrata					: BOOL;
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -62,13 +74,299 @@ FOR Ja := 1 TO 3 DO
 	END_IF
 	
 	
-END_FOR]]></ST>
+END_FOR
+
+
+IF NuEstacionesPiking > 1  THEN
+	MultiplesCavalletesReceta := TRUE ;
+ELSE
+	MultiplesCavalletesReceta := FALSE ;
+END_IF
+
+IF NuEstacionesPiking > 1 AND NuEstacionPiking <> 0 AND WorkAreaState^[NuEstacionPiking].Supporto.Tipologia = CAVALLETTO THEN
+	PikingConCavallete := TRUE ;
+ELSE
+	PikingConCavallete := FALSE ;
+END_IF
+
+
+ 
+(*IF MultiplesCavalletesReceta THEN 
+	IF NuEstacionPiking = 1  THEN 
+		NuPosGuiroPiking := NuEstacionPiking + 1 ;
+	ELSIF NuEstacionPiking > 1 AND NuEstacionesPiking <  NuEstacionPiking      THEN  
+		NuPosGuiroPiking := NuEstacionPiking - 1 ;
+	END_IF
+	
+END_IF *)
+
+WaCavalleteEnPiking := 0 ;
+IF MultiplesCavalletesReceta THEN 
+	FOR In_GiCavallete := 1 TO MAXAREAPRESENT DO 
+		IF PosCavalleteOrdenPikin[In_GiCavallete] = CAVALLETTO THEN
+			IF In_GiCavallete = NuEstacionPiking AND In_GiCavallete = 1   THEN
+				NuPosGuiroPiking := NuEstacionPiking + 1 ;
+			ELSIF  In_GiCavallete = NuEstacionPiking   THEN  
+				IF WaCavalleteEnPiking = 0 THEN 
+					NuPosGuiroPiking := NuEstacionPiking + 1 ;
+					ELSE
+					NuPosGuiroPiking := NuEstacionPiking - 1 ;	
+				END_IF
+			ELSIF  In_GiCavallete <> NuEstacionPiking   THEN  
+				WaCavalleteEnPiking := WaCavalleteEnPiking +1 ;	
+			END_IF
+				
+		END_IF
+	END_FOR
+END_IF
+
+IF NOT MultiplesCavalletesReceta AND  NuEstacionPiking <> 0 AND 
+					WorkAreaState^[NuEstacionPiking].Supporto.Tipologia = CAVALLETTO AND
+							 PosFinOrdenPikingCaballete = 0  THEN 
+	OkEstacionFinPiking := FALSE ;
+	CASE NuEstacionPiking OF
+		1 :
+			FOR In_GiCavallete := (NuEstacionPiking +1) TO MAXAREAPRESENT DO
+				IF WorkAreaState^[In_GiCavallete].Supporto.Tipologia <> CAVALLETTO THEN
+					PosFinOrdenPikingCaballete := In_GiCavallete ;
+					EXIT ;
+				END_IF
+			END_FOR
+			
+		2..20 :
+			
+			FOR In_GiCavallete := (NuEstacionPiking-1)  TO 1 BY -1 DO
+				IF WorkAreaState^[In_GiCavallete].Supporto.Tipologia <> CAVALLETTO THEN
+					PosFinOrdenPikingCaballete := In_GiCavallete ;
+					OkEstacionFinPiking := TRUE ;
+					EXIT ;
+				END_IF
+			END_FOR	
+			IF NOT OkEstacionFinPiking THEN 
+				FOR In_GiCavallete := (NuEstacionPiking +1)  TO MAXAREAPRESENT  DO
+				IF WorkAreaState^[In_GiCavallete].Supporto.Tipologia <> CAVALLETTO THEN
+					PosFinOrdenPikingCaballete := In_GiCavallete ;
+					OkEstacionFinPiking := TRUE ;
+					EXIT ;
+				END_IF
+			END_FOR	
+			END_IF
+			
+	END_CASE
+
+	ELSE 
+		
+		IF NuPosGuiroPiking <> 0 THEN 
+			PosFinOrdenPikingCaballete := NuPosGuiroPiking ; 
+		END_IF
+END_IF
+
+
+FOR In_PosRobot := 1 TO MAXAREAPRESENT DO
+	IF TFAsseInFinestra(Posizione_Attuale:= Modules^.AX_X.Ax^.AxRef^.NcToPlc.ActPos ,Posizione_Finale:= WorkArea^[In_PosRobot].X ,FinestraDiControllo := 300) THEN
+		PosRobot := In_PosRobot ;
+		RobotCentroPosX := TRUE ;	
+			IF WorkAreaState^[PosRobot].Supporto.Tipologia = CAVALLETTO THEN
+				EnPosicionCavallete := TRUE ;
+				
+			ELSE
+				EnPosicionCavallete := FALSE ;	
+			END_IF
+		
+		 	
+		EXIT;
+		ELSE
+		RobotCentroPosX := FALSE ;		
+		
+	END_IF
+END_FOR 
+
+PX_GripPresenceFiltrata := Modules^.Pinza.StatoPinza.ElementoPrelevato;
+
+IF PX_GripPresenceFiltrata THEN
+	VentanaPosCabeza := max(Mission^.XDim,3000 ) ;
+ELSE
+	VentanaPosCabeza := Dimensioni_Pinza.Lunghezza ;
+END_IF
+ posXCabeza := Modules^.AX_X.Ax^.AxRef^.NcToPlc.ActPos + VentanaPosCabeza /2 ;
+ posXCabeza1 := Modules^.AX_X.Ax^.AxRef^.NcToPlc.ActPos - VentanaPosCabeza /2 ;
+ PoxXCentroMastil := Modules^.AX_X.Ax^.AxRef^.NcToPlc.ActPos  ;
+ 
+ Parte_AdeCabeza := TFAsseInFinestra(Posizione_Attuale:= posXCabeza ,Posizione_Finale:= WorkArea^[NuPos].X ,
+								FinestraDiControllo :=  WorkAreaState^[NuPos].Supporto.XDim   );
+ Parte_AtrasCabaza := TFAsseInFinestra(Posizione_Attuale:= posXCabeza1 ,Posizione_Finale:= WorkArea^[NuPos].X ,
+								FinestraDiControllo :=  WorkAreaState^[NuPos].Supporto.XDim  );
+ CentroMastilCabeza := TFAsseInFinestra(Posizione_Attuale:= PoxXCentroMastil  ,Posizione_Finale:= WorkArea^[NuPos].X ,
+								FinestraDiControllo :=  WorkAreaState^[NuPos].Supporto.XDim  );								
+FOR In_PosRobot := 1 TO MAXAREAPRESENT DO
+	
+	
+	IF TFAsseInFinestra(Posizione_Attuale:= posXCabeza ,Posizione_Finale:= WorkArea^[In_PosRobot].X ,
+								FinestraDiControllo :=  WorkAreaState^[In_PosRobot].Supporto.XDim   ) OR 
+	TFAsseInFinestra(Posizione_Attuale:= posXCabeza1 ,Posizione_Finale:= WorkArea^[In_PosRobot].X ,
+								FinestraDiControllo :=  WorkAreaState^[In_PosRobot].Supporto.XDim  ) OR
+	TFAsseInFinestra(Posizione_Attuale:= PoxXCentroMastil ,Posizione_Finale:= WorkArea^[In_PosRobot].X ,
+								FinestraDiControllo :=  WorkAreaState^[In_PosRobot].Supporto.XDim  ) THEN
+								
+					
+		PosCabeza := In_PosRobot ;
+		CabezaCentroPosX := TRUE ;	
+			IF WorkAreaState^[PosCabeza].Supporto.Tipologia = CAVALLETTO THEN
+				CabezaWorkAreaCavallete := TRUE ;
+				
+			ELSE
+				CabezaWorkAreaCavallete := FALSE ;	
+			END_IF
+		    
+			IF TFAsseInFinestra(Posizione_Attuale:= posXCabeza  ,Posizione_Finale:= WorkArea^[In_PosRobot +1].X ,
+							FinestraDiControllo := WorkAreaState^[In_PosRobot +1].Supporto.XDim   ) OR 
+				TFAsseInFinestra(Posizione_Attuale:= posXCabeza1  ,Posizione_Finale:= WorkArea^[In_PosRobot +1].X ,
+							FinestraDiControllo := WorkAreaState^[In_PosRobot + 1].Supporto.XDim   ) OR 
+				TFAsseInFinestra(Posizione_Attuale:= PoxXCentroMastil  ,Posizione_Finale:= WorkArea^[In_PosRobot +1].X ,
+							FinestraDiControllo := WorkAreaState^[In_PosRobot + 1].Supporto.XDim   ) THEN
+				PosCabeza2 := In_PosRobot + 1 ;		
+				CabezaCentroPosX1 := TRUE ;
+				IF WorkAreaState^[PosCabeza2].Supporto.Tipologia = CAVALLETTO THEN
+					CabezaWorkAreaCavallete1 := TRUE ;
+				
+				ELSE
+					CabezaWorkAreaCavallete1 := FALSE ;	
+				END_IF
+			ELSE 
+				PosCabeza2 := 0 ;		
+				CabezaCentroPosX1 := FALSE ;	
+				
+			END_IF 	
+		EXIT;
+		ELSE
+		CabezaCentroPosX := FALSE ;		
+		
+	END_IF
+END_FOR 
+
+IF EnPosicionCavallete OR CabezaWorkAreaCavallete OR CabezaWorkAreaCavallete1 THEN
+	RobotWorkAreaCavallete := TRUE ;
+	
+ELSE
+	RobotWorkAreaCavallete := FALSE ;
+END_IF
+
+
+//IF PosRobot < Mission^.PPick THEN 
+IF PosCabeza < Mission^.PPick THEN 
+	FOR CaballeteEntrayectoria := PosCabeza TO Mission^.PPick  DO
+		IF PosCavalleteEnRobot[CaballeteEntrayectoria] = CAVALLETTO THEN 
+			PosicionPasillo_GradosCoger := TRUE ;
+			EXIT ;
+		ELSE
+			PosicionPasillo_GradosCoger := FALSE ;	
+		END_IF
+	END_FOR
+//ELSIF PosRobot > Mission^.PPick THEN 
+ELSIF PosCabeza > Mission^.PPick THEN 
+	FOR CaballeteEntrayectoria := PosCabeza TO Mission^.PPick BY -1 DO
+		IF PosCavalleteEnRobot[CaballeteEntrayectoria] = CAVALLETTO THEN 
+			PosicionPasillo_GradosCoger := TRUE ;
+			EXIT ;
+		ELSE
+			PosicionPasillo_GradosCoger := FALSE ;	
+		END_IF
+	END_FOR
+//ELSIF PosRobot = Mission^.PPick THEN 	
+ELSIF PosCabeza = Mission^.PPick THEN 	
+	IF PosCavalleteEnRobot[Mission^.PPick] = CAVALLETTO THEN 
+			PosicionPasillo_GradosCoger := TRUE ;
+			
+		ELSE
+			PosicionPasillo_GradosCoger := FALSE ;	
+		END_IF			
+END_IF
+
+IF PosRobot < Mission^.PPlace THEN 
+	FOR CaballeteEntrayectoria := PosRobot TO Mission^.PPlace  DO
+		IF PosCavalleteEnRobot[CaballeteEntrayectoria] = CAVALLETTO THEN 
+			PosicionPasillo_EnGradosDejar := TRUE ;
+			EXIT ;
+		ELSE
+			PosicionPasillo_EnGradosDejar := FALSE ;	
+		END_IF
+	END_FOR
+ELSIF PosRobot > Mission^.PPlace THEN 
+	FOR CaballeteEntrayectoria := PosRobot TO Mission^.PPlace BY -1 DO
+		IF PosCavalleteEnRobot[CaballeteEntrayectoria] = CAVALLETTO THEN 
+			PosicionPasillo_EnGradosDejar := TRUE ;
+			EXIT ;
+		ELSE
+			PosicionPasillo_EnGradosDejar := FALSE ;	
+		END_IF
+	END_FOR
+ELSIF PosRobot = Mission^.PPlace THEN 
+	IF PosCavalleteEnRobot[Mission^.PPlace] = CAVALLETTO THEN 
+			PosicionPasillo_EnGradosDejar := TRUE ;
+			
+		ELSE
+			PosicionPasillo_EnGradosDejar := FALSE ;	
+		END_IF		
+END_IF	
+
+
+
+IF RobotCentroPosX THEN 
+	EjexEnPosicion  := WorkArea^[PosRobot].X ;
+	ELSE
+	EjexEnPosicion := 0;	
+	
+END_IF
+
+
+IF 	 Mission^.JPlace <85 THEN 
+	PosicionJPplace := 0 ;
+ELSIF Mission^.JPlace >95 THEN
+	 PosicionJPplace := 180 ;
+ELSE
+	PosicionJPplace := 90 ;
+END_IF
+IF 	 Mission^.JPick <85 THEN 
+	PosicionJPpick := 0 ;
+ELSIF Mission^.JPick >95 THEN
+	 PosicionJPpick := 180 ;
+ELSE
+	PosicionJPpick := 90 ;
+END_IF
+
+
+IF 	 Modules^.AX_J.Ax^.AxRef^.NcToPlc.ActPos <85 THEN 
+		PosicionJActual := 0 ;
+	ELSIF Modules^.AX_J.Ax^.AxRef^.NcToPlc.ActPos >95 THEN
+		PosicionJActual := 180 ;
+	ELSE
+		PosicionJActual := 90 ;
+END_IF
+
+IF PosicionJPplace <> PosicionJPpick  OR PosicionJActual <> PosicionJPpick THEN 
+	AngulosDiferentes := TRUE ;
+	ELSE 
+	AngulosDiferentes := FALSE ;	
+END_IF
+
+PosAcEjeY.PosActual_0Grados :=  TFAsseInFinestra(Posizione_Attuale := Modules^.AX_Y.Ax^.Status.ActPosition,
+					 Posizione_Finale := Programma_Y[Y_PosPasillo0grados].Quota_Destinazione ,FinestraDiControllo := 30.0 ) ;
+ 
+PosAcEjeY.PosActual_180Grados := TFAsseInFinestra(Posizione_Attuale := Modules^.AX_Y.Ax^.Status.ActPosition,
+ 						Posizione_Finale := Programma_Y[Y_PosPasillo180grados].Quota_Destinazione ,FinestraDiControllo := 30.0 ) ;
+ 
+ PosAcEjeY.PosActualFueraIngombroCAL := TFAsseInFinestra(Posizione_Attuale := Modules^.AX_Y.Ax^.AxRef^.NcToPlc.ActPos ,
+ Posizione_Finale := Programma_Y[Y_PosFuoriIngombroVuotoLastra].Quota_Destinazione ,FinestraDiControllo := 30.0 );]]></ST>
     </Implementation>
     <LineIds Name="PrgEstadoPosicionRobot">
       <LineId Id="6" Count="7" />
       <LineId Id="5" Count="0" />
       <LineId Id="15" Count="45" />
       <LineId Id="14" Count="0" />
+      <LineId Id="68" Count="104" />
+      <LineId Id="355" Count="1" />
+      <LineId Id="173" Count="173" />
+      <LineId Id="67" Count="0" />
     </LineIds>
   </POU>
 </TcPlcObject>

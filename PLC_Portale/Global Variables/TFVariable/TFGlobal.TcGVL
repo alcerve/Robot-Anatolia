@@ -392,57 +392,7 @@ VAR_GLOBAL PERSISTENT
 	OffSetZRecogidaEnAngulo0							: REAL ;
 	OffSetZRecogidaEnAngulo180							: REAL ;
 	
-	PikingConCavallete									: BOOL ;
-	AngulosDiferentes									: BOOL ;
-	ReMovEjeX											: REAL ;
-	ReMovEjeXCicloDeposito								: REAL ;
-	AreaPikingConCavallete								: BOOL ;
-	MultiplesCavalletesReceta							: BOOL ;
-	NuEstacionesPiking									: UINT ;
-	NuEstacionPiking									: UINT ;
-	NuEstacionesConCavallete							: UINT ;
-	PosCavalleteOrdenPikin								: ARRAY [1..MAXAREA] OF e_Tipo_Pallet ;
-	PosCavalleteEnRobot									: ARRAY [1..MAXAREA] OF e_Tipo_Pallet ;
 	
-	CoordenadaPasillo0_Y								: LREAL ;
-	CoordenadaPasillo180_Y								: LREAL ;
-	
-	CoordenadaPasillo0_PosRobot_Y						: LREAL ;
-	CoordenadaPasillo180_PosRobot_Y						: LREAL ;
-	
-	CoordenadaPasillo_Ppick0_Y							: LREAL ;
-	CoordenadaPasillo0_Pplace_Y							: LREAL ;
-	
-	CoordenadaPasillo180_Ppick0_Y						: LREAL ;
-	CoordenadaPasillo180_Pplace_Y						: LREAL ;
-	
-	CoordenadaPosGiroPieza_X							: LREAL ;
-	
-	CoordenadaFueraIngombroSinPiezaPlataforma_Z			: LREAL ;
-	CoordenadaFueraIngombroConPiezaPlataforma_Z			: LREAL ;	
-
-	pruevaPlano											: BOOL;
-	
-	NuPosGuiroPiking									: UINT ;
-	PIezaAgarrada										: BOOL ;
-	WaCavalleteEnPiking									: INT;
-	PosFinOrdenPikingCaballete							: UINT ;
-	EjeYPosFueraIngombroCargado                         : BOOL;
-	CuotaOffSetZRecogidaBundel							: LREAL ;
-	CuotaOffSetZRecogidaCaballete						: LREAL ;
-	GestionDescargaCaballete							: ARRAY [1..12] OF  Es_LadosCaballete ;
-	GestionCargaCaballete								: Es_LadosCaballete;
-	
-	HabilitacionFormacionNueva							: BOOL;
-	
-	FormacionesCalculadas								: BOOL;
-	FormacionPikingCalculada							: BOOL ;
-	HabilitapikingPruevas								: BOOL;
-	HabilitacionPetEntradaNueva							: BOOL ;
-	Array_PeticionIngreso								: ARRAY [1..2] OF Es_PeticionIngreseo ;
-	PosAcEjeY											: Es_PosEjey ;
-	DeshabilitoTasteggioPreVertical: BOOL;
-	OffsetTasteggio: LREAL;
 	
 	
 END_VAR
