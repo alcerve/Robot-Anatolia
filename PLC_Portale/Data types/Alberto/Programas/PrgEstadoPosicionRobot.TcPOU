@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
+  <POU Name="PrgEstadoPosicionRobot" Id="{4f344917-56e8-410e-854b-99e7debbc1ab}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM PrgEstadoPosicionRobot
+VAR
+	CavalletesEstacionesRobot: INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[PosRobot := 0 ;
+PosCabeza := 0 ;
+PosCabeza2 := 0 ;
+EnPosicionCavallete := FALSE;
+
+RobotWorkAreaCavallete := FALSE ;
+CabezaWorkAreaCavallete1  := FALSE ;
+CabezaWorkAreaCavallete  := FALSE ;
+NuEstacionesConCavallete := 0;	
+
+//Compruevo Cuantas Estaciones son caballetes
+
+FOR CavalletesEstacionesRobot := 1 TO MAXAREAPRESENT DO 
+	IF	HMI_WorkAreaDataPicking[CavalletesEstacionesRobot].Typology = CAVALLETTO THEN 
+		PosCavalleteEnRobot[CavalletesEstacionesRobot] := e_Tipo_Pallet.CAVALLETTO ;
+		CoordenadaPasillo0_PosRobot_Y 		:= WorkArea^[CavalletesEstacionesRobot].Y + OFFSET_POSTAZIONE_LEGNO   
+														-	Dimensioni_Pinza.Spessore - INGOMBRO_RISCONTRO_FRAME  ;		
+		CoordenadaPasillo180_PosRobot_Y 	:= MAX (CoordenadaPasillo180_PosRobot_Y 
+													, WorkArea^[CavalletesEstacionesRobot].Y + OFFSET_POSTAZIONE_LEGNO  
+																	+ Dimensioni_Pinza.Spessore + INGOMBRO_RISCONTRO_FRAME 
+																			+ RequestPickingListFromHMIWorkArea[CavalletesEstacionesRobot].SupportVertCav.YDim) ;	
+		CoordenadaPasillo0_Y :=  MAX(  CoordenadaPasillo_Ppick0_Y ,CoordenadaPasillo0_Pplace_Y , CoordenadaPasillo0_PosRobot_Y ) ;
+		CoordenadaPasillo180_Y :=  MAX(  CoordenadaPasillo180_Pplace_Y ,CoordenadaPasillo180_Ppick0_Y ,CoordenadaPasillo180_PosRobot_Y) ;
+		
+		CoordenadaFueraIngombroSinPiezaPlataforma_Z := WorkArea^[1].Z + Dimensioni_Pinza.Spessore + WorkFootprint^[6].Z + Dimensioni_Pinza.Larghezza /2;
+		CoordenadaFueraIngombroConPiezaPlataforma_Z := WorkArea^[1].Z + Dimensioni_Pinza.Spessore + WorkFootprint^[6].Z + MAX( Dimensioni_Pinza.Larghezza /2 ,Mission^.YDim/2) ;
+		NuEstacionesConCavallete := NuEstacionesConCavallete + 1 ;
+		ELSE 
+		
+		
+		
+		PosCavalleteEnRobot[CavalletesEstacionesRobot] :=  HMI_WorkAreaDataPicking[CavalletesEstacionesRobot].Typology  ;		 
+	
+	END_IF	 
+		 
+END_FOR
+
+// Comprobacion de la zona del robot que esta trabajando
+FOR Ja := 1 TO 3 DO
+	ZonaTraRobot := E_ZonaTrabajoRobot.Sin_Trabajo_Asignado ;
+	IF ActualPickingListFromHMI[Ja].State <> 0 THEN
+		CASE ja OF
+			1: // trabajo en todo el paletizador
+				ZonaTraRobot := E_ZonaTrabajoRobot.Trabajo_en_todo_el_paletizador ;
+				EXIT ;
+			2: // trabajo en las posiciones 1 al 4
+				ZonaTraRobot :=  E_ZonaTrabajoRobot.Trabajo_PrimeraMitad ;
+				EXIT ;
+			3: // trabajo en las posiciones 5 al 8
+				ZonaTraRobot := E_ZonaTrabajoRobot.Trabajo_SegundaMitad ;
+				EXIT ;
+		END_CASE
+	END_IF
+	
+	
+END_FOR]]></ST>
+    </Implementation>
+    <LineIds Name="PrgEstadoPosicionRobot">
+      <LineId Id="6" Count="7" />
+      <LineId Id="5" Count="0" />
+      <LineId Id="15" Count="45" />
+      <LineId Id="14" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

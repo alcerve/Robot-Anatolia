@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
+  <DUT Name="E_Bit_DobleCanal" Id="{eab1a07a-2121-4d0a-8f84-d0e71a407d02}">
+    <Declaration><![CDATA[TYPE E_Bit_DobleCanal :
+STRUCT
+	Canal_bit0			:BIT ;
+	Canal_bit1			:BIT ;
+	Canal_bit2			:BIT ;
+	Canal_bit3			:BIT ;
+	Canal_bit4			:BIT ;
+	Canal_bit5			:BIT ;
+	Canal_bit6			:BIT ;
+	Canal_bit7			:BIT ;
+	Canal_bit8			:BIT ;
+	Canal_bit9			:BIT ;
+	Canal_bit10			:BIT ;
+	Canal_bit11			:BIT ;
+	Canal_bit12			:BIT ;
+	Canal_bit13			:BIT ;
+	Canal_bit14			:BIT ;
+	Canal_bit15			:BIT ;
+	// Segundo Canal
+	Canal_bit16			:BIT ;
+	Canal_bit17			:BIT ;
+	Canal_bit18			:BIT ;
+	Canal_bit19			:BIT ;
+	Canal_bit20			:BIT ;
+	Canal_bit21			:BIT ;
+	Canal_bit22			:BIT ;
+	Canal_bit23			:BIT ;
+	Canal_bit24			:BIT ;
+	Canal_bit25			:BIT ;
+	Canal_bit26			:BIT ;
+	Canal_bit27			:BIT ;
+	Canal_bit28			:BIT ;
+	Canal_bit29			:BIT ;
+	Canal_bit30			:BIT ;
+	Canal_bit31			:BIT ;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -2,32 +2,106 @@
 <TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
   <GVL Name="G_Alberto" Id="{b10c75a1-f475-4cfb-8083-5d5016c7e27c}">
     <Declaration><![CDATA[VAR_GLOBAL
-	preLasP33: BOOL;
-	proibirpaso: BOOL;
-	fbGetCurTaskIdxAl  				: GETCURTASKINDEX;
 	
-	BloHorizontal: BOOL;
-	C_Ciclos: INT;
+	CoordenadaZInicial						: REAL;
+
+	In_PosRobot								: UINT;
+	PosRobot								: UINT;
+	PosRobotX								: UINT;
+	QuotaCentroPostazioneIni				: LREAL;
+	QuotaCentroPostazionePiking				: LREAL;
+	PosicionJActual							: LREAL;
+	
+	EnPosicionCavallete						: BOOL ;
+	RobotWorkAreaCavallete 					: BOOL ;
+	
+	RobotCentroPosX							: BOOL ;
+	CotaCentroPosRobot						:LREAL ;
+	
+	PosicionJPplace							: LREAL;
+	PosicionJPpick							: LREAL;
+	EjeYPosFueraIngombro					: BOOL;
+	EjeYPos0Ingombro						: BOOL;
+	EjeYPos180Ingombro						: BOOL;
+	EjeyPosLentaCoger						: BOOL ;
+	Z_PuntoPrelievo180Bundle				: LREAL;
+	
+//##Depuracion Alberto
+	NuIngombroYCalculado180G_Depuracion		: UINT ;
+	NuIngombroYCalculado0G_Depuracion		: UINT ;
+	NuIngombroYCalculado90G_Depuracion		: UINT ;
+	
+	Ok_sensores_Tastator					: BOOL;
+	Nu_Sensores_Leyendo						: BYTE;
+	// Habilitacion Giro coger con fc
+	Habilito_Pos_j_Fc						: BOOL;
+	EjexEnPosicion							: LREAL;
+	Ok_sensores_Tastator_Fb					: BOOL;
+	HabilitaEsPiezasAlInicio				: BOOL;
+	
+	PosicionPasillo_GradosCoger				: BOOL;
+	PosicionPasillo_EnGradosDejar			: BOOL;
+	
+	CaballeteEntrayectoria					: UINT;
+	DebugDepLastra_25_						: UINT;
+	
+	PiezaCogida								: BOOL;
+	Ja										: UINT;
+	ZonaTraRobot							:E_ZonaTrabajoRobot ;
+	CalFueraIngombroCal						:INT;
+	
+	CicloTrabajoDejarPieza 					: Stato_Ciclo_Lavoro ;
+	CicloTrabajoAgarrarPiezaOrizontal 		: Stato_Ciclo_Lavoro ;
+	CicloTrabajoAgarrarPiezaVertical	 	: Stato_Ciclo_Lavoro ;
+	
+	ErrorPinza								: INT;
+	
+	ErrorWorkflo							: INT;
+	
+	PosCabeza								: UINT;
+	PosCabeza2								: UINT;
+	
+	CabezaWorkAreaCavallete					: BOOL;
+	CabezaWorkAreaCavallete1				: BOOL;
+	
+	CabezaCentroPosX						: BOOL;
+	CabezaCentroPosX1						: BOOL;
+	posXCabeza								: LREAL;
+	posXCabeza1								: LREAL;
+	CavalleteEnPasillo						: BOOL;
+	CavalletePosEspera						: BOOL;
+	PosRepos								: INT;
+	ErrorPinzaDebug							: INT;
+	QuotadestinoSintasteggio				: LREAL;
+	QuotadestinoContasteggio				: LREAL;
+	EjeY_CotaPrograma						: BOOL;
+
+	preLasP33								: BOOL;
+	proibirpaso								: BOOL;
+	fbGetCurTaskIdxAl  						: GETCURTASKINDEX;
+	
+	BloHorizontal							: BOOL;
+	C_Ciclos								: INT;
 	
 	
-	tiposop : UINT ;
-	i_pos: UINT;
-	SoportePosInicio: E_TIPO_PALLET;
-	Parte_AdeCabeza: BOOL;
-	Parte_AtrasCabaza: BOOL;
-	NuPos: UINT  := 1 ;
-	CentroMastilCabeza: BOOL;
-	PoxXCentroMastil: LREAL;
-	InterpolarMovimiento: BOOL;
+	tiposop 								: UINT ;
+	i_pos									: UINT;
+	SoportePosInicio						: E_TIPO_PALLET;
+	Parte_AdeCabeza							: BOOL;
+	Parte_AtrasCabaza						: BOOL;
+	NuPos: UINT  							:= 1 ;
+	CentroMastilCabeza						: BOOL;
+	PoxXCentroMastil						: LREAL;
+	InterpolarMovimiento					: BOOL;
 END_VAR
 VAR_GLOBAL PERSISTENT
-	ControlPreLastatra 				: Es_ControlCicloPreLastra ;
-	ControlDepLastatra 				: Es_ControlCicloPreLastra ;
-	ProgramasEnEjecucionPreLastra 		: E_UlProgramaEjes ;
-	ProgramasEnEjecucionPreLastra_En 	: E_UlProgrmaEjes_En ;
-	ProgramasEnEjecucionDepLastra 		: E_UlProgramaEjes ;
-	direcPas25						: BOOL;
-	HabiPreVerticalPos				: ARRAY [0..1000] OF BOOL ;
+	ControlPreLastatra 						: Es_ControlCicloPreLastra ;
+	ControlDepLastatra 						: Es_ControlCicloPreLastra ;
+	ProgramasEnEjecucionPreLastra 			: E_UlProgramaEjes ;
+	ProgramasEnEjecucionPreLastra_En 		: E_UlProgrmaEjes_En ;
+	ProgramasEnEjecucionDepLastra 			: E_UlProgramaEjes ;
+	direcPas25								: BOOL;
+	HabiPreVerticalPos						: ARRAY [0..1000] OF BOOL ;
 END_VAR
 
 ]]></Declaration>

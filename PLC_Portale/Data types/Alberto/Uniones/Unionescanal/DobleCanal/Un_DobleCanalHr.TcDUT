@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
+  <DUT Name="Un_DobleCanalHr" Id="{a5567101-1f40-4e9d-b1e7-5e82fa0ece9a}">
+    <Declaration><![CDATA[TYPE Un_DobleCanalHr :
+UNION
+	Canal_Hr_Dint 		:DINT ;
+	Canal_Hr_Duint		:UDINT;
+	Canal_Hr_DWord		:DWORD ;
+	Canal_Bit 			:E_Bit_DobleCanal;
+	
+END_UNION
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

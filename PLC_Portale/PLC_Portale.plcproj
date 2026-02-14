@@ -27,6 +27,11 @@
     <Folder Include="Data types\Alberto\BloqueFunciones" />
     <Folder Include="Data types\Alberto\Enumeraciones" />
     <Folder Include="Data types\Alberto\Funciones\FuncionesFormaciones" />
+    <Folder Include="Data types\Alberto\Programas" />
+    <Folder Include="Data types\Alberto\Uniones" />
+    <Folder Include="Data types\Alberto\Uniones\Unionescanal" />
+    <Folder Include="Data types\Alberto\Uniones\Unionescanal\DobleCanal" />
+    <Folder Include="Data types\Alberto\Uniones\Unionescanal\UnCanal" />
     <Folder Include="Data types\DatiVari" />
     <Folder Include="Data types\DatiVari\EAP" />
     <Folder Include="Data types\DatiVari\Workorder" />
@@ -110,10 +115,10 @@
     <Compile Include="Data types\Alberto\BloqueFunciones\CalculoFormaciones\Fb_CalculoTodo180CoordenadasFinales.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\Alberto\BloqueFunciones\CalculoFormaciones\Fb_Fb_CalculoTodo0CoordenadasFinales.TcPOU">
+    <Compile Include="Data types\Alberto\BloqueFunciones\CalculoFormaciones\Fb_EstadoPosiRobot.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\Alberto\BloqueFunciones\Fb_EstadoPosiRobot.TcPOU">
+    <Compile Include="Data types\Alberto\BloqueFunciones\CalculoFormaciones\Fb_Fb_CalculoTodo0CoordenadasFinales.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Data types\Alberto\BloqueFunciones\Fb_SensoresTasteggio.TcPOU">
@@ -182,9 +187,6 @@
     <Compile Include="Data types\Alberto\Estructuras\ProgramaEjecucion.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Data types\Alberto\E_PosicionPreLastar.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Data types\Alberto\Funciones\FuncionesFormaciones\Fun_CalculoCoordenadasFinalesFormacion.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -204,6 +206,21 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Data types\Alberto\Funciones\Fun_SensoresTasteggio.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Data types\Alberto\Programas\PrgEstadoPosicionRobot.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Data types\Alberto\Uniones\Unionescanal\DobleCanal\E_Bit_DobleCanal.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Data types\Alberto\Uniones\Unionescanal\DobleCanal\Un_DobleCanalHr.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Data types\Alberto\Uniones\Unionescanal\UnCanal\E_Bit_canal.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Data types\Alberto\Uniones\Unionescanal\UnCanal\Un_canalHr.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Data types\DatiVari\EAP\ST_EAPAxeState.TcDUT">

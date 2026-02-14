@@ -1,17 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
-  <POU Name="Fb_EstadoPosiRobot" Id="{022c9f6c-2f58-43bc-9b04-cdce1264a23e}" SpecialFunc="None">
-    <Declaration><![CDATA[PROGRAM Fb_EstadoPosiRobot
-
+  <POU Name="Fb_EstadoPosiRobot" Id="{5d79a6c8-8a54-476e-9f54-57967b5daded}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK Fb_EstadoPosiRobot
 VAR_INPUT
-	
 END_VAR
-VAR_IN_OUT
-	
-END_VAR
-
-VAR_IN_OUT
-	
+VAR_OUTPUT
 END_VAR
 VAR
 END_VAR
@@ -20,7 +13,7 @@ END_VAR
       <ST><![CDATA[]]></ST>
     </Implementation>
     <LineIds Name="Fb_EstadoPosiRobot">
-      <LineId Id="5" Count="0" />
+      <LineId Id="9" Count="0" />
     </LineIds>
   </POU>
 </TcPlcObject>
