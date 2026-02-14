@@ -417,24 +417,24 @@ IF NOT InterrompiCiclo THEN
 				END_IF
 				
 			// Ciclo de trabajo prelievo que viene de vertical 
-			126:	
-				IF  Programma_Y[ProgramasEnEjecucion.ProEnEjecucionY].Stato = INTERROTTO  OR 
-						Programma_J[ProgramasEnEjecucion.ProEnEjecucionJ].Stato = INTERROTTO  OR 
-						Programma_Z[ProgramasEnEjecucion.ProEnEjecucionZ].Stato = INTERROTTO   OR 
-						Programma_X[ProgramasEnEjecucion.ProEnEjecucionX].Stato = INTERROTTO THEN  
+			126..127:	
+				IF  Programma_Y[ProgramasEnEjecucionPreLastra.ProEnEjecucionY].Stato = INTERROTTO  OR 
+						Programma_J[ProgramasEnEjecucionPreLastra.ProEnEjecucionJ].Stato = INTERROTTO  OR 
+						Programma_Z[ProgramasEnEjecucionPreLastra.ProEnEjecucionZ].Stato = INTERROTTO   OR 
+						Programma_X[ProgramasEnEjecucionPreLastra.ProEnEjecucionX].Stato = INTERROTTO THEN  
 						Ciclo^.Passo := 126;
 					ELSE
-						IF Programma_Y[ProgramasEnEjecucion.ProEnEjecucionY].Stato = TERMINATO  AND 
-							Programma_J[ProgramasEnEjecucion.ProEnEjecucionJ].Stato = TERMINATO  AND 
-							Programma_Z[ProgramasEnEjecucion.ProEnEjecucionZ].Stato = TERMINATO AND 
-							Programma_X[ProgramasEnEjecucion.ProEnEjecucionX].Stato = TERMINATO THEN  
+						IF Programma_Y[ProgramasEnEjecucionPreLastra.ProEnEjecucionY].Stato = TERMINATO  AND 
+							Programma_J[ProgramasEnEjecucionPreLastra.ProEnEjecucionJ].Stato = TERMINATO  AND 
+							Programma_Z[ProgramasEnEjecucionPreLastra.ProEnEjecucionZ].Stato = TERMINATO AND 
+							Programma_X[ProgramasEnEjecucionPreLastra.ProEnEjecucionX].Stato = TERMINATO THEN  
 							
 							STEPDone := TRUE ;
 							IF StepInto THEN
 								Programma_Z[Z_PosStartLentaPrelievoLastra].Stato 			:= DA_ESEGUIRE;
 								Programma_Z[Z_PosStartLentaPrelievoLastra].InterpolaAsse 	:= NO_INTERPOLAZIONE_ASSE;
 								ProgrammaToModule_Z 										:= Programma_Z[Z_PosStartLentaPrelievoLastra];
-								ProgramasEnEjecucion.ProEnEjecucionZ := Z_PosStartLentaPrelievoLastra ;
+								ProgramasEnEjecucionPreLastra.ProEnEjecucionZ := Z_PosStartLentaPrelievoLastra ;
 								
 								//Modificacion  control pasos 
 								ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
@@ -808,7 +808,8 @@ IF NOT InterrompiCiclo THEN
 						Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato 			:= DA_ESEGUIRE;
 						Programma_Z[Z_PosFuoriIngombroVuotoLastra].InterpolaAsse 	:= NO_INTERPOLAZIONE_ASSE;
 						ProgrammaToModule_Z 										:= Programma_Z[Z_PosFuoriIngombroVuotoLastra];
-						ProgramasEnEjecucion.ProEnEjecucionZ := Z_PosFuoriIngombroVuotoLastra ;
+						ProgramasEnEjecucionPreLastra.ProEnEjecucionZ 				:= Z_PosFuoriIngombroVuotoLastra ;
+						
 							//Modificacion  control pasos 
 							ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
 							ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
@@ -844,13 +845,13 @@ IF NOT InterrompiCiclo THEN
 							//Programma_Y[Y_PosFuoriIngombroVuotoLastra].InterpolaAsse 		:= INTERPOLAZIONE_ASSE;
 							Programma_Y[Y_PosFuoriIngombroVuotoLastra].InterpolaAsse 		:= No_INTERPOLAZIONE_ASSE;
 							ProgrammaToModule_Y 									:= Programma_Y[Y_PosFuoriIngombroVuotoLastra];
-							ProgramasEnEjecucion.ProEnEjecucionY      				:= Y_PosFuoriIngombroVuotoLastra ;
+							ProgramasEnEjecucionPreLastra.ProEnEjecucionY      				:= Y_PosFuoriIngombroVuotoLastra ;
 							
 							Programma_J[J_PosFuoriIngombroPosAttuale].Stato 		:= DA_ESEGUIRE;
 							//Programma_J[J_PosFuoriIngombroPosAttuale].InterpolaAsse := INTERPOLAZIONE_ASSE;
 							Programma_J[J_PosFuoriIngombroPosAttuale].InterpolaAsse := No_INTERPOLAZIONE_ASSE;
 							ProgrammaToModule_J 									:= Programma_J[J_PosFuoriIngombroPosAttuale];
-							ProgramasEnEjecucion.ProEnEjecucionJ					:= J_PosFuoriIngombroPosAttuale;
+							ProgramasEnEjecucionPreLastra.ProEnEjecucionJ					:= J_PosFuoriIngombroPosAttuale;
 	
 							StartInterpolazioneAssi^ 								:= TRUE;
 							//Modificacion  control pasos 
@@ -930,11 +931,11 @@ IF NOT InterrompiCiclo THEN
 
 			(*Sistema Nuevo*)
 			(* Case 25 - Vado a quota di CORRIDOIO PER ROTAZIONE con Y *)
-			25:	IF Programma_Z[Z_PosFuoriIngombroVuotoLastra].Stato = INTERROTTO THEN
+			25:	IF Programma_Z[ProgramasEnEjecucionPreLastra.ProEnEjecucionZ ].Stato = INTERROTTO THEN
 					Ciclo^.Passo := 25;										
 				ELSE
 				STEPDone := TRUE ;
-					IF StepInto AND STEPDone THEN
+					IF StepInto AND STEPDone  AND Programma_Z[ProgramasEnEjecucionPreLastra.ProEnEjecucionZ ].Stato = TERMINATO  THEN
 						FOR i_pos := 1 TO 3 DO 
 							CASE i_pos OF
 								1: 
@@ -956,7 +957,8 @@ IF NOT InterrompiCiclo THEN
 										EXIT ;
 									ELSIF PosCabeza <> 0 AND  WorkAreaState[PosCabeza].Supporto.Tipologia = CAVALLETTO THEN 
 										SoportePosInicio := CAVALLETTO ;
-										ELSIF PosCabeza <> 0 THEN 
+										EXIT ;
+									ELSIF PosCabeza <> 0 THEN 
 										SoportePosInicio := TELAIO_PIANO ;
 										EXIT ;
 									END_IF
@@ -989,7 +991,7 @@ IF NOT InterrompiCiclo THEN
 												 EXIT ;
 											
 	 										 ELSIF PosicionJPpick = 0 THEN 
-												  Tipo_MovimientoPaso25 := E_PosicionPreLastar.SinAsignar ;
+												  Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionPasilloForzado0Grados ;
 												 EXIT ;
 												
 											 END_IF
@@ -1008,12 +1010,13 @@ IF NOT InterrompiCiclo THEN
 											 END_IF
 										  	
 										  180:
-										  		IF PosicionJPplace <> PosicionJPpick THEN
+										  		IF PosicionJPplace <> PosicionJPpick AND  PosRobot <> Mission^.PPick THEN
 													// Si los angulos son diferentes lo mando a posicion girar j	
-												 Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionRobotGiroPieza ;
+												 Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionPasilloForzado180Grados ;
 												 EXIT ;
-													
-														
+												ELSIF    PosRobot = Mission^.PPick                       THEN	
+												Tipo_MovimientoPaso25 := E_PosicionPreLastar.Pasillo0gradosAngulo180 ;
+												EXIT;	
 												ELSIF PosicionJPplace = PosicionJPpick THEN 	
 												// Si los angulos son iguales lo mando al pasillo de destino
 												 Tipo_MovimientoPaso25 := E_PosicionPreLastar.posicionPasillocalculado ;
@@ -1028,14 +1031,14 @@ IF NOT InterrompiCiclo THEN
 										tiposop := WorkAreaState[PosRobot].Supporto.Tipologia ;
 									  CASE     LREAL_TO_UINT( PosicionJSalida) OF	
 										  0: IF PosicionJPpick = 90  THEN 
-												 Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionRobotGiroPieza ;
+												 Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionPasilloForzado0Grados ;
 												 EXIT ;
 											 ELSIF PosicionJPpick = 180 THEN 
 												 Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionRobotGiroPieza ;
 												 EXIT ;
 											
 											 ELSIF PosicionJPpick = 0 THEN 
-												Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionRobotGiroPieza ;
+												Tipo_MovimientoPaso25 := E_PosicionPreLastar.posicionPasillocalculado;
 												EXIT ;
 											 END_IF
 										  	
@@ -1053,20 +1056,53 @@ IF NOT InterrompiCiclo THEN
 											 END_IF
 										  	
 										  180:
-										  		IF PosicionJPplace <> PosicionJPpick THEN
-												 Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionRobotGiroPieza ;
+										  		IF PosicionJPplace <> PosicionJPpick AND  PosicionJPpick = 90 THEN
+												 Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionPasilloForzado180Grados;
 												 EXIT ;
-													
-														
+												ELSIF posicionJPplace <> PosicionJPpick AND  PosicionJPpick <> 90THEN 		
+												Tipo_MovimientoPaso25 := E_PosicionPreLastar.SinAsignar;	
+												EXIT;	
 												ELSIF PosicionJPplace = PosicionJPpick THEN 	
-												Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionRobotGiroPieza ;
+												Tipo_MovimientoPaso25 := E_PosicionPreLastar.posicionPasillocalculado ;
 												EXIT ;
 												END_IF
 										  		
 									  END_CASE
 									END_IF
 								 	
-								3: 
+								3:  
+									IF	SoportePosInicio = TELAIO_PIANO THEN
+										CASE     LREAL_TO_UINT( PosicionJSalida) OF	
+											0: IF PosicionJPpick = 0 THEN
+												Tipo_MovimientoPaso25 := E_PosicionPreLastar.posicionPasillocalculado ;
+												EXIT ;
+												ELSIF PosicionJPpick = 180 THEN 
+												Tipo_MovimientoPaso25 := E_PosicionPreLastar.posicionPasillocalculado ;
+												EXIT ;	
+												END_IF
+												;
+											90:
+												IF PosicionJPpick = 0 THEN
+												Tipo_MovimientoPaso25 := E_PosicionPreLastar.posicionPasillocalculado ;
+												EXIT ;
+												ELSIF PosicionJPpick = 180 THEN 
+												Tipo_MovimientoPaso25 := E_PosicionPreLastar.posicionPasillocalculado ;
+												EXIT ;	
+												END_IF
+												;
+											180:
+												CASE SoportePosInicio OF
+													BUNDLE :
+													
+													CAVALLETTO :
+													
+													TELAIO_PIANO:	
+														 Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionPasilloForzado180Grados;
+												 		EXIT ;
+												END_CASE
+												;
+										END_CASE
+									END_IF
 									//IF WorkAreaState[PosRobot].Supporto.Tipologia <> CAVALLETTO THEN 
 									;
 								4: 	
@@ -1087,7 +1123,7 @@ IF NOT InterrompiCiclo THEN
 								Programma_Y[Y_PosgiroPieza].Stato 							:= DA_ESEGUIRE;
 								Programma_Y[Y_PosgiroPieza].InterpolaAsse 					:= NO_INTERPOLAZIONE_ASSE;
 								ProgrammaToModule_Y 										:= Programma_Y[Y_PosgiroPieza];
-								
+								ProgramasEnEjecucionPreLastra.ProEnEjecucionY						:= Y_PosgiroPieza ;
 									StartInterpolazioneAssi^ := FALSE;
 									STEPDone := FALSE ;
 									//Modificacion  control pasos 
@@ -1101,27 +1137,38 @@ IF NOT InterrompiCiclo THEN
 							E_PosicionPreLastar.PosicionDespuesGirarPieza :
 							;
 							E_PosicionPreLastar.posicionPasillocalculado :
-								
-									StartInterpolazioneAssi^ := FALSE;
-									STEPDone := FALSE ;										
-									//Modificacion  control pasos 
-									ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
-									ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
-									//Modificacion  control pasos 
-								IF HabiPreVerticalPos[25] THEN
-									Ciclo^.Passo := 27;
-								END_IF
-							;
+									Programma_Y[Y_PosFuoriIngombroVuotoLastra].Stato 				:= DA_ESEGUIRE;
+									//Programma_Y[Y_PosFuoriIngombroVuotoLastra].InterpolaAsse 		:= INTERPOLAZIONE_ASSE;
+									Programma_Y[Y_PosFuoriIngombroVuotoLastra].InterpolaAsse 		:= No_INTERPOLAZIONE_ASSE;
+									ProgrammaToModule_Y 									:= Programma_Y[Y_PosFuoriIngombroVuotoLastra];
+									ProgramasEnEjecucionPreLastra.ProEnEjecucionY      				:= Y_PosFuoriIngombroVuotoLastra ;
+									
+									Programma_J[J_PosFuoriIngombroPosAttuale].Stato 		:= DA_ESEGUIRE;
+									//Programma_J[J_PosFuoriIngombroPosAttuale].InterpolaAsse := INTERPOLAZIONE_ASSE;
+									Programma_J[J_PosFuoriIngombroPosAttuale].InterpolaAsse := No_INTERPOLAZIONE_ASSE;
+									ProgrammaToModule_J 									:= Programma_J[J_PosFuoriIngombroPosAttuale];
+									ProgramasEnEjecucionPreLastra.ProEnEjecucionJ					:= J_PosFuoriIngombroPosAttuale;
+										
+											StartInterpolazioneAssi^ := FALSE;
+											STEPDone := FALSE ;										
+											//Modificacion  control pasos 
+											ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
+											ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
+											//Modificacion  control pasos 
+										IF HabiPreVerticalPos[25] THEN
+											Ciclo^.Passo := 125;
+										END_IF
+									;
 							E_PosicionPreLastar.PosicionPasilloForzado0Grados :
 								Programma_Y[Y_PosPasillo0grados].Stato 			:= DA_ESEGUIRE;
 								Programma_Y[Y_PosPasillo0grados].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
 								ProgrammaToModule_Y 								:= Programma_Y[Y_PosPasillo0grados];
-								ProgramasEnEjecucion.ProEnEjecucionY := Y_PosPasillo0grados ;
+								ProgramasEnEjecucionPreLastra.ProEnEjecucionY := Y_PosPasillo0grados ;
 											
 								Programma_J[Pos0TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
 								Programma_J[Pos0TrasporteCavallete].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
 								ProgrammaToModule_J 											:= Programma_J[Pos0TrasporteCavallete];
-								ProgramasEnEjecucion.ProEnEjecucionJ := Pos0TrasporteCavallete ;
+								ProgramasEnEjecucionPreLastra.ProEnEjecucionJ := Pos0TrasporteCavallete ;
 									
 									//Modificacion  control pasos 
 									ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
@@ -1135,6 +1182,46 @@ IF NOT InterrompiCiclo THEN
 											
 							;
 							E_PosicionPreLastar.PosicionPasilloForzado180Grados :
+								Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
+								Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
+								ProgrammaToModule_Y 								:= Programma_Y[Y_PosPasillo180grados];
+								ProgramasEnEjecucionPreLastra.ProEnEjecucionY := Y_PosPasillo180grados ;
+											
+								Programma_J[Pos180TrasporteCavallete].Stato 						:= DA_ESEGUIRE;
+								Programma_J[Pos180TrasporteCavallete].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
+								ProgrammaToModule_J 											:= Programma_J[Pos180TrasporteCavallete];
+								ProgramasEnEjecucionPreLastra.ProEnEjecucionJ := Pos180TrasporteCavallete ;
+									
+									//Modificacion  control pasos 
+									ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
+									ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
+									//Modificacion  control pasos 
+									StartInterpolazioneAssi^ := FALSE;
+									STEPDone := FALSE ;
+									IF HabiPreVerticalPos[25] THEN
+										Ciclo^.Passo := 125;
+									END_IF
+							 E_PosicionPreLastar.Pasillo0gradosAngulo180 :
+							 	
+							 	Programma_Y[Y_PosPasillo0grados].Stato 					:= DA_ESEGUIRE;
+								Programma_Y[Y_PosPasillo0grados].InterpolaAsse 			:= No_INTERPOLAZIONE_ASSE;
+								ProgrammaToModule_Y 									:= Programma_Y[Y_PosPasillo0grados];
+								ProgramasEnEjecucionPreLastra.ProEnEjecucionY 			:= Y_PosPasillo0grados ;
+											
+								Programma_J[Pos180TrasporteCavallete].Stato 			:= DA_ESEGUIRE;
+								Programma_J[Pos180TrasporteCavallete].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
+								ProgrammaToModule_J 									:= Programma_J[Pos180TrasporteCavallete];
+								ProgramasEnEjecucionPreLastra.ProEnEjecucionJ 			:= Pos180TrasporteCavallete ;
+									
+									//Modificacion  control pasos 
+									ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
+									ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
+									//Modificacion  control pasos 
+									StartInterpolazioneAssi^ := FALSE;
+									STEPDone := FALSE ;
+									IF HabiPreVerticalPos[25] THEN
+										Ciclo^.Passo := 125;
+									END_IF
 							;
 							
 							
@@ -1143,14 +1230,14 @@ IF NOT InterrompiCiclo THEN
 				END_IF	
 				
 			125 : 
-					IF  Programma_Y[ProgramasEnEjecucion.ProEnEjecucionY].Stato = INTERROTTO  OR 
-						Programma_J[ProgramasEnEjecucion.ProEnEjecucionJ].Stato = INTERROTTO  OR 
-						Programma_Z[ProgramasEnEjecucion.ProEnEjecucionZ].Stato = INTERROTTO  THEN  
+					IF  Programma_Y[ProgramasEnEjecucionPreLastra.ProEnEjecucionY].Stato = INTERROTTO  OR 
+						Programma_J[ProgramasEnEjecucionPreLastra.ProEnEjecucionJ].Stato = INTERROTTO  OR 
+						Programma_Z[ProgramasEnEjecucionPreLastra.ProEnEjecucionZ].Stato = INTERROTTO  THEN  
 						Ciclo^.Passo := 125;
 					ELSE
-						IF Programma_Y[ProgramasEnEjecucion.ProEnEjecucionY].Stato = TERMINATO  AND 
-						Programma_J[ProgramasEnEjecucion.ProEnEjecucionJ].Stato = TERMINATO  AND 
-						Programma_Z[ProgramasEnEjecucion.ProEnEjecucionZ].Stato = TERMINATO  THEN  
+						IF Programma_Y[ProgramasEnEjecucionPreLastra.ProEnEjecucionY].Stato = TERMINATO  AND 
+						Programma_J[ProgramasEnEjecucionPreLastra.ProEnEjecucionJ].Stato = TERMINATO  AND 
+						Programma_Z[ProgramasEnEjecucionPreLastra.ProEnEjecucionZ].Stato = TERMINATO  THEN  
 						
 						STEPDone := TRUE ;
 							//	IF EjeYPosFueraIngombro OR (ProgramaEjes.EjeY = 128 AND EjeYPos0Ingombro) OR  (ProgramaEjes.EjeY = 129 AND EjeYPos180Ingombro)
@@ -1159,7 +1246,7 @@ IF NOT InterrompiCiclo THEN
 								Programma_X[X_PosStartLentaPrelievoLastra].Stato 			:= DA_ESEGUIRE;
 								Programma_X[X_PosStartLentaPrelievoLastra].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
 								ProgrammaToModule_X											:= Programma_X[X_PosStartLentaPrelievoLastra];
-								ProgramasEnEjecucion.ProEnEjecucionX 						:= X_PosStartLentaPrelievoLastra ;
+								ProgramasEnEjecucionPreLastra.ProEnEjecucionX 						:= X_PosStartLentaPrelievoLastra ;
 								
 								//Modificacion  control pasos 
 								ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
@@ -1174,28 +1261,45 @@ IF NOT InterrompiCiclo THEN
 				END_IF
 				
 			126 :
-					IF  Programma_Y[ProgramasEnEjecucion.ProEnEjecucionY].Stato = INTERROTTO  OR 
-						Programma_J[ProgramasEnEjecucion.ProEnEjecucionJ].Stato = INTERROTTO  OR 
-						Programma_Z[ProgramasEnEjecucion.ProEnEjecucionZ].Stato = INTERROTTO   OR 
-						Programma_X[ProgramasEnEjecucion.ProEnEjecucionX].Stato = INTERROTTO THEN  
+					IF  Programma_Y[ProgramasEnEjecucionPreLastra.ProEnEjecucionY].Stato = INTERROTTO  OR 
+						Programma_J[ProgramasEnEjecucionPreLastra.ProEnEjecucionJ].Stato = INTERROTTO  OR 
+						Programma_Z[ProgramasEnEjecucionPreLastra.ProEnEjecucionZ].Stato = INTERROTTO   OR 
+						Programma_X[ProgramasEnEjecucionPreLastra.ProEnEjecucionX].Stato = INTERROTTO THEN  
 						Ciclo^.Passo := 126;
 					ELSE
-						IF Programma_Y[ProgramasEnEjecucion.ProEnEjecucionY].Stato = TERMINATO  AND 
-						Programma_J[ProgramasEnEjecucion.ProEnEjecucionJ].Stato = TERMINATO  AND 
-						Programma_Z[ProgramasEnEjecucion.ProEnEjecucionZ].Stato = TERMINATO AND 
-						Programma_X[ProgramasEnEjecucion.ProEnEjecucionX].Stato = TERMINATO THEN  
+						IF Programma_Y[ProgramasEnEjecucionPreLastra.ProEnEjecucionY].Stato = TERMINATO  AND 
+						Programma_J[ProgramasEnEjecucionPreLastra.ProEnEjecucionJ].Stato = TERMINATO  AND 
+						Programma_Z[ProgramasEnEjecucionPreLastra.ProEnEjecucionZ].Stato = TERMINATO AND 
+						Programma_X[ProgramasEnEjecucionPreLastra.ProEnEjecucionX].Stato = TERMINATO THEN  
 						
 						STEPDone := TRUE ;
 						IF STEPDone THEN 
-								Programma_Y[Y_PosStartLentaPrelievoLastra].Stato 			:= DA_ESEGUIRE;
-								Programma_Y[Y_PosStartLentaPrelievoLastra].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
-								ProgrammaToModule_Y 								:= Programma_Y[Y_PosStartLentaPrelievoLastra];
-								ProgramasEnEjecucion.ProEnEjecucionY := Y_PosStartLentaPrelievoLastra ;
+								
+								IF InterpolarMovimiento THEN 
+									Programma_Y[Y_PosPrelievoInLentaLastra].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
+									Programma_J[J_PosPrelievoLastra].InterpolaAsse 				:= INTERPOLAZIONE_ASSE;
+									Programma_Z[Z_PosStartLentaPrelievoLastra].InterpolaAsse 	:= INTERPOLAZIONE_ASSE;
+								ELSE
+									Programma_Y[Y_PosPrelievoInLentaLastra].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
+									Programma_J[J_PosPrelievoLastra].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
+									Programma_Z[Z_PosStartLentaPrelievoLastra].InterpolaAsse 	:= NO_INTERPOLAZIONE_ASSE;
+								END_IF
+						
+						
+								Programma_Y[Y_PosPrelievoInLentaLastra].Stato 			:= DA_ESEGUIRE;
+								//Programma_Y[Y_PosStartLentaPrelievoLastra].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
+								ProgrammaToModule_Y 								:= Programma_Y[Y_PosPrelievoInLentaLastra];
+								ProgramasEnEjecucionPreLastra.ProEnEjecucionY := Y_PosPrelievoInLentaLastra ;
 											
 								Programma_J[J_PosPrelievoLastra].Stato 						:= DA_ESEGUIRE;
-								Programma_J[J_PosPrelievoLastra].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
+								//Programma_J[J_PosPrelievoLastra].InterpolaAsse 				:= No_INTERPOLAZIONE_ASSE;
 								ProgrammaToModule_J 											:= Programma_J[J_PosPrelievoLastra];
-								ProgramasEnEjecucion.ProEnEjecucionJ := J_PosPrelievoLastra ;
+								ProgramasEnEjecucionPreLastra.ProEnEjecucionJ := J_PosPrelievoLastra ;
+								
+								Programma_Z[Z_PosStartLentaPrelievoLastra].Stato 			:= DA_ESEGUIRE;
+								//Programma_Z[Z_PosStartLentaPrelievoLastra].InterpolaAsse 	:= NO_INTERPOLAZIONE_ASSE;
+								ProgrammaToModule_Z 										:= Programma_Z[Z_PosStartLentaPrelievoLastra];
+								ProgramasEnEjecucionPreLastra.ProEnEjecucionZ := Z_PosStartLentaPrelievoLastra ;
 								
 								StartInterpolazioneAssi^ := TRUE;
 								
@@ -1204,7 +1308,7 @@ IF NOT InterrompiCiclo THEN
 								ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
 								//Modificacion  control pasos 
 								IF HabiPreVerticalPos[126] THEN 
-									Ciclo^.Passo := 127;
+									Ciclo^.Passo := 40;
 									STEPDone := FALSE ;
 								END_IF
 							END_IF
@@ -1212,23 +1316,23 @@ IF NOT InterrompiCiclo THEN
 				END_IF
 			
 			127:	
-				IF  Programma_Y[ProgramasEnEjecucion.ProEnEjecucionY].Stato = INTERROTTO  OR 
-						Programma_J[ProgramasEnEjecucion.ProEnEjecucionJ].Stato = INTERROTTO  OR 
-						Programma_Z[ProgramasEnEjecucion.ProEnEjecucionZ].Stato = INTERROTTO   OR 
-						Programma_X[ProgramasEnEjecucion.ProEnEjecucionX].Stato = INTERROTTO THEN  
+				IF  Programma_Y[ProgramasEnEjecucionPreLastra.ProEnEjecucionY].Stato = INTERROTTO  OR 
+						Programma_J[ProgramasEnEjecucionPreLastra.ProEnEjecucionJ].Stato = INTERROTTO  OR 
+						Programma_Z[ProgramasEnEjecucionPreLastra.ProEnEjecucionZ].Stato = INTERROTTO   OR 
+						Programma_X[ProgramasEnEjecucionPreLastra.ProEnEjecucionX].Stato = INTERROTTO THEN  
 						Ciclo^.Passo := 127;
 					ELSE
-						IF Programma_Y[ProgramasEnEjecucion.ProEnEjecucionY].Stato = TERMINATO  AND 
-							Programma_J[ProgramasEnEjecucion.ProEnEjecucionJ].Stato = TERMINATO  AND 
-							Programma_Z[ProgramasEnEjecucion.ProEnEjecucionZ].Stato = TERMINATO AND 
-							Programma_X[ProgramasEnEjecucion.ProEnEjecucionX].Stato = TERMINATO THEN  
+						IF Programma_Y[ProgramasEnEjecucionPreLastra.ProEnEjecucionY].Stato = TERMINATO  AND 
+							Programma_J[ProgramasEnEjecucionPreLastra.ProEnEjecucionJ].Stato = TERMINATO  AND 
+							Programma_Z[ProgramasEnEjecucionPreLastra.ProEnEjecucionZ].Stato = TERMINATO AND 
+							Programma_X[ProgramasEnEjecucionPreLastra.ProEnEjecucionX].Stato = TERMINATO THEN  
 							
 							STEPDone := TRUE ;
 							IF StepInto THEN
 								Programma_Z[Z_PosStartLentaPrelievoLastra].Stato 			:= DA_ESEGUIRE;
 								Programma_Z[Z_PosStartLentaPrelievoLastra].InterpolaAsse 	:= NO_INTERPOLAZIONE_ASSE;
 								ProgrammaToModule_Z 										:= Programma_Z[Z_PosStartLentaPrelievoLastra];
-								ProgramasEnEjecucion.ProEnEjecucionZ := Z_PosStartLentaPrelievoLastra ;
+								ProgramasEnEjecucionPreLastra.ProEnEjecucionZ := Z_PosStartLentaPrelievoLastra ;
 								
 								//Modificacion  control pasos 
 								ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
@@ -2559,6 +2663,7 @@ END_IF]]></ST>
       <LineId Id="679" Count="6" />
       <LineId Id="1485" Count="2" />
       <LineId Id="3688" Count="0" />
+      <LineId Id="3923" Count="0" />
       <LineId Id="2956" Count="2" />
       <LineId Id="2955" Count="0" />
       <LineId Id="3691" Count="0" />
@@ -2643,7 +2748,8 @@ END_IF]]></ST>
       <LineId Id="3741" Count="1" />
       <LineId Id="3744" Count="1" />
       <LineId Id="3755" Count="0" />
-      <LineId Id="3757" Count="1" />
+      <LineId Id="3855" Count="1" />
+      <LineId Id="3758" Count="0" />
       <LineId Id="3756" Count="0" />
       <LineId Id="3746" Count="0" />
       <LineId Id="3740" Count="0" />
@@ -2688,7 +2794,9 @@ END_IF]]></ST>
       <LineId Id="3189" Count="0" />
       <LineId Id="3500" Count="0" />
       <LineId Id="3185" Count="0" />
-      <LineId Id="3165" Count="1" />
+      <LineId Id="3165" Count="0" />
+      <LineId Id="3929" Count="0" />
+      <LineId Id="3166" Count="0" />
       <LineId Id="3163" Count="0" />
       <LineId Id="3506" Count="1" />
       <LineId Id="3164" Count="0" />
@@ -2716,11 +2824,33 @@ END_IF]]></ST>
       <LineId Id="3441" Count="3" />
       <LineId Id="3458" Count="0" />
       <LineId Id="3514" Count="0" />
-      <LineId Id="3459" Count="3" />
+      <LineId Id="3459" Count="1" />
+      <LineId Id="3891" Count="0" />
+      <LineId Id="3461" Count="1" />
       <LineId Id="3515" Count="0" />
       <LineId Id="3463" Count="2" />
       <LineId Id="3393" Count="0" />
       <LineId Id="3131" Count="1" />
+      <LineId Id="3888" Count="1" />
+      <LineId Id="3892" Count="0" />
+      <LineId Id="3908" Count="0" />
+      <LineId Id="3910" Count="0" />
+      <LineId Id="3913" Count="2" />
+      <LineId Id="3909" Count="0" />
+      <LineId Id="3894" Count="1" />
+      <LineId Id="3917" Count="5" />
+      <LineId Id="3916" Count="0" />
+      <LineId Id="3896" Count="1" />
+      <LineId Id="3899" Count="1" />
+      <LineId Id="3912" Count="0" />
+      <LineId Id="3902" Count="0" />
+      <LineId Id="3911" Count="0" />
+      <LineId Id="3903" Count="0" />
+      <LineId Id="3906" Count="1" />
+      <LineId Id="3901" Count="0" />
+      <LineId Id="3898" Count="0" />
+      <LineId Id="3893" Count="0" />
+      <LineId Id="3890" Count="0" />
       <LineId Id="3620" Count="0" />
       <LineId Id="3133" Count="2" />
       <LineId Id="3619" Count="0" />
@@ -2733,6 +2863,8 @@ END_IF]]></ST>
       <LineId Id="3495" Count="1" />
       <LineId Id="3474" Count="2" />
       <LineId Id="3478" Count="0" />
+      <LineId Id="3877" Count="9" />
+      <LineId Id="3876" Count="0" />
       <LineId Id="3523" Count="2" />
       <LineId Id="3527" Count="3" />
       <LineId Id="3715" Count="0" />
@@ -2749,7 +2881,14 @@ END_IF]]></ST>
       <LineId Id="3625" Count="0" />
       <LineId Id="3639" Count="1" />
       <LineId Id="3481" Count="0" />
-      <LineId Id="3516" Count="1" />
+      <LineId Id="3516" Count="0" />
+      <LineId Id="3858" Count="17" />
+      <LineId Id="3857" Count="0" />
+      <LineId Id="3931" Count="0" />
+      <LineId Id="3951" Count="0" />
+      <LineId Id="3933" Count="17" />
+      <LineId Id="3932" Count="0" />
+      <LineId Id="3517" Count="0" />
       <LineId Id="3477" Count="0" />
       <LineId Id="3468" Count="1" />
       <LineId Id="3142" Count="0" />
@@ -2781,8 +2920,21 @@ END_IF]]></ST>
       <LineId Id="3776" Count="0" />
       <LineId Id="3660" Count="0" />
       <LineId Id="3779" Count="0" />
+      <LineId Id="3952" Count="1" />
+      <LineId Id="3959" Count="1" />
+      <LineId Id="3962" Count="0" />
+      <LineId Id="3956" Count="0" />
+      <LineId Id="3958" Count="0" />
+      <LineId Id="3961" Count="0" />
+      <LineId Id="3963" Count="0" />
+      <LineId Id="3957" Count="0" />
+      <LineId Id="3954" Count="1" />
       <LineId Id="3795" Count="7" />
-      <LineId Id="3783" Count="1" />
+      <LineId Id="3783" Count="0" />
+      <LineId Id="3924" Count="0" />
+      <LineId Id="3926" Count="2" />
+      <LineId Id="3925" Count="0" />
+      <LineId Id="3784" Count="0" />
       <LineId Id="3803" Count="1" />
       <LineId Id="3785" Count="9" />
       <LineId Id="3661" Count="2" />

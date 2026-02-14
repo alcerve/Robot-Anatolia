@@ -1917,7 +1917,7 @@ CASE VERSO_PALLETTIZZATORE OF
 						END_IF	
 					ELSE//se non c'è nulla o c'è una cassa-pianale
 						QuotaFuoriIngombro_Y_Calcolata := MAX(QuotaFuoriIngombro_Y_Calcolata,ModuleAX_Y^.Ax^.Status.ActPosition,WorkSpace^.Y/2 + OffSetPosYReposo);
-						IF QuotaFuoriIngombro_Y_Calcolata + IngombroDestinazioneY_Pos >= WorkFootprint^[6].Y THEN//Se supero la quota massima dell'area di lavoro genro un allarme
+						IF QuotaFuoriIngombro_Y_Calcolata (*+ IngombroDestinazioneY_Pos*) >= WorkFootprint^[6].Y THEN//Se supero la quota massima dell'area di lavoro genro un allarme
 							Errore := ErrCOLLISIONE_PINZA;
 							ErrCollisioneDebug := 16;			 
 							RETURN; 

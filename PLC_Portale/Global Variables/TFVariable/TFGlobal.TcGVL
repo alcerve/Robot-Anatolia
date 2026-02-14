@@ -242,6 +242,7 @@ VAR_GLOBAL
 
 	In_PosRobot								: UINT;
 	PosRobot								: UINT;
+	PosRobotX								: UINT;
 	QuotaCentroPostazioneIni				: LREAL;
 	QuotaCentroPostazionePiking				: LREAL;
 	PosicionJActual							: LREAL;

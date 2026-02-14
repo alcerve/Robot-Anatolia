@@ -1,8 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
   <GVL Name="G_Alberto" Id="{b10c75a1-f475-4cfb-8083-5d5016c7e27c}">
-    <Declaration><![CDATA[
-VAR_GLOBAL
+    <Declaration><![CDATA[VAR_GLOBAL
 	preLasP33: BOOL;
 	proibirpaso: BOOL;
 	fbGetCurTaskIdxAl  				: GETCURTASKINDEX;
@@ -14,15 +13,23 @@ VAR_GLOBAL
 	tiposop : UINT ;
 	i_pos: UINT;
 	SoportePosInicio: E_TIPO_PALLET;
+	Parte_AdeCabeza: BOOL;
+	Parte_AtrasCabaza: BOOL;
+	NuPos: UINT  := 1 ;
+	CentroMastilCabeza: BOOL;
+	PoxXCentroMastil: LREAL;
+	InterpolarMovimiento: BOOL;
 END_VAR
 VAR_GLOBAL PERSISTENT
-	ControlPreLastatra : Es_ControlCicloPreLastra ;
-	ControlDepLastatra : Es_ControlCicloPreLastra ;
-	ProgramasEnEjecucion : E_UlProgramaEjes ;
-END_VAR
-VAR_GLOBAL PERSISTENT
+	ControlPreLastatra 				: Es_ControlCicloPreLastra ;
+	ControlDepLastatra 				: Es_ControlCicloPreLastra ;
+	ProgramasEnEjecucionPreLastra 		: E_UlProgramaEjes ;
+	ProgramasEnEjecucionPreLastra_En 	: E_UlProgrmaEjes_En ;
+	ProgramasEnEjecucionDepLastra 		: E_UlProgramaEjes ;
 	direcPas25						: BOOL;
 	HabiPreVerticalPos				: ARRAY [0..1000] OF BOOL ;
-END_VAR]]></Declaration>
+END_VAR
+
+]]></Declaration>
   </GVL>
 </TcPlcObject>

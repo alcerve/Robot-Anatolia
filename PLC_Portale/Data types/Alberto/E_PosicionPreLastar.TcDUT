@@ -9,7 +9,8 @@ TYPE E_PosicionPreLastar :
 	PosicionDespuesGirarPieza           := 2 ,
 	posicionPasillocalculado			:= 3 ,
 	PosicionPasilloForzado0Grados		:= 4 ,
-	PosicionPasilloForzado180Grados		:= 5
+	PosicionPasilloForzado180Grados		:= 5 ,
+	Pasillo0gradosAngulo180				:= 6
 );
 END_TYPE
 ]]></Declaration>

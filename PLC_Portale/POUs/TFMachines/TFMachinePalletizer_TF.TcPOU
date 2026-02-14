@@ -268,6 +268,9 @@ CabezaWorkAreaCavallete1  := FALSE ;
 CabezaWorkAreaCavallete  := FALSE ;
 NuEstacionesConCavallete := 0;	
 
+
+
+
 		
 //Compruevo Cuantas Estaciones son caballetes
 
@@ -430,10 +433,22 @@ ELSE
 END_IF
  posXCabeza := Modules^.AX_X.Ax^.AxRef^.NcToPlc.ActPos + VentanaPosCabeza /2 ;
  posXCabeza1 := Modules^.AX_X.Ax^.AxRef^.NcToPlc.ActPos - VentanaPosCabeza /2 ;
+ PoxXCentroMastil := Modules^.AX_X.Ax^.AxRef^.NcToPlc.ActPos  ;
+ 
+ Parte_AdeCabeza := TFAsseInFinestra(Posizione_Attuale:= posXCabeza ,Posizione_Finale:= WorkArea^[NuPos].X ,
+								FinestraDiControllo :=  WorkAreaState^[NuPos].Supporto.XDim   );
+ Parte_AtrasCabaza := TFAsseInFinestra(Posizione_Attuale:= posXCabeza1 ,Posizione_Finale:= WorkArea^[NuPos].X ,
+								FinestraDiControllo :=  WorkAreaState^[NuPos].Supporto.XDim  );
+ CentroMastilCabeza := TFAsseInFinestra(Posizione_Attuale:= PoxXCentroMastil  ,Posizione_Finale:= WorkArea^[NuPos].X ,
+								FinestraDiControllo :=  WorkAreaState^[NuPos].Supporto.XDim  );								
 FOR In_PosRobot := 1 TO MAXAREAPRESENT DO
+	
+	
 	IF TFAsseInFinestra(Posizione_Attuale:= posXCabeza ,Posizione_Finale:= WorkArea^[In_PosRobot].X ,
 								FinestraDiControllo :=  WorkAreaState^[In_PosRobot].Supporto.XDim   ) OR 
 	TFAsseInFinestra(Posizione_Attuale:= posXCabeza1 ,Posizione_Finale:= WorkArea^[In_PosRobot].X ,
+								FinestraDiControllo :=  WorkAreaState^[In_PosRobot].Supporto.XDim  ) OR
+	TFAsseInFinestra(Posizione_Attuale:= PoxXCentroMastil ,Posizione_Finale:= WorkArea^[In_PosRobot].X ,
 								FinestraDiControllo :=  WorkAreaState^[In_PosRobot].Supporto.XDim  ) THEN
 								
 					
@@ -449,6 +464,8 @@ FOR In_PosRobot := 1 TO MAXAREAPRESENT DO
 			IF TFAsseInFinestra(Posizione_Attuale:= posXCabeza  ,Posizione_Finale:= WorkArea^[In_PosRobot +1].X ,
 							FinestraDiControllo := WorkAreaState^[In_PosRobot +1].Supporto.XDim   ) OR 
 				TFAsseInFinestra(Posizione_Attuale:= posXCabeza1  ,Posizione_Finale:= WorkArea^[In_PosRobot +1].X ,
+							FinestraDiControllo := WorkAreaState^[In_PosRobot + 1].Supporto.XDim   ) OR 
+				TFAsseInFinestra(Posizione_Attuale:= PoxXCentroMastil  ,Posizione_Finale:= WorkArea^[In_PosRobot +1].X ,
 							FinestraDiControllo := WorkAreaState^[In_PosRobot + 1].Supporto.XDim   ) THEN
 				PosCabeza2 := In_PosRobot + 1 ;		
 				CabezaCentroPosX1 := TRUE ;
@@ -478,8 +495,9 @@ ELSE
 END_IF
 
 
-IF PosRobot < Mission^.PPick THEN 
-	FOR CaballeteEntrayectoria := PosRobot TO Mission^.PPick  DO
+//IF PosRobot < Mission^.PPick THEN 
+IF PosCabeza < Mission^.PPick THEN 
+	FOR CaballeteEntrayectoria := PosCabeza TO Mission^.PPick  DO
 		IF PosCavalleteEnRobot[CaballeteEntrayectoria] = CAVALLETTO THEN 
 			PosicionPasillo_GradosCoger := TRUE ;
 			EXIT ;
@@ -487,8 +505,9 @@ IF PosRobot < Mission^.PPick THEN
 			PosicionPasillo_GradosCoger := FALSE ;	
 		END_IF
 	END_FOR
-ELSIF PosRobot > Mission^.PPick THEN 
-	FOR CaballeteEntrayectoria := PosRobot TO Mission^.PPick BY -1 DO
+//ELSIF PosRobot > Mission^.PPick THEN 
+ELSIF PosCabeza > Mission^.PPick THEN 
+	FOR CaballeteEntrayectoria := PosCabeza TO Mission^.PPick BY -1 DO
 		IF PosCavalleteEnRobot[CaballeteEntrayectoria] = CAVALLETTO THEN 
 			PosicionPasillo_GradosCoger := TRUE ;
 			EXIT ;
@@ -496,7 +515,8 @@ ELSIF PosRobot > Mission^.PPick THEN
 			PosicionPasillo_GradosCoger := FALSE ;	
 		END_IF
 	END_FOR
-ELSIF PosRobot = Mission^.PPick THEN 	
+//ELSIF PosRobot = Mission^.PPick THEN 	
+ELSIF PosCabeza = Mission^.PPick THEN 	
 	IF PosCavalleteEnRobot[Mission^.PPick] = CAVALLETTO THEN 
 			PosicionPasillo_GradosCoger := TRUE ;
 			
@@ -4909,6 +4929,9 @@ END_IF	  ]]></ST>
       <LineId Id="115838" Count="0" />
       <LineId Id="120257" Count="0" />
       <LineId Id="118036" Count="1" />
+      <LineId Id="120978" Count="0" />
+      <LineId Id="120981" Count="0" />
+      <LineId Id="120976" Count="0" />
       <LineId Id="120486" Count="1" />
       <LineId Id="120012" Count="0" />
       <LineId Id="120010" Count="0" />
@@ -5017,15 +5040,24 @@ END_IF	  ]]></ST>
       <LineId Id="119764" Count="3" />
       <LineId Id="119762" Count="1" />
       <LineId Id="119720" Count="0" />
-      <LineId Id="119724" Count="1" />
+      <LineId Id="120965" Count="1" />
+      <LineId Id="120962" Count="2" />
+      <LineId Id="120961" Count="0" />
+      <LineId Id="120967" Count="1" />
+      <LineId Id="119724" Count="0" />
+      <LineId Id="120960" Count="0" />
+      <LineId Id="120957" Count="0" />
+      <LineId Id="119725" Count="0" />
       <LineId Id="119754" Count="0" />
       <LineId Id="119771" Count="1" />
+      <LineId Id="120969" Count="1" />
       <LineId Id="119768" Count="1" />
       <LineId Id="119726" Count="7" />
       <LineId Id="119757" Count="0" />
       <LineId Id="119743" Count="0" />
       <LineId Id="119755" Count="0" />
       <LineId Id="119773" Count="1" />
+      <LineId Id="120971" Count="1" />
       <LineId Id="119746" Count="1" />
       <LineId Id="119776" Count="4" />
       <LineId Id="119775" Count="0" />
@@ -5042,7 +5074,13 @@ END_IF	  ]]></ST>
       <LineId Id="120018" Count="0" />
       <LineId Id="119719" Count="0" />
       <LineId Id="118355" Count="0" />
-      <LineId Id="118359" Count="51" />
+      <LineId Id="118359" Count="0" />
+      <LineId Id="120973" Count="0" />
+      <LineId Id="118360" Count="8" />
+      <LineId Id="120974" Count="0" />
+      <LineId Id="118369" Count="7" />
+      <LineId Id="120975" Count="0" />
+      <LineId Id="118377" Count="33" />
       <LineId Id="118356" Count="2" />
       <LineId Id="117801" Count="0" />
       <LineId Id="117800" Count="0" />

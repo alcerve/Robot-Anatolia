@@ -113,7 +113,13 @@
     <Compile Include="Data types\Alberto\BloqueFunciones\CalculoFormaciones\Fb_Fb_CalculoTodo0CoordenadasFinales.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Data types\Alberto\BloqueFunciones\Fb_EstadoPosiRobot.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Data types\Alberto\BloqueFunciones\Fb_SensoresTasteggio.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Data types\Alberto\Enumeraciones\E_PosicionPreLastar.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Data types\Alberto\Enumeraciones\E_Ul_RecogidaCaballete.TcDUT">
@@ -168,6 +174,9 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Data types\Alberto\Estructuras\E_UlProgramaEjes.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Data types\Alberto\Estructuras\E_UlProgrmaEjes_En.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Data types\Alberto\Estructuras\ProgramaEjecucion.TcDUT">
