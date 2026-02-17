@@ -238,7 +238,8 @@ VAR_GLOBAL
 	
 	
 //##
-	
+	RobotCentroPosX							: BOOL ;
+	CotaCentroPosRobot						:LREAL ;
 END_VAR
 
 VAR_GLOBAL PERSISTENT

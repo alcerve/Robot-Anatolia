@@ -208,6 +208,9 @@
     <Compile Include="Data types\Alberto\Funciones\Fun_SensoresTasteggio.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Data types\Alberto\Funciones\Fu_BusquedaFor.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Data types\Alberto\Programas\PrgEstadoPosicionRobot.TcPOU">
       <SubType>Code</SubType>
     </Compile>

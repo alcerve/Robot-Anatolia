@@ -16,6 +16,9 @@ VAR
 	OkEstacionFinPiking						: BOOL;
 	VentanaPosCabeza						: REAL;
 	PX_GripPresenceFiltrata					: BOOL;
+	IniFor: UINT;
+	FinFor: UINT;
+	cabePos: UINT;
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -29,11 +32,12 @@ CabezaWorkAreaCavallete1  := FALSE ;
 CabezaWorkAreaCavallete  := FALSE ;
 NuEstacionesConCavallete := 0;	
 
-//Compruevo Cuantas Estaciones son caballetes
-
+//Compruevo Cuantas Estaciones son con caballetes
+// Saco los ingombros de los pasillos 0 y 180 grados 
 FOR CavalletesEstacionesRobot := 1 TO MAXAREAPRESENT DO 
 	IF	HMI_WorkAreaDataPicking[CavalletesEstacionesRobot].Typology = CAVALLETTO THEN 
-		PosCavalleteEnRobot[CavalletesEstacionesRobot] := e_Tipo_Pallet.CAVALLETTO ;
+		// añado Posicion que es caballete y calculo los pasillos con respecto al soporte mas ancho
+		PosCavalleteEnRobot[CavalletesEstacionesRobot] := CAVALLETTO ;
 		CoordenadaPasillo0_PosRobot_Y 		:= WorkArea^[CavalletesEstacionesRobot].Y + OFFSET_POSTAZIONE_LEGNO   
 														-	Dimensioni_Pinza.Spessore - INGOMBRO_RISCONTRO_FRAME  ;		
 		CoordenadaPasillo180_PosRobot_Y 	:= MAX (CoordenadaPasillo180_PosRobot_Y 
@@ -47,11 +51,20 @@ FOR CavalletesEstacionesRobot := 1 TO MAXAREAPRESENT DO
 		CoordenadaFueraIngombroConPiezaPlataforma_Z := WorkArea^[1].Z + Dimensioni_Pinza.Spessore + WorkFootprint^[6].Z + MAX( Dimensioni_Pinza.Larghezza /2 ,Mission^.YDim/2) ;
 		NuEstacionesConCavallete := NuEstacionesConCavallete + 1 ;
 		ELSE 
-		
-		
-		
-		PosCavalleteEnRobot[CavalletesEstacionesRobot] :=  HMI_WorkAreaDataPicking[CavalletesEstacionesRobot].Typology  ;		 
-	
+		// registro las demas posiciones que soporte son
+		CASE HMI_WorkAreaDataPicking[CavalletesEstacionesRobot].Typology OF
+			0:
+				PosCavalleteEnRobot[CavalletesEstacionesRobot] :=  PALLET_STANDARD  ;
+			1:
+				PosCavalleteEnRobot[CavalletesEstacionesRobot] :=  CASSA_STANDARD  ;
+			2:
+				PosCavalleteEnRobot[CavalletesEstacionesRobot] :=  BUNDLE ;
+			3:
+				PosCavalleteEnRobot[CavalletesEstacionesRobot] :=  CAVALLETTO  ;
+			4:
+				PosCavalleteEnRobot[CavalletesEstacionesRobot] :=  e_Tipo_Pallet.NOT_DEFINED  ;
+		END_CASE
+			 
 	END_IF	 
 		 
 END_FOR
@@ -63,12 +76,18 @@ FOR Ja := 1 TO 3 DO
 		CASE ja OF
 			1: // trabajo en todo el paletizador
 				ZonaTraRobot := E_ZonaTrabajoRobot.Trabajo_en_todo_el_paletizador ;
+				IniFor := 1 ;
+				FinFor := 8 ;
 				EXIT ;
 			2: // trabajo en las posiciones 1 al 4
 				ZonaTraRobot :=  E_ZonaTrabajoRobot.Trabajo_PrimeraMitad ;
+				IniFor := 1 ;
+				FinFor := 4 ;
 				EXIT ;
 			3: // trabajo en las posiciones 5 al 8
 				ZonaTraRobot := E_ZonaTrabajoRobot.Trabajo_SegundaMitad ;
+				IniFor := 5 ;
+				FinFor := 8 ;
 				EXIT ;
 		END_CASE
 	END_IF
@@ -90,15 +109,8 @@ ELSE
 END_IF
 
 
+ // Calculo Posicion de giro
  
-(*IF MultiplesCavalletesReceta THEN 
-	IF NuEstacionPiking = 1  THEN 
-		NuPosGuiroPiking := NuEstacionPiking + 1 ;
-	ELSIF NuEstacionPiking > 1 AND NuEstacionesPiking <  NuEstacionPiking      THEN  
-		NuPosGuiroPiking := NuEstacionPiking - 1 ;
-	END_IF
-	
-END_IF *)
 
 WaCavalleteEnPiking := 0 ;
 IF MultiplesCavalletesReceta THEN 
@@ -119,6 +131,10 @@ IF MultiplesCavalletesReceta THEN
 		END_IF
 	END_FOR
 END_IF
+
+ 
+
+
 
 IF NOT MultiplesCavalletesReceta AND  NuEstacionPiking <> 0 AND 
 					WorkAreaState^[NuEstacionPiking].Supporto.Tipologia = CAVALLETTO AND
@@ -315,6 +331,25 @@ IF RobotCentroPosX THEN
 	EjexEnPosicion  := WorkArea^[PosRobot].X ;
 	ELSE
 	EjexEnPosicion := 0;	
+	IF PosRobot = 0 THEN 
+		FOR cabePos  := 1 TO 2 DO
+			CASE cabePos OF
+				1: 
+					IF PosCavalleteEnRobot[PosCabeza]= CAVALLETTO THEN 
+					PosRobot := PosCabeza ;
+					EXIT ;
+					END_IF
+				2:
+					IF PosCavalleteEnRobot[PosCabeza2]= CAVALLETTO THEN 
+					PosRobot := PosCabeza2 ;
+					EXIT ;
+					END_IF
+					PosRobot := PosCabeza ;
+			END_CASE
+			
+		END_FOR
+		
+	END_IF
 	
 END_IF
 
@@ -361,11 +396,50 @@ PosAcEjeY.PosActual_180Grados := TFAsseInFinestra(Posizione_Attuale := Modules^.
     <LineIds Name="PrgEstadoPosicionRobot">
       <LineId Id="6" Count="7" />
       <LineId Id="5" Count="0" />
-      <LineId Id="15" Count="45" />
+      <LineId Id="15" Count="4" />
+      <LineId Id="358" Count="0" />
+      <LineId Id="20" Count="14" />
+      <LineId Id="394" Count="1" />
+      <LineId Id="400" Count="0" />
+      <LineId Id="397" Count="0" />
+      <LineId Id="401" Count="0" />
+      <LineId Id="398" Count="0" />
+      <LineId Id="402" Count="0" />
+      <LineId Id="399" Count="0" />
+      <LineId Id="403" Count="2" />
+      <LineId Id="396" Count="0" />
+      <LineId Id="35" Count="0" />
+      <LineId Id="38" Count="0" />
+      <LineId Id="40" Count="9" />
+      <LineId Id="359" Count="1" />
+      <LineId Id="50" Count="2" />
+      <LineId Id="363" Count="1" />
+      <LineId Id="53" Count="2" />
+      <LineId Id="365" Count="1" />
+      <LineId Id="56" Count="4" />
       <LineId Id="14" Count="0" />
-      <LineId Id="68" Count="104" />
+      <LineId Id="68" Count="15" />
+      <LineId Id="389" Count="0" />
+      <LineId Id="92" Count="19" />
+      <LineId Id="368" Count="2" />
+      <LineId Id="367" Count="0" />
+      <LineId Id="112" Count="60" />
       <LineId Id="355" Count="1" />
-      <LineId Id="173" Count="173" />
+      <LineId Id="173" Count="132" />
+      <LineId Id="391" Count="0" />
+      <LineId Id="406" Count="0" />
+      <LineId Id="410" Count="1" />
+      <LineId Id="415" Count="0" />
+      <LineId Id="418" Count="0" />
+      <LineId Id="416" Count="1" />
+      <LineId Id="413" Count="0" />
+      <LineId Id="420" Count="2" />
+      <LineId Id="419" Count="0" />
+      <LineId Id="414" Count="0" />
+      <LineId Id="412" Count="0" />
+      <LineId Id="407" Count="1" />
+      <LineId Id="392" Count="1" />
+      <LineId Id="306" Count="40" />
       <LineId Id="67" Count="0" />
     </LineIds>
   </POU>

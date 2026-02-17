@@ -3668,7 +3668,7 @@ IF WorkFlow[NumeroWF].Enable THEN
 				IF Status_TF.Pinza.AspirazioneDX.Active THEN 
 					CotaPosyGiroPieza := WorkSpace^.Y / 2 + 900;
 				ELSE
-					CotaPosyGiroPieza := WorkSpace^.Y / 2 + 200;	
+					CotaPosyGiroPieza := WorkSpace^.Y / 2 + 600;	
 				END_IF
 				TFProgramma_Ciclo_Lastra.Quota_Posicion_Giro_Pinza					:= CotaPosyGiroPieza;
 				

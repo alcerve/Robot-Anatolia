@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
+  <POU Name="Fu_BusquedaFor" Id="{c0128c00-ee20-4c72-b3c1-d763a9a9ed24}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION Fu_BusquedaFor : UINT
+VAR_INPUT
+	CalculoPos					: BOOL ;
+	ForIni  					: UINT ;
+	ForFin  					: UINT ;
+	PosIniBusqueda				: UINT ;
+	PosEnOk						: POINTER TO UINT ;
+	Soportes_En_Receta 			: POINTER TO ARRAY [1..MAXAREA] OF e_Tipo_Pallet ;
+END_VAR
+VAR
+	busAtras: UINT;
+	posAtras: UINT;
+	PosDelente: UINT;
+	Inc: UINT;
+	PosicionEncontrada: BOOL;
+	TipoCal: UINT;
+	PosBusIni : UINT ;
+	PosBusFin : UINT ;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF PosIniBusqueda = ForIni THEN 
+	PosBusIni := PosIniBusqueda +1 ;
+	PosBusFin := ForFin ;
+	TipoCal := 1 ;
+ELSIF PosIniBusqueda = ForFin THEN 
+	PosBusIni := PosIniBusqueda ;
+	PosBusFin :=  ForFin -1 ;
+	TipoCal := 1 ;
+	
+ELSIF PosIniBusqueda <> ForIni THEN 
+	posAtras := ForIni - PosIniBusqueda ;
+	PosDelente := ForFin - PosIniBusqueda ;
+	TipoCal := 2 ;
+END_IF
+
+CASE TipoCal OF
+	1 :
+		FOR Inc := PosBusIni  TO PosBusFin OF
+			IF Soportes_En_Receta[Inc] <> CAVALLETTO THEN
+				PosicionEncontrada := TRUE ;
+				PosEnOk := Inc ;
+			ELSE 
+				PosicionEncontrada := FALSE ;
+				PosEnOk := 0 ;	
+			END_IF
+		END_FOR
+	2:
+		IF posAtras = 1 THEN 
+			PosBusIni := PosIniBusqueda +1 ;
+			PosBusFin :=  ForFin  ;
+			IF Soportes_En_Receta[Inc] <> 3 THEN 
+				PosicionEncontrada := TRUE ;
+				PosEnOk := Inc ;
+				RETURN ;
+			ELSE 
+				PosicionEncontrada := FALSE ;
+				PosEnOk := 0 ;	
+			END_IF
+			FOR Inc := PosBusIni +1 TO PosBusFin OF
+				IF Soportes_En_Receta[Inc] <> 3 THEN
+					PosicionEncontrada := TRUE ;
+					PosEnOk := Inc ;
+				ELSE 
+					PosicionEncontrada := FALSE ;
+					PosEnOk := 0 ;	
+				END_IF
+			END_FOR
+			
+		END_IF
+END_CASE
+
+  ]]></ST>
+    </Implementation>
+    <LineIds Name="Fu_BusquedaFor">
+      <LineId Id="7" Count="0" />
+      <LineId Id="61" Count="0" />
+      <LineId Id="63" Count="0" />
+      <LineId Id="32" Count="0" />
+      <LineId Id="14" Count="0" />
+      <LineId Id="65" Count="1" />
+      <LineId Id="64" Count="0" />
+      <LineId Id="35" Count="0" />
+      <LineId Id="12" Count="0" />
+      <LineId Id="23" Count="0" />
+      <LineId Id="25" Count="0" />
+      <LineId Id="20" Count="1" />
+      <LineId Id="38" Count="0" />
+      <LineId Id="16" Count="0" />
+      <LineId Id="48" Count="0" />
+      <LineId Id="53" Count="7" />
+      <LineId Id="50" Count="0" />
+      <LineId Id="67" Count="1" />
+      <LineId Id="88" Count="1" />
+      <LineId Id="69" Count="0" />
+      <LineId Id="73" Count="1" />
+      <LineId Id="77" Count="0" />
+      <LineId Id="75" Count="1" />
+      <LineId Id="71" Count="1" />
+      <LineId Id="80" Count="7" />
+      <LineId Id="78" Count="1" />
+      <LineId Id="70" Count="0" />
+      <LineId Id="49" Count="0" />
+      <LineId Id="17" Count="0" />
+      <LineId Id="15" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

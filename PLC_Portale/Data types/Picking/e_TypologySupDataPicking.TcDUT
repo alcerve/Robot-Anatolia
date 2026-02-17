@@ -5,10 +5,10 @@
 TYPE e_TypologySupDataPicking :
 (
 	//0= Orrizzontale LEGNO,1= Orrizzontale Telaio , 2 = Bundle, 3 = A-FRAME
-	LEGNO_PIANO 	:= 0, //Legno/Pallet in piano
-	TELAIO_PIANO 	:= 1, //Telaio in ferro in piano
+	LEGNO_PIANO 			:= 0, //Legno/Pallet in piano
+	TELAIO_PIANO 			:= 1, //Telaio in ferro in piano
 	BUNDLE_VERT 			:= 2, //Bundle posteriore
-	A_FRAME_VERT 		:= 3 //A-FRAME 
+	A_FRAME_VERT 			:= 3 //A-FRAME 
 );
 END_TYPE
 ]]></Declaration>

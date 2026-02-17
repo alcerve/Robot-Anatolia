@@ -15,8 +15,7 @@
 	EnPosicionCavallete						: BOOL ;
 	RobotWorkAreaCavallete 					: BOOL ;
 	
-	RobotCentroPosX							: BOOL ;
-	CotaCentroPosRobot						:LREAL ;
+	
 	
 	PosicionJPplace							: LREAL;
 	PosicionJPpick							: LREAL;

@@ -10,7 +10,13 @@ TYPE E_PosicionPreLastar :
 	posicionPasillocalculado			:= 3 ,
 	PosicionPasilloForzado0Grados		:= 4 ,
 	PosicionPasilloForzado180Grados		:= 5 ,
-	Pasillo0gradosAngulo180				:= 6
+	Pasillo0gradosAngulo180				:= 6 ,
+	PosicionDejarpieza					:= 7 ,
+	posicionRobotGiroCabeza				:= 8 ,
+	PosPas180ForXposGiroPieza			:= 9 ,
+	PosPas0ForXposGiroPieza				:= 10
+	
+	
 );
 END_TYPE
 ]]></Declaration>
