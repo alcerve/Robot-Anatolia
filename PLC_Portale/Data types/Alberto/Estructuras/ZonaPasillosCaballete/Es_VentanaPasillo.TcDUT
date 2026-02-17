@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
+  <DUT Name="Es_VentanaPasillo" Id="{d528a9bd-a72e-412c-a381-4805f736af3c}">
+    <Declaration><![CDATA[TYPE Es_VentanaPasillo :
+STRUCT
+	LimiteInferior  :LREAL;
+	LimiteSuperior :LREAL ;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

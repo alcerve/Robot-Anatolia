@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
+  <DUT Name="Es_PosPasillo" Id="{7eaab35f-85f5-46e4-a572-87f4d94a8bdf}">
+    <Declaration><![CDATA[TYPE Es_PosPasillo :
+STRUCT
+	MitadCoordenadas : LREAL ;
+	VentanaControl	 : LREAL ;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

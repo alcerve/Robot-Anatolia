@@ -16,9 +16,12 @@ VAR
 	OkEstacionFinPiking						: BOOL;
 	VentanaPosCabeza						: REAL;
 	PX_GripPresenceFiltrata					: BOOL;
-	IniFor: UINT;
-	FinFor: UINT;
-	cabePos: UINT;
+	IniFor									: UINT;
+	FinFor									: UINT;
+	cabePos									: UINT;
+	PasilloA								: Es_PosPasillo ;
+	PasilloB								: Es_PosPasillo ;
+	
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -38,6 +41,14 @@ FOR CavalletesEstacionesRobot := 1 TO MAXAREAPRESENT DO
 	IF	HMI_WorkAreaDataPicking[CavalletesEstacionesRobot].Typology = CAVALLETTO THEN 
 		// añado Posicion que es caballete y calculo los pasillos con respecto al soporte mas ancho
 		PosCavalleteEnRobot[CavalletesEstacionesRobot] := CAVALLETTO ;
+		
+		EspaciosPasillosCavallete.CoordenadaspasilloA.LimiteInferior :=  WorkArea^[CavalletesEstacionesRobot].Y       ;
+		EspaciosPasillosCavallete.CoordenadaspasilloA.LimiteSuperior :=  WorkArea^[CavalletesEstacionesRobot].Y + OFFSET_POSTAZIONE_LEGNO ;
+		
+		EspaciosPasillosCavallete.CoordenadaspasilloB.LimiteInferior := EspaciosPasillosCavallete.CoordenadaspasilloA.LimiteSuperior+ 
+													RequestPickingListFromHMIWorkArea[CavalletesEstacionesRobot].SupportVertCav.YDim ;
+		EspaciosPasillosCavallete.CoordenadaspasilloB.LimiteSuperior := WorkSpace.Y-5 ;											
+		
 		CoordenadaPasillo0_PosRobot_Y 		:= WorkArea^[CavalletesEstacionesRobot].Y + OFFSET_POSTAZIONE_LEGNO   
 														-	Dimensioni_Pinza.Spessore - INGOMBRO_RISCONTRO_FRAME  ;		
 		CoordenadaPasillo180_PosRobot_Y 	:= MAX (CoordenadaPasillo180_PosRobot_Y 
@@ -59,6 +70,9 @@ FOR CavalletesEstacionesRobot := 1 TO MAXAREAPRESENT DO
 				PosCavalleteEnRobot[CavalletesEstacionesRobot] :=  CASSA_STANDARD  ;
 			2:
 				PosCavalleteEnRobot[CavalletesEstacionesRobot] :=  BUNDLE ;
+				maxMovYNegEnBundel := WorkArea^[CavalletesEstacionesRobot].Y +
+							RequestPickingListFromHMIWorkArea[CavalletesEstacionesRobot].SupportVertCav.YDim +
+														150 ;
 			3:
 				PosCavalleteEnRobot[CavalletesEstacionesRobot] :=  CAVALLETTO  ;
 			4:
@@ -329,7 +343,10 @@ END_IF
 
 IF RobotCentroPosX THEN 
 	EjexEnPosicion  := WorkArea^[PosRobot].X ;
-	ELSE
+	SoportePosicionRobot := WorkAreaState^[PosRobot].Supporto.Tipologia ;
+ELSE
+	SoportePosicionRobot := e_Tipo_Pallet.NOT_DEFINED ;	
+	
 	EjexEnPosicion := 0;	
 	IF PosRobot = 0 THEN 
 		FOR cabePos  := 1 TO 2 DO
@@ -384,27 +401,75 @@ IF PosicionJPplace <> PosicionJPpick  OR PosicionJActual <> PosicionJPpick THEN
 	AngulosDiferentes := FALSE ;	
 END_IF
 
+
+pasilloA.MitadCoordenadas := EspaciosPasillosCavallete.CoordenadaspasilloA.LimiteInferior +   ((EspaciosPasillosCavallete.CoordenadaspasilloA.LimiteSuperior -
+									EspaciosPasillosCavallete.CoordenadaspasilloA.LimiteInferior) / 2 );
+PasilloA.VentanaControl := (EspaciosPasillosCavallete.CoordenadaspasilloA.LimiteSuperior -
+									EspaciosPasillosCavallete.CoordenadaspasilloA.LimiteInferior) ;									
+
 PosAcEjeY.PosActual_0Grados :=  TFAsseInFinestra(Posizione_Attuale := Modules^.AX_Y.Ax^.Status.ActPosition,
-					 Posizione_Finale := Programma_Y[Y_PosPasillo0grados].Quota_Destinazione ,FinestraDiControllo := 30.0 ) ;
+					 Posizione_Finale := pasilloA.MitadCoordenadas ,FinestraDiControllo := PasilloA.VentanaControl ) ;
+					 
+pasilloB.MitadCoordenadas := EspaciosPasillosCavallete.CoordenadaspasilloB.LimiteInferior +   ((EspaciosPasillosCavallete.CoordenadaspasilloB.LimiteSuperior -
+									EspaciosPasillosCavallete.CoordenadaspasilloB.LimiteInferior) / 2 );
+PasilloB.VentanaControl := (EspaciosPasillosCavallete.CoordenadaspasilloB.LimiteSuperior -
+									EspaciosPasillosCavallete.CoordenadaspasilloB.LimiteInferior) ;									
+
  
 PosAcEjeY.PosActual_180Grados := TFAsseInFinestra(Posizione_Attuale := Modules^.AX_Y.Ax^.Status.ActPosition,
- 						Posizione_Finale := Programma_Y[Y_PosPasillo180grados].Quota_Destinazione ,FinestraDiControllo := 30.0 ) ;
+ 						Posizione_Finale := pasilloB.MitadCoordenadas ,FinestraDiControllo := PasilloB.VentanaControl ) ;
  
  PosAcEjeY.PosActualFueraIngombroCAL := TFAsseInFinestra(Posizione_Attuale := Modules^.AX_Y.Ax^.AxRef^.NcToPlc.ActPos ,
- Posizione_Finale := Programma_Y[Y_PosFuoriIngombroVuotoLastra].Quota_Destinazione ,FinestraDiControllo := 30.0 );]]></ST>
+ Posizione_Finale := Programma_Y[Y_PosFuoriIngombroVuotoLastra].Quota_Destinazione ,FinestraDiControllo := 30.0 );
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ IF WorkAreaState^[PosRobot].Supporto.Tipologia = BUNDLE THEN
+		robot_pos_Bundel := TRUE ;
+	ELSE
+		robot_pos_Bundel := FALSE ;
+	END_IF
+	IF WorkAreaState^[PosCabeza].Supporto.Tipologia = BUNDLE THEN
+		Cabeza_pos_Bundel := TRUE ;
+	ELSE
+		Cabeza_pos_Bundel := FALSE ;
+	END_IF
+	IF WorkAreaState^[PosCabeza2].Supporto.Tipologia = BUNDLE THEN
+		Cabeza2_pos_Bundel := TRUE ;
+	ELSE
+		Cabeza2_pos_Bundel := FALSE ;
+	END_IF
+	
+	
+	IF (robot_pos_Bundel OR Cabeza_pos_Bundel OR Cabeza2_pos_Bundel) AND
+		Modules^.AX_Y.Ax^.AxRef^.NcToPlc.ActPos < maxMovYNegEnBundel THEN
+		BloqueRapidaBundel := TRUE ;
+	ELSE
+		BloqueRapidaBundel := FALSE ;
+	END_IF
+	]]></ST>
     </Implementation>
     <LineIds Name="PrgEstadoPosicionRobot">
       <LineId Id="6" Count="7" />
       <LineId Id="5" Count="0" />
       <LineId Id="15" Count="4" />
       <LineId Id="358" Count="0" />
-      <LineId Id="20" Count="14" />
+      <LineId Id="20" Count="0" />
+      <LineId Id="423" Count="1" />
+      <LineId Id="426" Count="4" />
+      <LineId Id="425" Count="0" />
+      <LineId Id="21" Count="13" />
       <LineId Id="394" Count="1" />
       <LineId Id="400" Count="0" />
       <LineId Id="397" Count="0" />
       <LineId Id="401" Count="0" />
       <LineId Id="398" Count="0" />
       <LineId Id="402" Count="0" />
+      <LineId Id="431" Count="2" />
       <LineId Id="399" Count="0" />
       <LineId Id="403" Count="2" />
       <LineId Id="396" Count="0" />
@@ -425,7 +490,11 @@ PosAcEjeY.PosActual_180Grados := TFAsseInFinestra(Posizione_Attuale := Modules^.
       <LineId Id="367" Count="0" />
       <LineId Id="112" Count="60" />
       <LineId Id="355" Count="1" />
-      <LineId Id="173" Count="132" />
+      <LineId Id="173" Count="130" />
+      <LineId Id="482" Count="0" />
+      <LineId Id="304" Count="0" />
+      <LineId Id="480" Count="1" />
+      <LineId Id="305" Count="0" />
       <LineId Id="391" Count="0" />
       <LineId Id="406" Count="0" />
       <LineId Id="410" Count="1" />
@@ -439,8 +508,21 @@ PosAcEjeY.PosActual_180Grados := TFAsseInFinestra(Posizione_Attuale := Modules^.
       <LineId Id="412" Count="0" />
       <LineId Id="407" Count="1" />
       <LineId Id="392" Count="1" />
-      <LineId Id="306" Count="40" />
+      <LineId Id="306" Count="32" />
+      <LineId Id="438" Count="1" />
+      <LineId Id="437" Count="0" />
+      <LineId Id="440" Count="2" />
+      <LineId Id="339" Count="2" />
+      <LineId Id="448" Count="0" />
+      <LineId Id="444" Count="3" />
+      <LineId Id="443" Count="0" />
+      <LineId Id="342" Count="4" />
       <LineId Id="67" Count="0" />
+      <LineId Id="449" Count="6" />
+      <LineId Id="457" Count="18" />
+      <LineId Id="477" Count="2" />
+      <LineId Id="476" Count="0" />
+      <LineId Id="456" Count="0" />
     </LineIds>
   </POU>
 </TcPlcObject>

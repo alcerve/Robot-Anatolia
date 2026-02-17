@@ -23,6 +23,7 @@
     <Folder Include="Data types\Alberto\Estructuras\Es_FormacionCaballete" />
     <Folder Include="Data types\Alberto\Estructuras\Es_FormacionCaballete\EstructuraCaballetePiking" />
     <Folder Include="Data types\Alberto\Estructuras\Es_PosiconEjes" />
+    <Folder Include="Data types\Alberto\Estructuras\ZonaPasillosCaballete" />
     <Folder Include="Data types\Alberto\Funciones" />
     <Folder Include="Data types\Alberto\BloqueFunciones" />
     <Folder Include="Data types\Alberto\Enumeraciones" />
@@ -185,6 +186,15 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Data types\Alberto\Estructuras\ProgramaEjecucion.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Data types\Alberto\Estructuras\ZonaPasillosCaballete\Es_PasillosCaballete.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Data types\Alberto\Estructuras\ZonaPasillosCaballete\Es_PosPasillo.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Data types\Alberto\Estructuras\ZonaPasillosCaballete\Es_VentanaPasillo.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Data types\Alberto\Funciones\FuncionesFormaciones\Fun_CalculoCoordenadasFinalesFormacion.TcPOU">

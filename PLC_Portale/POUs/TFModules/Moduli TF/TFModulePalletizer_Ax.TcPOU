@@ -1028,7 +1028,7 @@ CASE CmdExe.Code OF
 						IF NOT Programma^.DisabilitaTasteggio AND SIMULAZIONE_NO_HW THEN
 							QuotaAsseLetturaTasteggio := Ax^.Status.ActPosition;
 							RegistroCotaApolloY := 1 ;
-						ELSIF Programma^.DisabilitaTasteggio AND (Programma^.ID = 102 OR Programma^.ID = 101)  THEN
+						ELSIF (Programma^.DisabilitaTasteggio OR ( NOT Programma^.DisabilitaTasteggio AND NOT PxSimulatoTasteggioSpazio  ))AND (Programma^.ID = 102 OR Programma^.ID = 101)  THEN
 							QuotaAsseLetturaTasteggio := Ax^.Status.ActPosition;
 							RegistroCotaApolloY := 2 ;
 						END_IF

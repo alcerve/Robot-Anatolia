@@ -183,7 +183,7 @@ IF MachinePalletizerInitVariables THEN
 	(* Spazio di lavoro *)
 	(***********************************************************************************************************************************************************************************)
 	WorkSpace.X := 33345;
-	WorkSpace.Y := 3300; // 3120
+	WorkSpace.Y := 3120; // 3120
 	WorkSpace.Z := 1730;
 	(***********************************************************************************************************************************************************************************)
 	(* Quote Punto di Prelievo 1 *)
@@ -1939,7 +1939,7 @@ IF MachinePalletizer_TF.IN.Mode.Man AND
 		TFCommandSend(CmdMAN,ParametersArray,MachinePalletizer_TF.Modules^.AX_Y.Cmd);
 	END_IF
 	
-	MachinePalletizer_TF.ManCmd^.y.BolqueoJogFast := RobotWorkAreaCavallete OR CabezaWorkAreaCavallete OR CabezaWorkAreaCavallete1 ;
+	MachinePalletizer_TF.ManCmd^.y.BolqueoJogFast := RobotWorkAreaCavallete OR CabezaWorkAreaCavallete OR CabezaWorkAreaCavallete1 OR BloqueRapidaBundel ;
 
 	(* Z *)
 	IF ManCmdZHomeTRIG AND MachinePalletizer_TF.Modules^.AX_Z.CmdExe.Code = CmdNOP THEN
@@ -8108,7 +8108,8 @@ END_IF
       <LineId Id="675" Count="1" />
       <LineId Id="1011" Count="0" />
       <LineId Id="678" Count="21" />
-      <LineId Id="1015" Count="1" />
+      <LineId Id="1022" Count="0" />
+      <LineId Id="1016" Count="0" />
       <LineId Id="700" Count="128" />
       <LineId Id="926" Count="0" />
       <LineId Id="938" Count="1" />

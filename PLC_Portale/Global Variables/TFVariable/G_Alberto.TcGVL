@@ -92,6 +92,10 @@
 	CentroMastilCabeza						: BOOL;
 	PoxXCentroMastil						: LREAL;
 	InterpolarMovimiento					: BOOL;
+	robot_pos_Bundel: BOOL;
+	Cabeza_pos_Bundel: BOOL;
+	Cabeza2_pos_Bundel: BOOL;
+	BloqueRapidaBundel: BOOL;
 END_VAR
 VAR_GLOBAL PERSISTENT
 	
@@ -154,6 +158,10 @@ VAR_GLOBAL PERSISTENT
 	ProgramasEnEjecucionDepLastra 			: E_UlProgramaEjes ;
 	direcPas25								: BOOL;
 	HabiPreVerticalPos						: ARRAY [0..1000] OF BOOL ;
+	
+	EspaciosPasillosCavallete						:Es_PasillosCaballete ;
+	maxMovYNegEnBundel								: LREAL ;
+	SoportePosicionRobot 						:  e_Tipo_Pallet ;
 END_VAR
 
 ]]></Declaration>
