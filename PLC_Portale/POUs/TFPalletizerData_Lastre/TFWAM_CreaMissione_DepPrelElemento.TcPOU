@@ -1033,7 +1033,7 @@ CASE VERSO_PALLETTIZZATORE OF
 					END_IF								
 					
 											
-					Quota_ApproccioDestZ 	:= Quota_DestZ; 			(* Quota di deposito Z *)
+					Quota_ApproccioDestZ 	:= Quota_DestZ + 30; 			(* Quota di deposito Z *)
 										
 					Quota_ApproccioDestJ	:= Quota_DestJ;				(* Quota di deposito J *)			
 				(*******************************************************************************************************************)						

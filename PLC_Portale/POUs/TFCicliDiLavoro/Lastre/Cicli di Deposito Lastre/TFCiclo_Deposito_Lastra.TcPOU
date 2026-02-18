@@ -862,6 +862,7 @@ IF NOT InterrompiCiclo THEN
 					Programma_J[J_PosFuoriIngombro].Stato = INTERROTTO THEN
 						Ciclo^.Passo := 40;										
 				ELSE
+					
 					IF StepInto THEN
 						TFParametersArrayClear(ADR(ParametersArray));
 						Programma_Y[Y_PosStartLentaDepositoLastra].Stato 			:= DA_ESEGUIRE;
@@ -882,6 +883,7 @@ IF NOT InterrompiCiclo THEN
 						Ciclo^.Passo := 41;
 						STEPDone := FALSE;
 					END_IF
+					
 				END_IF
 			
 			(* Case 41 - Vado a quota di finale con Z *)
@@ -1566,9 +1568,13 @@ END_IF]]></ST>
       <LineId Id="1849" Count="2" />
       <LineId Id="2093" Count="0" />
       <LineId Id="2138" Count="1" />
-      <LineId Id="2144" Count="17" />
+      <LineId Id="2144" Count="7" />
+      <LineId Id="3888" Count="0" />
+      <LineId Id="2152" Count="9" />
       <LineId Id="2448" Count="0" />
-      <LineId Id="2162" Count="10" />
+      <LineId Id="2162" Count="8" />
+      <LineId Id="3889" Count="0" />
+      <LineId Id="2171" Count="1" />
       <LineId Id="2193" Count="1" />
       <LineId Id="3015" Count="1" />
       <LineId Id="2195" Count="6" />

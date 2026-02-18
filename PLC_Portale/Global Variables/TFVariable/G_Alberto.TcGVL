@@ -96,6 +96,7 @@
 	Cabeza_pos_Bundel: BOOL;
 	Cabeza2_pos_Bundel: BOOL;
 	BloqueRapidaBundel: BOOL;
+	Mision90Grados: BOOL;
 END_VAR
 VAR_GLOBAL PERSISTENT
 	
