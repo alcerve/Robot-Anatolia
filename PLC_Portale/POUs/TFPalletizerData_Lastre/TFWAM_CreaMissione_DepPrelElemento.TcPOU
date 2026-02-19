@@ -5,21 +5,23 @@
 FUNCTION_BLOCK TFWAM_CreaMissione_DepPrelElemento
 VAR_INPUT
 
-	NPosInLavoro	: UINT; //Numero Postazione di depositio
-	Angolo_Destinazione : LREAL; //Angolo di destinazione dell'elemento
+	NPosInLavoro			: UINT; //Numero Postazione di depositio
+	Angolo_Destinazione 	: LREAL; //Angolo di destinazione dell'elemento
 	
-	PosizioneAttuale_X : LREAL; //Posizione attuale asse X
+	PosizioneAttuale_X 		: LREAL; //Posizione attuale asse X
 	
-	TipologiaTraiettoria : e_Tipo_Traiettoria; //Tipologia Traiettoria: con o senza approccio
+	TipologiaTraiettoria 	: e_Tipo_Traiettoria; //Tipologia Traiettoria: con o senza approccio
 	
-	CicloDiPRelievo : BOOL;//Indica se la tipologia di ciclo è un prelievo
+	TipologiaMision			: E_TipoCrearMision ; // Tipo De mision efectuar
+	
+	CicloDiPRelievo 		: BOOL;//Indica se la tipologia di ciclo è un prelievo
 		
-	Apprendimento : TFMachinePalletizer_CoordinateApprendimento;
+	Apprendimento 			: TFMachinePalletizer_CoordinateApprendimento;
 	
-	Offset_Apprendimento_X : REAL; //Offset X Apprendimento
-	Offset_Apprendimento_Y : REAL; //Offset Y Apprendimento
-	Offset_Apprendimento_Z : REAL; //Offset Z Apprendimento
-	Offset_Apprendimento_J : REAL; //Offset J Apprendimento
+	Offset_Apprendimento_X 	: REAL; //Offset X Apprendimento
+	Offset_Apprendimento_Y 	: REAL; //Offset Y Apprendimento
+	Offset_Apprendimento_Z 	: REAL; //Offset Z Apprendimento
+	Offset_Apprendimento_J 	: REAL; //Offset J Apprendimento
 	
 	Quota_PostX		: LREAL; //Quota X Postazione
 	Quota_PostY		: LREAL; //Quota Y Postazione
@@ -959,10 +961,10 @@ CASE VERSO_PALLETTIZZATORE OF
 				(************************************************ QUOTE APPROCCIO ************************************************)
 				(*****************************************************************************************************************)										
 					Quota_ApproccioDestX	:= Quota_DestX;				(* Quota di deposito X *)
-					IF 	NOT Temp_Bool[20] THEN 
-						Quota_ApproccioDestY 	:= Quota_DestY  + 30; 			(* Quota di deposito Y *)
+					IF 	NOT CicloDiPRelievo THEN 
+						Quota_ApproccioDestY 	:= Quota_DestY  ; 			(* Quota di deposito Y *)
 						ELSE 
-						Quota_ApproccioDestY 	:= Quota_DestY; 			(* Quota di deposito Y *)
+						Quota_ApproccioDestY 	:= Quota_DestY  + Offset_Aproximacion.Lastra.Y; 			(* Quota di deposito Y *)
 					END_IF
 								
 					
@@ -1026,14 +1028,17 @@ CASE VERSO_PALLETTIZZATORE OF
 				(************************************************ QUOTE APPROCCIO ************************************************)
 				(*****************************************************************************************************************)										
 					Quota_ApproccioDestX	:= Quota_DestX;				(* Quota di deposito X *)
-					IF 	Apprendimento.Y.Lato0.Stato = APPRENDIMENTO_ESEGUITO THEN
-						Quota_ApproccioDestY 	:= Quota_DestY -100; 			(* Quota di deposito Y *)
-					ELSE	
-						Quota_ApproccioDestY  	:= Quota_DestY -100; 			(* Quota di deposito Y *)	  
-					END_IF								
-					
+					IF CicloDiPRelievo THEN
+						IF 	Apprendimento.Y.Lato0.Stato = APPRENDIMENTO_ESEGUITO THEN
+							Quota_ApproccioDestY 	:= Quota_DestY - Offset_Aproximacion.Lastra.Y; 			(* Quota di deposito Y *)
+						ELSE	
+							Quota_ApproccioDestY  	:= Quota_DestY - Offset_Aproximacion.Lastra.Y; 			(* Quota di deposito Y *)	  
+						END_IF	
+					ELSE
+						Quota_ApproccioDestY :=	Quota_DestY;
+					END_IF
 											
-					Quota_ApproccioDestZ 	:= Quota_DestZ + 30; 			(* Quota di deposito Z *)
+					Quota_ApproccioDestZ 	:= Quota_DestZ + Offset_Aproximacion.Lastra.Z; 			(* Quota di deposito Z *)
 										
 					Quota_ApproccioDestJ	:= Quota_DestJ;				(* Quota di deposito J *)			
 				(*******************************************************************************************************************)						
@@ -1812,11 +1817,14 @@ END_CASE
       <LineId Id="2816" Count="1" />
       <LineId Id="1313" Count="5" />
       <LineId Id="2818" Count="1" />
-      <LineId Id="1319" Count="13" />
+      <LineId Id="1319" Count="12" />
+      <LineId Id="3502" Count="0" />
+      <LineId Id="1332" Count="0" />
       <LineId Id="2822" Count="0" />
       <LineId Id="2821" Count="0" />
       <LineId Id="2823" Count="0" />
       <LineId Id="2820" Count="0" />
+      <LineId Id="3503" Count="1" />
       <LineId Id="1333" Count="9" />
       <LineId Id="2350" Count="11" />
       <LineId Id="2567" Count="0" />

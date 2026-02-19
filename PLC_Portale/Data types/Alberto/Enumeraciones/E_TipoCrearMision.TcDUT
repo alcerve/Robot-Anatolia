@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.11">
+  <DUT Name="E_TipoCrearMision" Id="{d38f97e9-3fa9-4be5-a6dc-4cba3fe04804}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_TipoCrearMision :
+(
+	Coger_Pieza_Wa := 0 ,
+	Dejar_Pieza_Wa := 1
+);
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

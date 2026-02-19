@@ -2271,6 +2271,7 @@ TFWAM_CreaMissione_PrelLastraDaWA(NPosInLavoro				:= Mission^.PPick, //Numero Po
 									Angolo_Destinazione 	:= LatoPrelievo, //Angolo di deposito dell'elemento
 									PosizioneAttuale_X      := ModuleAX_X^.Ax^.Status.ActPosition, //Posizione attuale asse X
 									TipologiaTraiettoria    := TRAIETTORIA_CON_APPROCCIO,//Forming^[WorkAreaState^[cwa].F].PElement[WorkAreaState^[cwa].P].Trajectory,
+									TipologiaMision			:= E_TipoCrearMision.Coger_Pieza_Wa ,
 									Apprendimento			:= WorkAreaState^[Mission^.PPick].Apprendimento,
 									CicloDiPrelievo         := TRUE,
 									HmaxElemento			:= WorkAreaState^[Mission^.PPick].Supporto.HMAX,
@@ -2589,6 +2590,7 @@ TFWAM_CreaMissione_DepLastraDaWA(NPosInLavoro			:= Mission^.PPlace, //Numero Pos
 								PosizioneAttuale_X      := ModuleAX_X^.Ax^.Status.ActPosition, //Posizione attuale asse X
 								TipologiaTraiettoria    := TRAIETTORIA_CON_APPROCCIO,//Forming^[WorkAreaState^[cwa].F].PElement[WorkAreaState^[cwa].P].Trajectory,
 								Apprendimento			:= WorkAreaState^[Mission^.PPlace].Apprendimento,
+								TipologiaMision			:= E_TipoCrearMision.Dejar_Pieza_Wa ,
 								CicloDiPrelievo         := FALSE,
 								HmaxElemento			:= WorkAreaState^[Mission^.PPlace].Supporto.HMAX,
 								
@@ -3391,7 +3393,9 @@ END_IF	]]></ST>
       <LineId Id="1751" Count="0" />
       <LineId Id="1756" Count="29" />
       <LineId Id="1752" Count="3" />
-      <LineId Id="854" Count="26" />
+      <LineId Id="854" Count="5" />
+      <LineId Id="1938" Count="0" />
+      <LineId Id="860" Count="20" />
       <LineId Id="1709" Count="0" />
       <LineId Id="881" Count="34" />
       <LineId Id="1381" Count="0" />
@@ -3545,7 +3549,9 @@ END_IF	]]></ST>
       <LineId Id="1745" Count="0" />
       <LineId Id="1741" Count="0" />
       <LineId Id="1740" Count="0" />
-      <LineId Id="974" Count="61" />
+      <LineId Id="974" Count="5" />
+      <LineId Id="1939" Count="0" />
+      <LineId Id="980" Count="55" />
       <LineId Id="1506" Count="0" />
       <LineId Id="1504" Count="0" />
       <LineId Id="1256" Count="0" />
