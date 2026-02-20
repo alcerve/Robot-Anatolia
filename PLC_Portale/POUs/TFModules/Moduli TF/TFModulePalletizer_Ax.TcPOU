@@ -1024,7 +1024,7 @@ CASE CmdExe.Code OF
 						Ax^.Command.MoveAbsolute := FALSE;
 						AggiornamentoParametriDone := FALSE;			// Reset variabile per aggiornaento parametri asse
 						AggiornamentoLogProgrammiDone := FALSE; 		// Reset variabile per aggiornaento Log dei Programmi
-						Programma^.Stato := TERMINATO;					// Aggiornamento dello stato del programma
+						Programma^.Stato := TERMINATO;
 						IF NOT Programma^.DisabilitaTasteggio AND SIMULAZIONE_NO_HW THEN
 							QuotaAsseLetturaTasteggio := Ax^.Status.ActPosition;
 							RegistroCotaApolloY := 1 ;
@@ -1039,6 +1039,8 @@ CASE CmdExe.Code OF
 						((NOT InterventoPxASpazio AND (NOT Px_Touch) AND TFTimerDone(ADR(TempoFiltroTastatoriOFF))) OR 
 						(PxSimulatoTasteggioSpazio AND InterventoPxASpazio)) THEN  
 							Ax^.Command.MoveAbsolute := FALSE;
+							
+							//Programma^.Stato := TERMINATO;	
 							QuotaAsseLetturaTasteggio := Ax^.Status.ActPosition;
 							RegistroCotaApolloY := 3 ;
 							TFTimerSet(ADR(Timer),TempoRisalitaTastatori,TRUE);
@@ -1074,6 +1076,7 @@ CASE CmdExe.Code OF
 					Ax^.Parameter.TorqueMax		:= AxisPar^.MaxTorque;
 					
 					IF TFTimerDone(ADR(Timer)) THEN
+						DirezionePositivaRicercaTasteggio := AxisPar^.Quota_Destinazione >= Ax^.Status.ActPosition;
 						Ax^.Command.MoveJogPos    	:= NOT DirezionePositivaRicercaTasteggio;
 						Ax^.Command.MoveJogNeg    	:= DirezionePositivaRicercaTasteggio;
 					END_IF
@@ -1393,11 +1396,16 @@ END_IF
       <LineId Id="11279" Count="0" />
       <LineId Id="10811" Count="0" />
       <LineId Id="11193" Count="1" />
-      <LineId Id="10812" Count="5" />
+      <LineId Id="10812" Count="4" />
+      <LineId Id="11414" Count="0" />
+      <LineId Id="11413" Count="0" />
+      <LineId Id="10817" Count="0" />
       <LineId Id="11281" Count="0" />
       <LineId Id="10818" Count="7" />
       <LineId Id="11274" Count="0" />
-      <LineId Id="10826" Count="60" />
+      <LineId Id="10826" Count="23" />
+      <LineId Id="11415" Count="0" />
+      <LineId Id="10850" Count="36" />
       <LineId Id="11275" Count="0" />
       <LineId Id="10887" Count="50" />
       <LineId Id="11276" Count="0" />

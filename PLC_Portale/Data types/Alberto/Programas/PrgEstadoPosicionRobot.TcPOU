@@ -196,7 +196,8 @@ FOR In_PosRobot := 1 TO MAXAREAPRESENT DO
 	IF TFAsseInFinestra(Posizione_Attuale:= Modules^.AX_X.Ax^.AxRef^.NcToPlc.ActPos ,Posizione_Finale:= WorkArea^[In_PosRobot].X ,FinestraDiControllo := 300) THEN
 		PosRobot := In_PosRobot ;
 		RobotCentroPosX := TRUE ;	
-			IF WorkAreaState^[PosRobot].Supporto.Tipologia = CAVALLETTO THEN
+			//IF WorkAreaState^[PosRobot].Supporto.Tipologia = CAVALLETTO THEN
+			IF PosCavalleteEnRobot[PosRobot] = CAVALLETTO THEN
 				EnPosicionCavallete := TRUE ;
 				
 			ELSE
@@ -488,7 +489,9 @@ PosAcEjeY.PosActual_180Grados := TFAsseInFinestra(Posizione_Attuale := Modules^.
       <LineId Id="92" Count="19" />
       <LineId Id="368" Count="2" />
       <LineId Id="367" Count="0" />
-      <LineId Id="112" Count="60" />
+      <LineId Id="112" Count="47" />
+      <LineId Id="505" Count="0" />
+      <LineId Id="160" Count="12" />
       <LineId Id="355" Count="1" />
       <LineId Id="173" Count="130" />
       <LineId Id="482" Count="0" />

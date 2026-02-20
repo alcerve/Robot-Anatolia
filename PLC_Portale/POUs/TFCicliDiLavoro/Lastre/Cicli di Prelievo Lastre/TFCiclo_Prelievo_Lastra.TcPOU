@@ -510,7 +510,7 @@ IF NOT InterrompiCiclo THEN
 				ELSE
 					IF Programma_X[ProgramasEnEjecucionPreLastra.ProEnEjecucionX].Stato 	= TERMINATO AND
 						Programma_Y[ProgramasEnEjecucionPreLastra.ProEnEjecucionY].Stato	= TERMINATO AND
-						(Programma_J[ProgramasEnEjecucionPreLastra.ProEnEjecucionJ].Stato 			= TERMINATO OR 
+						(Programma_J[ProgramasEnEjecucionPreLastra.ProEnEjecucionZ].Stato 			= TERMINATO OR 
 							Programma_J[ProgramasEnEjecucionPreLastra.ProEnEjecucionJ].Stato 				= TERMINATO)  AND
 						
 						(Programma_Z[ProgramasEnEjecucionPreLastra.ProEnEjecucionZ].Stato = TERMINATO OR 
@@ -543,7 +543,7 @@ IF NOT InterrompiCiclo THEN
 				
 			(* Case 150 - Tasteggio in direzione Z *)
 			150: 
-				IF Programma_Z[Z_PosStartLentaPrelievoLastra].Stato = INTERROTTO THEN
+				IF Programma_Z[ProgramasEnEjecucionPreLastra.ProEnEjecucionZ].Stato = INTERROTTO THEN
 					Ciclo^.Passo := 150;									
 				ELSE
 					IF StepInto THEN
@@ -1038,12 +1038,18 @@ IF NOT InterrompiCiclo THEN
 												 EXIT ; 
 												
 											 ELSIF PosicionJPpick = 180 THEN 
-												 IF PikingConCavallete THEN
+												 IF PikingConCavallete and not RobotCentroPosX THEN
 													 Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionRobotGiroPieza ;
 													 EXIT ;
 												ELSE
-													Tipo_MovimientoPaso25 := E_PosicionPreLastar.posicionRobotGiroCabeza ;
-												 	EXIT ;
+													IF RobotCentroPosX THEN
+														Tipo_MovimientoPaso25 := E_PosicionPreLastar.posicionRobotGiroCabeza ;
+												 		EXIT ;
+													ELSE
+														Tipo_MovimientoPaso25 := E_PosicionPreLastar.posicionRobotGiroCabeza ;
+												 		EXIT ;
+													END_IF
+													
 												END_IF	
 	 										 ELSIF PosicionJPpick = 0 THEN 
 												  Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionPasilloForzado0Grados ;
@@ -1213,23 +1219,26 @@ IF NOT InterrompiCiclo THEN
 												END_IF
 												;
 											180:
-												CASE SoportePosInicio OF
-													BUNDLE :
 													
-													CAVALLETTO :
-													
-													TELAIO_PIANO:	
-														IF PosAcEjeY.PosActual_0Grados THEN
+												IF PosAcEjeY.PosActual_0Grados AND PosicionJPpick = 0 THEN
+													CASE WorkAreaState[Mission^.PPick].Supporto.Tipologia OF 
+														CAVALLETTO :
+															Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionPasilloForzado0Grados ;
+															EXIT ;
+														BUNDLE :
 															Tipo_MovimientoPaso25 := E_PosicionPreLastar.Pasillo0gradosAngulo180 ;
 															EXIT ;
-														ELSIF PosAcEjeY.PosActual_180Grados  THEN 
-															Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionPasilloForzado180Grados;
-															EXIT ;
-														END_IF
+													END_CASE
+													Tipo_MovimientoPaso25 := E_PosicionPreLastar.Pasillo0gradosAngulo180 ;
+													EXIT ;
+												ELSIF PosAcEjeY.PosActual_180Grados AND PosicionJPpick = 180  THEN 
+													Tipo_MovimientoPaso25 := E_PosicionPreLastar.PosicionPasilloForzado180Grados;
+													EXIT ;
+												END_IF
 													
 													
 														
-												END_CASE
+												
 												;
 										END_CASE
 									END_IF
@@ -2836,7 +2845,12 @@ END_IF]]></ST>
       <LineId Id="3497" Count="0" />
       <LineId Id="3499" Count="0" />
       <LineId Id="3205" Count="0" />
-      <LineId Id="4502" Count="1" />
+      <LineId Id="4518" Count="0" />
+      <LineId Id="4523" Count="1" />
+      <LineId Id="4519" Count="0" />
+      <LineId Id="4521" Count="1" />
+      <LineId Id="4520" Count="0" />
+      <LineId Id="4502" Count="0" />
       <LineId Id="4500" Count="0" />
       <LineId Id="3201" Count="0" />
       <LineId Id="3501" Count="1" />
@@ -2952,15 +2966,15 @@ END_IF]]></ST>
       <LineId Id="3917" Count="5" />
       <LineId Id="3916" Count="0" />
       <LineId Id="3896" Count="1" />
-      <LineId Id="3899" Count="1" />
-      <LineId Id="3912" Count="0" />
-      <LineId Id="3902" Count="0" />
-      <LineId Id="3911" Count="0" />
       <LineId Id="3903" Count="0" />
-      <LineId Id="4459" Count="0" />
-      <LineId Id="4462" Count="0" />
-      <LineId Id="4468" Count="0" />
-      <LineId Id="4465" Count="2" />
+      <LineId Id="4504" Count="0" />
+      <LineId Id="4510" Count="1" />
+      <LineId Id="4515" Count="0" />
+      <LineId Id="4517" Count="0" />
+      <LineId Id="4513" Count="1" />
+      <LineId Id="4516" Count="0" />
+      <LineId Id="4512" Count="0" />
+      <LineId Id="4505" Count="4" />
       <LineId Id="4463" Count="0" />
       <LineId Id="4460" Count="1" />
       <LineId Id="3906" Count="0" />
