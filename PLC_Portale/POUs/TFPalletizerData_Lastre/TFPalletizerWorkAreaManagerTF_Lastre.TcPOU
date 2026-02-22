@@ -2414,7 +2414,7 @@ ELSIF LatoPrelievo = 0 THEN
 	Z_PuntoPrelievo180Bundle    := Mission^.ZPick ;
 	IF Mission^.YDim  < 1300 THEN
 			Mission^.YPick 				:= Mission^.YPick ; // +100 ;   //pequeña a 0                     // + 50 (*+ 50 *);
-			Mission^.ZPick				:= Mission^.ZPick + (20) ; // pieza pequeña
+			Mission^.ZPick				:= Mission^.ZPick + (40) ; // pieza pequeña
 			Mission^.ZPickApproach		:= Mission^.ZPick;
 		ELSE
 			Mission^.YPick 				:= Mission^.YPick +10 ;//+ (Dimensioni_Pinza.DimTraveVerticale /2) ; //+ 100; // + 50 (*+ 50 *);
