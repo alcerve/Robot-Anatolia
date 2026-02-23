@@ -2436,10 +2436,20 @@ END_IF
 IF WorkareaState^[Mission^.PPlace].Supporto.Tipologia = e_Tipo_Pallet.CAVALLETTO THEN //Se ho in prelievo il supporto di tipo cavalletto
 	
 	AguloDeDeposito := FunLadoTrabajoCaballete(Piezas_LadoA := 
+						WorkAreaState^[Mission^.PPlace].P_Cava.HMI_NumeroPezziPresentiPostazione_A_Cavaleto -1 , 
+								Piezas_Ladob := WorkAreaState^[Mission^.PPlace].P_Cava.HMI_NumeroPezziPresentiPostazione_B_Cavaleto -1  ,
+									Recoger := FALSE ,dejar := TRUE, GestionLadoTrabajo := WorkareaState^[Mission^.PPlace].Supporto.TipoTrabajoLado_Cavallete ,
+										GestionDescargaCaballete := ADR(GestionCargaCaballete) );
+	(*
+	AguloDeDeposito := FunLadoTrabajoCaballete(Piezas_LadoA := 
 						HMI_NumeroPezziPresentiCavallete[Mission^.PPlace].HMI_NumeroPezziPresentiPostazione_A_Cavaleto , 
 								Piezas_Ladob := HMI_NumeroPezziPresentiCavallete[Mission^.PPlace].HMI_NumeroPezziPresentiPostazione_B_Cavaleto ,
 									Recoger := FALSE ,dejar := TRUE, GestionLadoTrabajo := WorkareaState^[Mission^.PPlace].Supporto.TipoTrabajoLado_Cavallete ,
 										GestionDescargaCaballete := ADR(GestionCargaCaballete) );
+
+
+	*)
+
 	LatoDeposito := AguloDeDeposito ;
 
 	IF FALSE THEN
@@ -3480,7 +3490,12 @@ END_IF	]]></ST>
       <LineId Id="1899" Count="2" />
       <LineId Id="1896" Count="0" />
       <LineId Id="1923" Count="0" />
-      <LineId Id="1897" Count="1" />
+      <LineId Id="1897" Count="0" />
+      <LineId Id="1958" Count="3" />
+      <LineId Id="1952" Count="2" />
+      <LineId Id="1956" Count="1" />
+      <LineId Id="1951" Count="0" />
+      <LineId Id="1898" Count="0" />
       <LineId Id="1895" Count="0" />
       <LineId Id="1703" Count="0" />
       <LineId Id="926" Count="1" />
