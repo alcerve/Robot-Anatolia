@@ -5815,10 +5815,14 @@ IF HMI_Forming_FormaturaAttivataWa[NumPostazioneDeposito] AND NOT FormacionesCal
 							CASE  WorkAreaState[calfor].Supporto.Tipologia OF
 								LEGNO_PIANO :
 									HMI_Formatura.HMI_Forming_Supporto.Tipologia		:= e_Tipo_Pallet.CASSA_STANDARD;
+									TFCalcoloFormaturaWA[CalFor].Supporto.Tipologia 	:= CASSA_STANDARD;
 												;
 								TELAIO_PIANO : 
 									HMI_Formatura.HMI_Forming_Supporto.Tipologia		:= e_Tipo_Pallet.CASSA_STANDARD;	 
-												   
+									TFCalcoloFormaturaWA[CalFor].Supporto.Tipologia 	:= CASSA_STANDARD;	
+								CASSA_STANDARD :	
+									HMI_Formatura.HMI_Forming_Supporto.Tipologia		:= e_Tipo_Pallet.CASSA_STANDARD;	 
+									TFCalcoloFormaturaWA[CalFor].Supporto.Tipologia 	:= CASSA_STANDARD;		   
 												;
 								BUNDLE:
 									TFCalcoloFormaturaWA[CalFor].Supporto.YDim											:= WorkAreaState[CalFor].Supporto.YDim*2;
@@ -9198,8 +9202,10 @@ END_IF
       <LineId Id="6476" Count="0" />
       <LineId Id="6157" Count="19" />
       <LineId Id="6674" Count="0" />
+      <LineId Id="6917" Count="0" />
       <LineId Id="6177" Count="1" />
       <LineId Id="6675" Count="1" />
+      <LineId Id="6918" Count="2" />
       <LineId Id="6179" Count="2" />
       <LineId Id="6463" Count="0" />
       <LineId Id="6182" Count="5" />

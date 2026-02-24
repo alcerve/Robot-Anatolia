@@ -829,12 +829,26 @@ IF NOT InterrompiCiclo THEN
 					//IF TFStateCodeGet(Modules^.Pinza.State) = StateUNLOAD_END THEN
 					IF StepInto THEN
 						IF PinzaVerticale THEN
-							Programma_Y[Y_PosFuoriIngombroVuotoLastra].Stato 				:= DA_ESEGUIRE;
-								//Programma_Y[Y_PosFuoriIngombroVuotoLastra].InterpolaAsse 		:= INTERPOLAZIONE_ASSE;
-								Programma_Y[Y_PosFuoriIngombroVuotoLastra].InterpolaAsse 		:= No_INTERPOLAZIONE_ASSE;
-								ProgrammaToModule_Y 									:= Programma_Y[Y_PosFuoriIngombroVuotoLastra];
-								ProgramasEnEjecucionPreLastra.ProEnEjecucionY      				:= Y_PosFuoriIngombroVuotoLastra ;
-							
+								IF	WorkAreaState[PosRobot].Supporto.Tipologia <> CAVALLETTO THEN 
+										Programma_Y[Y_PosFuoriIngombroVuotoLastra].Stato 				:= DA_ESEGUIRE;
+										//Programma_Y[Y_PosFuoriIngombroVuotoLastra].InterpolaAsse 		:= INTERPOLAZIONE_ASSE;
+										Programma_Y[Y_PosFuoriIngombroVuotoLastra].InterpolaAsse 		:= No_INTERPOLAZIONE_ASSE;
+										ProgrammaToModule_Y 									:= Programma_Y[Y_PosFuoriIngombroVuotoLastra];
+										ProgramasEnEjecucionPreLastra.ProEnEjecucionY      				:= Y_PosFuoriIngombroVuotoLastra ;
+								ELSIF WorkAreaState[PosRobot].Supporto.Tipologia = CAVALLETTO  THEN 
+										IF PosAcEjeY.PosActual_180Grados THEN
+											Programma_Y[Y_PosPasillo180grados].Stato 			:= DA_ESEGUIRE;
+											Programma_Y[Y_PosPasillo180grados].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
+											ProgrammaToModule_Y 								:= Programma_Y[Y_PosPasillo180grados];
+											ProgramasEnEjecucionPreLastra.ProEnEjecucionY := Y_PosPasillo180grados ;
+										END_IF
+										IF PosAcEjeY.PosActual_0Grados THEN 
+											Programma_Y[Y_PosPasillo0grados].Stato 			:= DA_ESEGUIRE;
+											Programma_Y[Y_PosPasillo0grados].InterpolaAsse 	:= No_INTERPOLAZIONE_ASSE;
+											ProgrammaToModule_Y 								:= Programma_Y[Y_PosPasillo0grados];
+											ProgramasEnEjecucionPreLastra.ProEnEjecucionY := Y_PosPasillo0grados ;	
+										END_IF
+								END_IF	
 								//Modificacion  control pasos 
 								ControlPreLastatra.IndicPasosMision := ControlPreLastatra.IndicPasosMision +1 ;
 								ControlPreLastatra.PasosPrelievoLastra[ControlPreLastatra.IndiceMision , ControlPreLastatra.IndicPasosMision] := Ciclo^.Passo ;
@@ -1679,7 +1693,7 @@ IF NOT InterrompiCiclo THEN
 						STEPDone := TRUE ;
 							//	IF EjeYPosFueraIngombro OR (ProgramaEjes.EjeY = 128 AND EjeYPos0Ingombro) OR  (ProgramaEjes.EjeY = 129 AND EjeYPos180Ingombro)
 							//				AND Temp_Bool[51]  AND STEPDone THEN
-							IF STEPDone THEN 
+							IF STEPDone  THEN 
 								
 									Programma_Y[Y_PosFuoriIngombroVuotoLastra].Stato 				:= DA_ESEGUIRE;
 									//Programma_Y[Y_PosFuoriIngombroVuotoLastra].InterpolaAsse 		:= INTERPOLAZIONE_ASSE;
@@ -2723,8 +2737,15 @@ END_IF]]></ST>
       <LineId Id="4086" Count="0" />
       <LineId Id="4088" Count="0" />
       <LineId Id="4457" Count="0" />
+      <LineId Id="4525" Count="0" />
       <LineId Id="4105" Count="3" />
-      <LineId Id="4092" Count="6" />
+      <LineId Id="4092" Count="0" />
+      <LineId Id="4526" Count="1" />
+      <LineId Id="4536" Count="2" />
+      <LineId Id="4528" Count="2" />
+      <LineId Id="4533" Count="2" />
+      <LineId Id="4531" Count="1" />
+      <LineId Id="4093" Count="5" />
       <LineId Id="4458" Count="0" />
       <LineId Id="4099" Count="0" />
       <LineId Id="4102" Count="2" />

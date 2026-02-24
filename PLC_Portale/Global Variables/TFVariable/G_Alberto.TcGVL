@@ -164,6 +164,9 @@ VAR_GLOBAL PERSISTENT
 	maxMovYNegEnBundel								: LREAL ;
 	SoportePosicionRobot 							:  e_Tipo_Pallet ;
 	Offset_Aproximacion								: OffsetDistacco ;
+	
+	aa : BOOL;
+	
 END_VAR
 
 ]]></Declaration>

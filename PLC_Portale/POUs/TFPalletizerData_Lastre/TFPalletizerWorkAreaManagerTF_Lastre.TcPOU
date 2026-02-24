@@ -2388,7 +2388,7 @@ IF LatoPrelievo = 180 THEN
 		Z_PuntoPrelievo180Bundle    := Mission^.ZPick ;
 		IF Mission^.YDim  < 1300 THEN
 				Mission^.YPick 				:= Mission^.YPick  ; //(Dimensioni_Pinza.DimTraveVerticale -35) ;//(Dimensioni_Pinza.DimTraveVerticale /2) (*-70*)  ;	// modificado = 200
-				Mission^.ZPick				:= Mission^.ZPick + (40) ;
+				Mission^.ZPick				:= Mission^.ZPick + (30) ;
 				Mission^.ZPickApproach		:= Mission^.ZPick;		
 			ELSE
 				Mission^.YPick 				:= Mission^.YPick +(5)(* - 60 *); //(Dimensioni_Pinza.DimTraveVerticale /2) (*-70*)  ;	// modificado = 200
