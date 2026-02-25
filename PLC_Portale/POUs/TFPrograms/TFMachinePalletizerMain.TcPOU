@@ -5404,8 +5404,33 @@ IF MachinePalletizer_TF.IN.Mode.Man AND
 													  
 																
 												CASE HMI_WorkAreaDataPicking[NumPostazioneDeposito].TipoTrabajoLado_Cavallete OF
-												0:
-													pr1 := Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_A_Cavaleto +Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_B_Cavaleto ; 
+												0: // Deposito an ambos lados
+														P_ladoA :=   Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_A_Cavaleto ;
+														P_ladoB :=  Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_B_Cavaleto  ;
+													FOR ja := 1  TO  HMI_WorkAreaDataPicking[j].NumElementiDaLavorare  DO
+														
+														LadoRegistar := FunLadoTrabajoCaballete(
+															Piezas_LadoA := P_ladoA, 
+															Piezas_Ladob := P_ladoB ,
+															Recoger := FALSE ,
+															dejar := TRUE ,
+															GestionLadoTrabajo := HMI_WorkAreaDataPicking[NumPostazioneDeposito].TipoTrabajoLado_Cavallete ,
+																	  GestionDescargaCaballete := ADR(GesCaballete)
+									 	                          );			
+																			  
+														IF  LadoRegistar  = 0 THEN 
+															P_ladoA := P_ladoA +1 ;		  
+															HMi_DimensionesPiezasWorkAreaDeposito[P_ladoA].DimPieza_LadoA := RequestPickingListFromHMIWorkArea[j].SlabDimension ;
+															Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_A_Cavaleto := P_ladoA ;		  
+														ELSIF LadoRegistar  = 180 THEN
+															P_ladoB := P_ladoB +1 ;	 	
+															HMi_DimensionesPiezasWorkAreaDeposito[P_ladoB].DimPieza_LadoB := RequestPickingListFromHMIWorkArea[j].SlabDimension ;
+															Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_B_Cavaleto := P_ladoB ;		  
+														END_IF
+													END_FOR		  
+													//Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_A_Cavaleto := Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_A_Cavaleto + HMI_WorkAreaDataPicking[j].NumElementiDaLavorare; 
+																		
+													(*pr1 := Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_A_Cavaleto +Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_B_Cavaleto ; 
 													pr2 := pr1 +1  ; 
  													
 													FOR ja := pr2  TO pr2 + HMI_WorkAreaDataPicking[j].NumElementiDaLavorare-1 DO
@@ -5417,8 +5442,9 @@ IF MachinePalletizer_TF.IN.Mode.Man AND
 															HMi_DimensionesPiezasWorkAreaDeposito[P_ladoB].DimPieza_LadoB := RequestPickingListFromHMIWorkArea[j].SlabDimension ;		  
 														END_IF
 													END_FOR		  
-													Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_A_Cavaleto := Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_A_Cavaleto + HMI_WorkAreaDataPicking[j].NumElementiDaLavorare; 	
-												1:
+													Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_A_Cavaleto := Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_A_Cavaleto + HMI_WorkAreaDataPicking[j].NumElementiDaLavorare; 
+													*)	
+												1: // Solo lado A
 														pr1 := Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_A_Cavaleto  ;
 														pr2 := pr1 +1  ; 		  
 													FOR ja := pr2  TO Pr2  + HMI_WorkAreaDataPicking[j].NumElementiDaLavorare-1 DO
@@ -5430,7 +5456,7 @@ IF MachinePalletizer_TF.IN.Mode.Man AND
 													Fun_NumeroPiezasLadoCaballete(NuPieasTotales:= pr2 , PiezasLadoA:=ADR(Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_A_Cavaleto ) ,
 																							 PiezasLadoB:=ADR(Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_B_Cavaleto) );		  	  	  
 													;
-												2:
+												2: // solo lado B
 													pr1 := Numero_piezas_CaballeteEstacionPiking.HMI_NumeroPezziPresentiPostazione_B_Cavaleto  ;
 														pr2 := pr1 +1  ; 
 													FOR ja := pr2  TO  pr2  + HMI_WorkAreaDataPicking[j].NumElementiDaLavorare-1 DO
@@ -9064,6 +9090,25 @@ END_IF
       <LineId Id="6587" Count="1" />
       <LineId Id="6700" Count="0" />
       <LineId Id="6579" Count="0" />
+      <LineId Id="6922" Count="0" />
+      <LineId Id="6946" Count="0" />
+      <LineId Id="6924" Count="1" />
+      <LineId Id="6940" Count="0" />
+      <LineId Id="6943" Count="0" />
+      <LineId Id="6938" Count="1" />
+      <LineId Id="6941" Count="1" />
+      <LineId Id="6944" Count="0" />
+      <LineId Id="6934" Count="1" />
+      <LineId Id="6926" Count="0" />
+      <LineId Id="6945" Count="0" />
+      <LineId Id="6927" Count="0" />
+      <LineId Id="6947" Count="0" />
+      <LineId Id="6929" Count="0" />
+      <LineId Id="6948" Count="0" />
+      <LineId Id="6930" Count="0" />
+      <LineId Id="6949" Count="0" />
+      <LineId Id="6931" Count="2" />
+      <LineId Id="6923" Count="0" />
       <LineId Id="6600" Count="0" />
       <LineId Id="6605" Count="0" />
       <LineId Id="6860" Count="0" />
@@ -9077,6 +9122,7 @@ END_IF
       <LineId Id="6626" Count="0" />
       <LineId Id="6581" Count="0" />
       <LineId Id="6630" Count="0" />
+      <LineId Id="6921" Count="0" />
       <LineId Id="6582" Count="0" />
       <LineId Id="6861" Count="1" />
       <LineId Id="6613" Count="4" />

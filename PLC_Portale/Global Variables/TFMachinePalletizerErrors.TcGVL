@@ -105,11 +105,14 @@ VAR_GLOBAL CONSTANT
 	
 	ErrMalfunzionamentoSensoriPresenzaPinza : UINT := 2500;(* Errore di presenza materiale sulla pinza in fase di prelievo, verificare i sensori: FTC/Ovem*)	
 
-	ErrPOSIZIONE_PINZA_ANOMALA				: UINT := 2426; (* La posizione della pionza è anomale per il tipo di movimento che deve svolgere la macchina, blocco per evitare collisioni *)					
-	ErrMANCATO_PRELIEVO 					: UINT := 2501;(* Errore di mancato prelievo del pezzo *)	
+	ErrPOSIZIONE_PINZA_ANOMALA						: UINT := 2426; (* La posizione della pionza è anomale per il tipo di movimento che deve svolgere la macchina, blocco per evitare collisioni *)					
+	ErrMANCATO_PRELIEVO 							: UINT := 2501;(* Errore di mancato prelievo del pezzo *)	
 	
-	ErrCOLLISIONE_PINZA						: UINT := 2427; (* La posizione della pinza è anomale per il tipo di movimento che deve svolgere la macchina, blocco per evitare collisioni *)					
-	ErrEsMisionSinDimesionPieza				: UINT := 6900 ; (*La Estructura mision no tiene las dimensiones de la pinza*)
+	ErrCOLLISIONE_PINZA								: UINT := 2427; (* La posizione della pinza è anomale per il tipo di movimento che deve svolgere la macchina, blocco per evitare collisioni *)					
+	ErrEsMisionSinDimesionPieza						: UINT := 6900 ; (*La Estructura mision no tiene las dimensiones de la pinza*)
+	ErrEsMisionErrorPasilloY0GradosCaballete		: UINT := 6901 ;
+	ErrEsMisionErrorPasilloY180GradosCaballete		: UINT := 6902 ;
+	
 END_VAR
 ]]></Declaration>
   </GVL>

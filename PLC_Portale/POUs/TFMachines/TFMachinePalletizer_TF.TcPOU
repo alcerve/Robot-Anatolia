@@ -261,6 +261,16 @@ END_IF
 
 PrgEstadoPosicionRobot();
 
+	(*Alarmas Nuevas *)
+	IF PrgEstadoPosicionRobot.ErrorFun.Code > 0 THEN
+		(*
+		CmdExe.PhaseStopRequest := 1;
+		WorkFlow[1].Enable := FALSE;
+		TFError(PrgEstadoPosicionRobot.ErrorFun.Code,PrgEstadoPosicionRobot.ErrorFun.ExtraCode,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
+		*)
+		;
+	END_IF
+	(*Alarmas nuevas*)
 
 
 		
@@ -1391,6 +1401,7 @@ IF WorkFlow[1].Enable THEN
 					WorkFlow[1].Enable := FALSE;
 					TFError(TFPalletizerWorkAreaManagerTF.Errore.Code,TFPalletizerWorkAreaManagerTF.Errore.ExtraCode,ADR(CmdExe),ADR(State),ADR(Error),ADR(ErrorLog));
 				END_IF
+				
 
 				(* Chiamata della Function che assegna le volocità ai vari assi *)	
 				IF (NOT AssiInterpolati	AND AbilitaInterpolazioneAssi^) OR NOT AbilitaInterpolazioneAssi^ THEN					
@@ -4588,6 +4599,12 @@ END_IF	  ]]></ST>
       <LineId Id="112081" Count="17" />
       <LineId Id="118037" Count="0" />
       <LineId Id="120978" Count="0" />
+      <LineId Id="121450" Count="2" />
+      <LineId Id="121457" Count="0" />
+      <LineId Id="121453" Count="2" />
+      <LineId Id="121459" Count="0" />
+      <LineId Id="121456" Count="0" />
+      <LineId Id="121458" Count="0" />
       <LineId Id="120981" Count="0" />
       <LineId Id="120976" Count="0" />
       <LineId Id="120486" Count="1" />
@@ -4634,7 +4651,9 @@ END_IF	  ]]></ST>
       <LineId Id="114918" Count="2" />
       <LineId Id="114910" Count="0" />
       <LineId Id="114921" Count="0" />
-      <LineId Id="113161" Count="15" />
+      <LineId Id="113161" Count="5" />
+      <LineId Id="121219" Count="0" />
+      <LineId Id="113167" Count="9" />
       <LineId Id="115375" Count="0" />
       <LineId Id="113177" Count="0" />
       <LineId Id="113179" Count="17" />

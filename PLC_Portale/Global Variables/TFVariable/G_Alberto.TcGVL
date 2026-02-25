@@ -97,6 +97,12 @@
 	Cabeza2_pos_Bundel: BOOL;
 	BloqueRapidaBundel: BOOL;
 	Mision90Grados: BOOL;
+	
+	
+	MisionEje_Y_Pasillo_180Grados: BOOL;
+	MisionEje_J_0Grados: BOOL;
+	MisionEje_Y_Pasillo_0Grados: BOOL;
+	GesCaballete: Es_LadosCaballete;
 END_VAR
 VAR_GLOBAL PERSISTENT
 	

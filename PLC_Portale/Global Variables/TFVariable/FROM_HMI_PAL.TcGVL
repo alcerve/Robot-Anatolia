@@ -107,6 +107,7 @@ VAR_GLOBAL
 	HMI_AbilitazioneCicloAStep : BOOL := FALSE; // Variabile che abilita la modalità di funzionamento a step
 	HMI_AbilitaErroriTastatori : BOOL := TRUE; // Variabile che abilita l'errore dovuto ai tastatori della pinza
 	HMI_DisabilitaAnticipiGLOBALE : BOOL := TRUE; // Variabile per disabilitare tutti gli anticipi...si previene motion axis error 17035!!!!!!!!!
+	HMI_CalculaPiezasAlInicioPicking :BOOL ;
 END_VAR]]></Declaration>
   </GVL>
 </TcPlcObject>

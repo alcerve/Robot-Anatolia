@@ -67,7 +67,7 @@ IF  Recoger AND GestionLadoTrabajo = 0  THEN
 		END_IF
 	END_IF
 	
-	IF GestionDescargaCaballete^.Lado_trabajo = E_Ul_RecogidaCaballete.TrabajoLadoB AND Piezas_Ladob > 0 THEN
+	IF GestionDescargaCaballete^.Lado_trabajo = E_Ul_RecogidaCaballete.TrabajoLadoB (*AND Piezas_Ladob > 0*) THEN
 		IF Piezas_Ladob = GestionDescargaCaballete^.PiezasAlInicoB OR Piezas_Ladob >  GestionDescargaCaballete^.Dif_PiezasLados      THEN
 			FunLadoTrabajoCaballete := 180 ;
 			GestionDescargaCaballete^.Lado_trabajo := E_Ul_RecogidaCaballete.TrabajoLadoB ;
@@ -80,7 +80,7 @@ IF  Recoger AND GestionLadoTrabajo = 0  THEN
 			GestionDescargaCaballete^.Lado_trabajo := E_Ul_RecogidaCaballete.TrabajoLadoB ;
 			GestionDescargaCaballete^.Dif_PiezasLados  := Piezas_Ladob -1 ;
 		END_IF
-	ELSIF   GestionDescargaCaballete^.Lado_trabajo = E_Ul_RecogidaCaballete.TrabajoLadoA AND Piezas_LadoA > 0  THEN 
+	ELSIF   GestionDescargaCaballete^.Lado_trabajo = E_Ul_RecogidaCaballete.TrabajoLadoA (*AND Piezas_LadoA > 0 *) THEN 
 		IF Piezas_LadoA = GestionDescargaCaballete^.PiezasAlInicoA OR Piezas_LadoA >  GestionDescargaCaballete^.Dif_PiezasLados      THEN
 			FunLadoTrabajoCaballete := 0 ;
 			GestionDescargaCaballete^.Lado_trabajo := E_Ul_RecogidaCaballete.TrabajoLadoA ;

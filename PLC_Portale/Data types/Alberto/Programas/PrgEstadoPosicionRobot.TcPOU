@@ -10,6 +10,9 @@ VAR_INPUT
 	Modules 					: POINTER TO TFPalletizerModules; //-->
 	WorkAreaOffset 				: POINTER TO ARRAY [1..MAXAREA] OF TFMachinePalletizer_WorkAreaOffset;
 END_VAR
+VAR_OUTPUT
+	ErrorFun : TFError_WAM;
+END_VAR
 VAR
 	CavalletesEstacionesRobot				: INT;
 	In_GiCavallete							: UINT;
@@ -21,7 +24,6 @@ VAR
 	cabePos									: UINT;
 	PasilloA								: Es_PosPasillo ;
 	PasilloB								: Es_PosPasillo ;
-	
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -411,6 +413,9 @@ PasilloA.VentanaControl := (EspaciosPasillosCavallete.CoordenadaspasilloA.Limite
 PosAcEjeY.PosActual_0Grados :=  TFAsseInFinestra(Posizione_Attuale := Modules^.AX_Y.Ax^.Status.ActPosition,
 					 Posizione_Finale := pasilloA.MitadCoordenadas ,FinestraDiControllo := PasilloA.VentanaControl ) ;
 					 
+MisionEje_Y_Pasillo_0Grados :=  TFAsseInFinestra(Posizione_Attuale := ProgramaEjes.CoordenadaEjeY,
+					 Posizione_Finale := pasilloA.MitadCoordenadas ,FinestraDiControllo := PasilloA.VentanaControl ) ;
+					 
 pasilloB.MitadCoordenadas := EspaciosPasillosCavallete.CoordenadaspasilloB.LimiteInferior +   ((EspaciosPasillosCavallete.CoordenadaspasilloB.LimiteSuperior -
 									EspaciosPasillosCavallete.CoordenadaspasilloB.LimiteInferior) / 2 );
 PasilloB.VentanaControl := (EspaciosPasillosCavallete.CoordenadaspasilloB.LimiteSuperior -
@@ -418,15 +423,26 @@ PasilloB.VentanaControl := (EspaciosPasillosCavallete.CoordenadaspasilloB.Limite
 
  
 PosAcEjeY.PosActual_180Grados := TFAsseInFinestra(Posizione_Attuale := Modules^.AX_Y.Ax^.Status.ActPosition,
- 						Posizione_Finale := pasilloB.MitadCoordenadas ,FinestraDiControllo := PasilloB.VentanaControl ) ;
+			Posizione_Finale := pasilloB.MitadCoordenadas ,FinestraDiControllo := PasilloB.VentanaControl ) ;
  
  PosAcEjeY.PosActualFueraIngombroCAL := TFAsseInFinestra(Posizione_Attuale := Modules^.AX_Y.Ax^.AxRef^.NcToPlc.ActPos ,
  Posizione_Finale := Programma_Y[Y_PosFuoriIngombroVuotoLastra].Quota_Destinazione ,FinestraDiControllo := 30.0 );
  
  
+
+ MisionEje_Y_Pasillo_180Grados :=  TFAsseInFinestra(Posizione_Attuale := ProgramaEjes.CoordenadaEjeY,
+			Posizione_Finale := pasilloB.MitadCoordenadas ,FinestraDiControllo := PasilloB.VentanaControl ) ;
  
- 
- 
+ IF PosCavalleteEnRobot[PosRobot] = CAVALLETTO THEN
+	IF  PosAcEjeY.PosActual_180Grados AND MisionEje_Y_Pasillo_0Grados THEN
+		ErrorFun.Code := ErrEsMisionErrorPasilloY0GradosCaballete;
+	END_IF
+ 	
+ 	IF  PosAcEjeY.PosActual_0Grados AND MisionEje_Y_Pasillo_180Grados THEN
+		ErrorFun.Code := ErrEsMisionErrorPasilloY180GradosCaballete;
+	END_IF
+	 
+ END_IF
  
  
  IF WorkAreaState^[PosRobot].Supporto.Tipologia = BUNDLE THEN
@@ -516,12 +532,24 @@ PosAcEjeY.PosActual_180Grados := TFAsseInFinestra(Posizione_Attuale := Modules^.
       <LineId Id="437" Count="0" />
       <LineId Id="440" Count="2" />
       <LineId Id="339" Count="2" />
+      <LineId Id="536" Count="2" />
       <LineId Id="448" Count="0" />
       <LineId Id="444" Count="3" />
       <LineId Id="443" Count="0" />
-      <LineId Id="342" Count="4" />
+      <LineId Id="342" Count="1" />
+      <LineId Id="528" Count="0" />
+      <LineId Id="345" Count="1" />
       <LineId Id="67" Count="0" />
-      <LineId Id="449" Count="6" />
+      <LineId Id="449" Count="2" />
+      <LineId Id="534" Count="1" />
+      <LineId Id="452" Count="1" />
+      <LineId Id="541" Count="0" />
+      <LineId Id="544" Count="1" />
+      <LineId Id="542" Count="0" />
+      <LineId Id="549" Count="1" />
+      <LineId Id="543" Count="0" />
+      <LineId Id="539" Count="1" />
+      <LineId Id="454" Count="1" />
       <LineId Id="457" Count="18" />
       <LineId Id="477" Count="2" />
       <LineId Id="476" Count="0" />

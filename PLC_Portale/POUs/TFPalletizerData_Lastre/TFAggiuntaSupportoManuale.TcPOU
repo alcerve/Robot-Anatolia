@@ -56,7 +56,10 @@ IF PH_Presenza THEN
 	IF HMI_NumeroPezziPresentiPostazione[WorkAreaNumber] <>0 OR 
 		HMI_NumeroPezziPresentiCavallete[WorkAreaNumber].HMI_NumeroPezziPresentiPostazione_A_Cavaleto <> 0 OR
 			HMI_NumeroPezziPresentiCavallete[WorkAreaNumber].HMI_NumeroPezziPresentiPostazione_B_Cavaleto <> 0 THEN 
-			HabilitaEsPiezasAlInicio := TRUE ;
+			IF HMI_CalculaPiezasAlInicioPicking THEN 
+					HabilitaEsPiezasAlInicio := TRUE ;
+					HMI_CalculaPiezasAlInicioPicking := False ;
+			END_IF
 		
 	END_IF 
 	
@@ -248,7 +251,12 @@ END_IF]]></ST>
       <LineId Id="166" Count="0" />
       <LineId Id="163" Count="0" />
       <LineId Id="811" Count="1" />
-      <LineId Id="817" Count="9" />
+      <LineId Id="817" Count="3" />
+      <LineId Id="861" Count="0" />
+      <LineId Id="821" Count="0" />
+      <LineId Id="863" Count="0" />
+      <LineId Id="862" Count="0" />
+      <LineId Id="822" Count="4" />
       <LineId Id="815" Count="1" />
       <LineId Id="813" Count="1" />
       <LineId Id="810" Count="0" />

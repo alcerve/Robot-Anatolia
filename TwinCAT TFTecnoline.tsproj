@@ -1870,7 +1870,7 @@ External Setpoint Generation:
 		</Motion>
 		<Plc>
 			<Project GUID="{F5E1106F-7BEA-4E24-8B06-B4FF587F31D3}" Name="PLC_Portale" PrjFilePath="PLC_Portale\PLC_Portale.plcproj" TmcFilePath="PLC_Portale\PLC_Portale.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" CopyTmcToTarget="true" SymbolicMapping="true">
-				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="PLC_Portale\PLC_Portale.tmc" TmcHash="{BC9D4387-6DD0-6109-7155-89764811126C}">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="PLC_Portale\PLC_Portale.tmc" TmcHash="{94E342EA-C84F-049A-FA4A-2EECFDD7F8CC}">
 					<Name>PLC_Portale Instance</Name>
 					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 					<Vars VarGrpType="1">
@@ -2650,6 +2650,16 @@ I_PresenzaVeicolo[8]	: BOOL; // 4=
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
+							<Name>.O_ControlWordOVEM_2</Name>
+							<Comment><![CDATA[Control Word Ovem A]]></Comment>
+							<Type>WORD</Type>
+						</Var>
+						<Var>
+							<Name>.O_ControlWordOVEM_12</Name>
+							<Comment><![CDATA[Control Word Ovem A]]></Comment>
+							<Type>WORD</Type>
+						</Var>
+						<Var>
 							<Name>.Ovem1.Out.ControlWord</Name>
 							<Comment><![CDATA[ControlWord da linkare al dispositivo]]></Comment>
 							<Type>WORD</Type>
@@ -2665,18 +2675,8 @@ I_PresenzaVeicolo[8]	: BOOL; // 4=
 							<Type>WORD</Type>
 						</Var>
 						<Var>
-							<Name>.O_ControlWordOVEM_2</Name>
-							<Comment><![CDATA[Control Word Ovem A]]></Comment>
-							<Type>WORD</Type>
-						</Var>
-						<Var>
 							<Name>.Ovem12.Out.ControlWord</Name>
 							<Comment><![CDATA[ControlWord da linkare al dispositivo]]></Comment>
-							<Type>WORD</Type>
-						</Var>
-						<Var>
-							<Name>.O_ControlWordOVEM_12</Name>
-							<Comment><![CDATA[Control Word Ovem A]]></Comment>
 							<Type>WORD</Type>
 						</Var>
 						<Var>
