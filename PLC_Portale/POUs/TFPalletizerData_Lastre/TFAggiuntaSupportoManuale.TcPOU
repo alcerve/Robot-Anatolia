@@ -58,7 +58,7 @@ IF PH_Presenza THEN
 			HMI_NumeroPezziPresentiCavallete[WorkAreaNumber].HMI_NumeroPezziPresentiPostazione_B_Cavaleto <> 0 THEN 
 			IF HMI_CalculaPiezasAlInicioPicking THEN 
 					HabilitaEsPiezasAlInicio := TRUE ;
-					HMI_CalculaPiezasAlInicioPicking := False ;
+					HMI_CalculaPiezasAlInicioPicking := FALSE ;
 			END_IF
 		
 	END_IF 

@@ -657,7 +657,7 @@ IF NOT InterrompiCiclo THEN
 					
 			27: 	IF Programma_Y[Y_PosgiroPieza].Stato 	= INTERROTTO  OR 
 						Programma_Z[Z_PosFuoriIngombroCaricoLastra].Stato 	= INTERROTTO OR 
-						Programma_J[J_PosFuoriIngombro].Stato 				= INTERROTTO THEN
+						(Programma_J[J_PosFuoriIngombro].Stato 				= INTERROTTO AND Programma_J[Y_PosPasillo180grados].Stato = INTERROTTO) THEN
 						Ciclo^.Passo := 27;
 					ELSE	
 						IF Programma_Y[Y_PosgiroPieza].Stato =  TERMINATO 		THEN
