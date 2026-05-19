@@ -67,7 +67,7 @@ CASE AccessCase OF
 		AccessOK := FALSE;
 		AccessReqIN := FALSE;
 		AccessReqOUT := FALSE;
-		
+		EnPosEspera := TFPalletizerInPosizioneRiposo(ModuleAX_X:=ADR(Modules^.AX_X),ModuleAX_Y:=ADR(Modules^.AX_Y),ModuleAX_Z:=ADR(Modules^.AX_Z),ModuleAX_J:=ADR(Modules^.AX_J),Mission:=Mission);
 		IF AccessRequest AND NOT AccessDone AND NOT TFIsModuleError(MachineError^) THEN
 			//AccesActive := TRUE;
 			AccessERROR := FALSE;
@@ -80,6 +80,13 @@ CASE AccessCase OF
 					AccessCase := 25;
 					AccesActive := TRUE;
 					
+			ELSIF  In_zonaTraRobot = E_ZonaTrabajoRobot.Trabajo_en_todo_el_paletizador AND  ((MachineWasRunning AND WorkAreaManager.State = WAMANAGER_NOP AND 
+				TFPalletizerInPosizioneRiposo(ModuleAX_X:=ADR(Modules^.AX_X),ModuleAX_Y:=ADR(Modules^.AX_Y),ModuleAX_Z:=ADR(Modules^.AX_Z),ModuleAX_J:=ADR(Modules^.AX_J),Mission:=Mission)) OR
+				NOT MachineWasRunning)  THEN 		
+					
+				AccessCase := 25;
+					AccesActive := TRUE;
+				
 			ELSIF  In_zonaTraRobot = E_ZonaTrabajoRobot.Trabajo_PrimeraMitad AND 
 									In_PenticioIngreso.zonaTrabajo = E_ZonaTrabajoRobot.Trabajo_SegundaMitad 
 											AND In_PenticioIngreso.LadoPaletizador = 2  THEN	
@@ -210,7 +217,14 @@ AccessLamp := 	((AccessOK AND NOT AccessReqOUT) OR
       <LineId Id="1215" Count="0" />
       <LineId Id="787" Count="0" />
       <LineId Id="1237" Count="0" />
-      <LineId Id="1348" Count="1" />
+      <LineId Id="1497" Count="0" />
+      <LineId Id="1499" Count="1" />
+      <LineId Id="1498" Count="0" />
+      <LineId Id="1348" Count="0" />
+      <LineId Id="1501" Count="0" />
+      <LineId Id="1503" Count="0" />
+      <LineId Id="1502" Count="0" />
+      <LineId Id="1349" Count="0" />
       <LineId Id="1351" Count="1" />
       <LineId Id="1350" Count="0" />
       <LineId Id="1353" Count="0" />

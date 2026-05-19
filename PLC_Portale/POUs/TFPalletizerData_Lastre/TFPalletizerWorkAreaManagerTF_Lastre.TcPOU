@@ -304,6 +304,11 @@ CASE WorkAreaManager^.State OF
 			Mission^.PPick			:= 1;
 		    IF NOT RichiestaIngZonaSX THEN
 				IF (CavalleteEnPasillo OR( NOT CavalleteEnPasillo AND CavalletePosEspera) ) AND RobotWorkAreaCavallete THEN 
+					IF RichiestaIngZonaSX THEN
+						Mission^.XPick			:= ModuleAX_X^.Ax^.AxRef^.NcToPlc.ActPos;;
+					ELSE
+						Mission^.XPick			:= WorkArea^[4].X;
+					END_IF
 					Mission^.TPick 			:= TPICK_NOT_DEFINED;
 					Mission^.XPick			:= WorkArea^[4].X;
 					Mission^.YPick			:= ModuleAX_y^.Ax^.AxRef^.NcToPlc.ActPos;
@@ -2414,7 +2419,7 @@ ELSIF LatoPrelievo = 0 THEN
 	Z_PuntoPrelievo180Bundle    := Mission^.ZPick ;
 	IF Mission^.YDim  < 1300 THEN
 			Mission^.YPick 				:= Mission^.YPick ; // +100 ;   //pequeña a 0                     // + 50 (*+ 50 *);
-			Mission^.ZPick				:= Mission^.ZPick + (40) ; // pieza pequeña
+			Mission^.ZPick				:= Mission^.ZPick + (30) ; // pieza pequeña
 			Mission^.ZPickApproach		:= Mission^.ZPick;
 		ELSE
 			Mission^.YPick 				:= Mission^.YPick +10 ;//+ (Dimensioni_Pinza.DimTraveVerticale /2) ; //+ 100; // + 50 (*+ 50 *);
@@ -3059,7 +3064,11 @@ END_IF	]]></ST>
       <LineId Id="48468" Count="0" />
       <LineId Id="49966" Count="0" />
       <LineId Id="49968" Count="14" />
-      <LineId Id="50586" Count="34" />
+      <LineId Id="50586" Count="0" />
+      <LineId Id="50954" Count="1" />
+      <LineId Id="50957" Count="1" />
+      <LineId Id="50956" Count="0" />
+      <LineId Id="50587" Count="33" />
       <LineId Id="50578" Count="0" />
       <LineId Id="49963" Count="1" />
       <LineId Id="48477" Count="12" />

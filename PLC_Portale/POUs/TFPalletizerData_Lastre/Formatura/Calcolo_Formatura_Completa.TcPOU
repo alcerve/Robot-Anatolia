@@ -171,6 +171,8 @@ VAR
 	OFSDE_J0: INT;
 	XDim: INT;
 	Inicio: UINT;
+	AmchuraPiezasLadoA: LREAL;
+	AmchuraPiezasLadoB: LREAL;
 END_VAR
 
 VAR CONSTANT
@@ -225,6 +227,7 @@ IF PulisciMemoria AND NOT PulisciMemoriaDone THEN		// Pulizia delle variabili lo
 	Errore := 0;
 	HabiCalTodasCordenadas := FALSE ;
 	MemoriaInizializzata := TRUE;
+	
 ELSIF NOT PulisciMemoria AND PulisciMemoriaDone THEN
 	PulisciMemoriaDone := FALSE;
 END_IF
@@ -270,7 +273,8 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 	
 	memset(ADR(XEsternoLastra), 0 , SIZEOF(XEsternoLastra));memset(ADR(YEsternoLastra), 0 , SIZEOF(YEsternoLastra));memset(ADR(ZEsternoLastra), 0 , SIZEOF(ZEsternoLastra));
 	memset(ADR(XEsternoLastra_A_B), 0 , SIZEOF(XEsternoLastra_A_B));memset(ADR(YEsternoLastra_A_B), 0 , SIZEOF(YEsternoLastra_A_B));memset(ADR(ZEsternoLastra_A_B), 0 , SIZEOF(ZEsternoLastra_A_B));
-
+	AmchuraPiezasLadoA := 0;
+	AmchuraPiezasLadoB := 0 ;
 	// Definizione del tipo di deposito a seconda del tipo di supporto utilizzato
 	CASE Supporto.Tipologia OF
 		PALLET_STANDARD : TipoDeposito := ORIZZONTALE;
@@ -433,6 +437,8 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 			FOR counter1:=1 TO MAXFORMINGSLAB/2 BY 1 DO
 				IF (TipoElementoDep[counter1] <> e_Tipo_Elemento_Da_Lavorare.NOT_DEFINED AND TipoElementoDep[counter1] <> TERMINATORE) THEN
 					numeroLastre_int := numeroLastre_int+1;
+				
+				
 				END_IF;
 			END_FOR
 	
@@ -457,11 +463,14 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 					0:	
 						CASE LadoRegistarFor OF
 							0 :
+								
+								AmchuraPiezasLadoA :=  AmchuraPiezasLadoA + DimensionesPiezasDifEsPiking[NuPieza_A].DimPieza_LadoA.ZDim ;
 								IF (Supporto.HMAX +30 <= DimensionesPiezasDifEsPiking[NuPieza_A].DimPieza_LadoA.YDim)OR (Supporto.XDim+30 <= DimensionesPiezasDifEsPiking[counter1].DimPieza_LadoA.XDim) THEN
 								Errore := ErrDimensioneCassa;
 								RETURN;
 							END_IF	
 						  180 :
+						  		AmchuraPiezasLadoB := AmchuraPiezasLadoB + DimensionesPiezasDifEsPiking[NuPieza_B].DimPieza_LadoB.ZDim ;
 						  		IF (Supporto.HMAX +30 <= DimensionesPiezasDifEsPiking[NuPieza_B].DimPieza_LadoB.YDim) OR (Supporto.XDim+30 <= DimensionesPiezasDifEsPiking[counter1].DimPieza_LadoB.XDim) THEN
 								Errore := ErrDimensioneCassa;
 								RETURN;
@@ -472,17 +481,20 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 					
 						
 					1:	
+						AmchuraPiezasLadoA := AmchuraPiezasLadoA + DimensionesPiezasDifEsPiking[NuPieza_A].DimPieza_LadoA.ZDim ;
 						IF (Supporto.HMAX +30 <= DimensionesPiezasDifEsPiking[counter1].DimPieza_LadoA.YDim) (*OR (Supporto.XDim+30 <= DimensionesPiezasDifEsPiking[counter1].DimPieza_LadoA.XDim)*) THEN
 								Errore := ErrDimensioneCassa;
 								RETURN;
 						END_IF
 					2:	
+						AmchuraPiezasLadoB := AmchuraPiezasLadoB + DimensionesPiezasDifEsPiking[NuPieza_B].DimPieza_LadoB.ZDim ;
 						IF (Supporto.HMAX +30 <= DimensionesPiezasDifEsPiking[counter1].DimPieza_LadoB.YDim)(* OR (Supporto.XDim+30 <= DimensionesPiezasDifEsPiking[counter1].DimPieza_LadoB.XDim)*) THEN
 								Errore := ErrDimensioneCassa;
 								RETURN;
 						END_IF
 					END_CASE
 					ELSIF CalculoEstacionPickinPiezasDiferentes AND Supporto.Tipologia <> CAVALLETTO THEN
+						AmchuraPiezasLadoB := AmchuraPiezasLadoB + DimensionesPiezasDifEsPiking[NuPieza_B].DimPieza_LadoB.ZDim ;
 						IF (Supporto.HMAX +30 <= DimensionesPiezasDifEsPiking[counter1].DimPieza_LadoB.YDim) (*OR (Supporto.XDim+30 <= DimensionesPiezasDifEsPiking[counter1].DimPieza_LadoB.XDim)*) THEN
 								Errore := ErrDimensioneCassa;
 								RETURN;
@@ -505,8 +517,7 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 			END_FOR
 			
 			
-			
-			
+		
 			
 			
 			(* Controlli dati coerenti *)
@@ -564,6 +575,12 @@ IF CalcolaFormatura AND NOT CalcolaFormaturaDone AND MemoriaInizializzata THEN
 			
 			IF (Supporto.DimBaseUtile <= 0 ) OR (Supporto.DimBaseUtile <= 0 ) THEN
 				Errore := ErrLUtile;
+			END_IF
+			
+			
+			IF AmchuraPiezasLadoA > Supporto.DimBaseUtile -60 OR  AmchuraPiezasLadoB > Supporto.DimBaseUtile -60 THEN
+				Errore := ErrSpessoreZ ;
+				RETURN;
 			END_IF
 			
 			b1 := (B - Supporto.DimVertice) / 2;	// base del triangolo rettangolo dell'angolo alfa
@@ -1719,7 +1736,9 @@ END_IF
       <LineId Id="12029" Count="0" />
       <LineId Id="12033" Count="1" />
       <LineId Id="12030" Count="2" />
-      <LineId Id="8756" Count="17" />
+      <LineId Id="8756" Count="5" />
+      <LineId Id="12422" Count="0" />
+      <LineId Id="8762" Count="11" />
       <LineId Id="12039" Count="1" />
       <LineId Id="12042" Count="0" />
       <LineId Id="8774" Count="3" />
@@ -1743,14 +1762,18 @@ END_IF
       <LineId Id="9849" Count="1" />
       <LineId Id="8786" Count="0" />
       <LineId Id="9851" Count="0" />
-      <LineId Id="8787" Count="36" />
+      <LineId Id="8787" Count="0" />
+      <LineId Id="12423" Count="0" />
+      <LineId Id="8788" Count="35" />
       <LineId Id="11542" Count="0" />
       <LineId Id="11548" Count="2" />
       <LineId Id="11547" Count="0" />
       <LineId Id="11543" Count="1" />
       <LineId Id="8824" Count="3" />
       <LineId Id="11545" Count="1" />
-      <LineId Id="8828" Count="126" />
+      <LineId Id="8828" Count="112" />
+      <LineId Id="12412" Count="1" />
+      <LineId Id="8941" Count="13" />
       <LineId Id="11558" Count="0" />
       <LineId Id="11611" Count="1" />
       <LineId Id="11559" Count="0" />
@@ -1758,9 +1781,11 @@ END_IF
       <LineId Id="11579" Count="0" />
       <LineId Id="11585" Count="0" />
       <LineId Id="11622" Count="1" />
+      <LineId Id="12414" Count="1" />
       <LineId Id="11629" Count="2" />
       <LineId Id="11624" Count="0" />
       <LineId Id="11626" Count="0" />
+      <LineId Id="12417" Count="0" />
       <LineId Id="11633" Count="2" />
       <LineId Id="11632" Count="0" />
       <LineId Id="11627" Count="0" />
@@ -1768,13 +1793,16 @@ END_IF
       <LineId Id="11619" Count="1" />
       <LineId Id="11580" Count="0" />
       <LineId Id="11589" Count="0" />
+      <LineId Id="12419" Count="0" />
       <LineId Id="11616" Count="2" />
       <LineId Id="11581" Count="0" />
       <LineId Id="11594" Count="0" />
+      <LineId Id="12420" Count="0" />
       <LineId Id="11613" Count="2" />
       <LineId Id="11593" Count="0" />
       <LineId Id="11582" Count="0" />
       <LineId Id="11606" Count="0" />
+      <LineId Id="12421" Count="0" />
       <LineId Id="11608" Count="2" />
       <LineId Id="11607" Count="0" />
       <LineId Id="11563" Count="2" />
@@ -1786,8 +1814,13 @@ END_IF
       <LineId Id="11602" Count="0" />
       <LineId Id="11640" Count="0" />
       <LineId Id="11571" Count="0" />
-      <LineId Id="11551" Count="6" />
-      <LineId Id="8955" Count="89" />
+      <LineId Id="11551" Count="3" />
+      <LineId Id="11556" Count="1" />
+      <LineId Id="8955" Count="55" />
+      <LineId Id="12424" Count="3" />
+      <LineId Id="12429" Count="0" />
+      <LineId Id="12428" Count="0" />
+      <LineId Id="9011" Count="33" />
       <LineId Id="11830" Count="0" />
       <LineId Id="11836" Count="1" />
       <LineId Id="11833" Count="0" />

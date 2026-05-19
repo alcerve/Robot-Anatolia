@@ -818,8 +818,6 @@ I_PresenzaVeicolo[8]	:= I_AP202_5[4];
 //I_BarrieraCentroSx_CH2 	: BOOL; // 2=	
 //I_BarrieraSx_CH1			: BOOL; // 3=	
 //I_BarrieraSx_CH2			: BOOL; // 4=	
-
-
 //FORZATURE
 
 
@@ -845,7 +843,81 @@ I_PHPresenzaPallet[8] := FALSE;
 
 
 
-
+CASE ZonaTraRobot OF
+	0 ,1,2,3: 
+		
+		EntradasPeticionPS306.PeticionEntrada 		:=  I_RichiestaIngressoPS306 ;
+		EntradasPeticionPS306.ResetPeticionEntrada 	:= I_ResetRichiestaIngressoPS306 ;
+		EntradasPeticionPS307.PeticionEntrada 		:=  I_RichiestaIngressoPS307 ;
+		EntradasPeticionPS307.ResetPeticionEntrada 	:= I_ResetRichiestaIngressoPS307 ;
+	
+	
+		EntradasPeticionPS308.PeticionEntrada 		:=  I_RichiestaIngressoPS308 ;
+		EntradasPeticionPS308.ResetPeticionEntrada 	:= I_ResetRichiestaIngressoPS308 ;
+		EntradasPeticionPS309.PeticionEntrada 		:=  I_RichiestaIngressoPS309  ;
+		EntradasPeticionPS309.ResetPeticionEntrada 	:= I_ResetRichiestaIngressoPS309 ;
+		;
+	(*
+	1: 
+	
+		I_RichiestaIngressoPS306 		:= I_AP200_7[1] AND I_AP200_7[3] AND I_AP200_10[1]AND I_AP200_6[4] ;
+		I_RichiestaIngressoPS307 		:= I_AP200_7[1] AND I_AP200_7[3] AND I_AP200_10[1]AND I_AP200_6[4];
+		I_RichiestaIngressoPS308 		:= I_AP200_7[1] AND I_AP200_7[3] AND I_AP200_10[1]AND I_AP200_6[4];
+		I_RichiestaIngressoPS309 		:= I_AP200_7[1] AND I_AP200_7[3] AND I_AP200_10[1]AND I_AP200_6[4];
+		
+		I_ResetRichiestaIngressoPS306 	:= 	I_AP200_7[2] OR I_AP200_7[4] OR I_AP200_10[2] OR I_AP201_2[2];
+		I_ResetRichiestaIngressoPS307 	:=  I_AP200_7[2] OR I_AP200_7[4] OR I_AP200_10[2] OR I_AP201_2[2];
+		I_ResetRichiestaIngressoPS308 	:=  I_AP200_7[2] OR I_AP200_7[4] OR I_AP200_10[2] OR I_AP201_2[2];	
+		I_ResetRichiestaIngressoPS309 	:=  I_AP200_7[2] OR I_AP200_7[4] OR I_AP200_10[2] OR I_AP201_2[2];
+		
+		EntradasPeticionPS306.PeticionEntrada 		:=  I_RichiestaIngressoPS306 AND   I_RichiestaIngressoPS307 
+																						AND  I_RichiestaIngressoPS308
+																							AND   I_RichiestaIngressoPS309 ;
+		EntradasPeticionPS306.ResetPeticionEntrada 	:= I_ResetRichiestaIngressoPS306 
+																			OR I_ResetRichiestaIngressoPS307
+																				OR I_ResetRichiestaIngressoPS308 
+																						OR I_ResetRichiestaIngressoPS309  ;
+		
+		EntradasPeticionPS307.PeticionEntrada 		:=  I_RichiestaIngressoPS306 AND   I_RichiestaIngressoPS307 
+																						AND  I_RichiestaIngressoPS308
+																							AND   I_RichiestaIngressoPS309  ;
+		EntradasPeticionPS307.ResetPeticionEntrada 	:= I_ResetRichiestaIngressoPS306 
+																			OR I_ResetRichiestaIngressoPS307
+																				OR I_ResetRichiestaIngressoPS308 
+																						OR I_ResetRichiestaIngressoPS309  ;
+		
+		EntradasPeticionPS308.PeticionEntrada 		:=  I_RichiestaIngressoPS306 AND   I_RichiestaIngressoPS307 
+																						AND  I_RichiestaIngressoPS308
+																							AND   I_RichiestaIngressoPS309  ;
+		EntradasPeticionPS308.ResetPeticionEntrada 	:= I_ResetRichiestaIngressoPS306 
+																			OR I_ResetRichiestaIngressoPS307
+																				OR I_ResetRichiestaIngressoPS308 
+																						OR I_ResetRichiestaIngressoPS309  ;
+		EntradasPeticionPS309.PeticionEntrada 		:=  I_RichiestaIngressoPS306 AND   I_RichiestaIngressoPS307 
+																						AND  I_RichiestaIngressoPS308
+																							AND   I_RichiestaIngressoPS309  ;
+		EntradasPeticionPS309.ResetPeticionEntrada 	:= I_ResetRichiestaIngressoPS306 
+																			OR I_ResetRichiestaIngressoPS307
+																				OR I_ResetRichiestaIngressoPS308 
+																						OR I_ResetRichiestaIngressoPS309  ;
+		
+		;
+	*)
+	(*
+	2:
+		EntradasPeticionPS306.PeticionEntrada 		:=  I_RichiestaIngressoPS306 ;
+		EntradasPeticionPS306.ResetPeticionEntrada 	:= I_ResetRichiestaIngressoPS306 ;
+		EntradasPeticionPS307.PeticionEntrada 		:=  I_RichiestaIngressoPS307 ;
+		EntradasPeticionPS307.ResetPeticionEntrada 	:= I_ResetRichiestaIngressoPS307 ;
+		;
+	3:
+		EntradasPeticionPS308.PeticionEntrada 		:=  I_RichiestaIngressoPS308 ;
+		EntradasPeticionPS308.ResetPeticionEntrada 	:= I_ResetRichiestaIngressoPS308 ;
+		EntradasPeticionPS309.PeticionEntrada 		:=  I_RichiestaIngressoPS309  ;
+		EntradasPeticionPS309.ResetPeticionEntrada 	:= I_ResetRichiestaIngressoPS309 ;
+		;
+	*)
+END_CASE
 ]]></ST>
       </Implementation>
     </Action>
@@ -1604,6 +1676,14 @@ MachinePalletizerModules.Pinza.AspirazioneFaldaSX^.IN.PX_Inactive 							:= FALS
 
 {endregion}
 
+
+
+
+
+
+
+
+
 (* ******************************************************************************************************** *)
 (* Machine/Modules Calls *)
 (* ******************************************************************************************************** *)
@@ -1627,13 +1707,13 @@ MachinepalletizerGatesAccess.GateAccessPS306.MachineMode 					:= ADR(MachinePall
 MachinepalletizerGatesAccess.GateAccessPS306.Modules 						:= ADR(MachinePalletizerModules);
 MachinepalletizerGatesAccess.GateAccessPS306.Mission	 					:= ADR(Mission);
 MachinepalletizerGatesAccess.GateAccessPS306.TimeBase 						:= TimeBase;
-MachinepalletizerGatesAccess.GateAccessPS306.AccessRequest					:= NOT I_RichiestaIngressoPS306;
+MachinepalletizerGatesAccess.GateAccessPS306.AccessRequest					:= NOT EntradasPeticionPS306.PeticionEntrada;
 
 Array_PeticionIngreso[1].zonaTrabajo 										:= E_ZonaTrabajoRobot.Trabajo_PrimeraMitad ;
 Array_PeticionIngreso[1].LadoPaletizador									:=1 ;
 MachinepalletizerGatesAccess.GateAccessPS306.In_PenticioIngreso 			:= Array_PeticionIngreso[1] ;
 MachinepalletizerGatesAccess.GateAccessPS306.In_zonaTraRobot				:= ZonaTraRobot ;
-MachinepalletizerGatesAccess.GateAccessPS306.AccessDone						:= I_ResetRichiestaIngressoPS306;
+MachinepalletizerGatesAccess.GateAccessPS306.AccessDone						:= EntradasPeticionPS306.ResetPeticionEntrada;
 MachinepalletizerGatesAccess.GateAccessPS306.TilterPhaseStopDone			:= FALSE;
 MachinepalletizerGatesAccess.GateAccessPS306.PowerOK						:= I_MarciaOK;
 MachinepalletizerGatesAccess.GateAccessPS306.MacchinaInLavoroZonaOpposta 	:= PortaleADx;
@@ -1647,14 +1727,14 @@ MachinepalletizerGatesAccess.GateAccessPS307.MachineMode 					:= ADR(MachinePall
 MachinepalletizerGatesAccess.GateAccessPS307.Modules 						:= ADR(MachinePalletizerModules);
 MachinepalletizerGatesAccess.GateAccessPS307.Mission	 					:= ADR(Mission);
 MachinepalletizerGatesAccess.GateAccessPS307.TimeBase 						:= TimeBase;
-MachinepalletizerGatesAccess.GateAccessPS307.AccessRequest					:= NOT I_RichiestaIngressoPS307;
+MachinepalletizerGatesAccess.GateAccessPS307.AccessRequest					:= NOT EntradasPeticionPS307.PeticionEntrada;
 
 Array_PeticionIngreso[1].zonaTrabajo 										:= E_ZonaTrabajoRobot.Trabajo_PrimeraMitad ;
 Array_PeticionIngreso[1].LadoPaletizador									:=1 ;
 MachinepalletizerGatesAccess.GateAccessPS307.In_PenticioIngreso 			:= Array_PeticionIngreso[1] ;
 MachinepalletizerGatesAccess.GateAccessPS307.In_zonaTraRobot				:= ZonaTraRobot ;
 
-MachinepalletizerGatesAccess.GateAccessPS307.AccessDone						:= I_ResetRichiestaIngressoPS307;
+MachinepalletizerGatesAccess.GateAccessPS307.AccessDone						:= EntradasPeticionPS307.ResetPeticionEntrada;
 MachinepalletizerGatesAccess.GateAccessPS307.TilterPhaseStopDone			:= FALSE;
 MachinepalletizerGatesAccess.GateAccessPS307.PowerOK						:= I_MarciaOK;
 MachinepalletizerGatesAccess.GateAccessPS307.MacchinaInLavoroZonaOpposta 	:= PortaleADx;
@@ -1668,7 +1748,7 @@ MachinepalletizerGatesAccess.GateAccessPS308.MachineMode 					:= ADR(MachinePall
 MachinepalletizerGatesAccess.GateAccessPS308.Modules 						:= ADR(MachinePalletizerModules);
 MachinepalletizerGatesAccess.GateAccessPS308.Mission	 					:= ADR(Mission);
 MachinepalletizerGatesAccess.GateAccessPS308.TimeBase 						:= TimeBase;
-MachinepalletizerGatesAccess.GateAccessPS308.AccessRequest					:= NOT I_RichiestaIngressoPS308;
+MachinepalletizerGatesAccess.GateAccessPS308.AccessRequest					:= NOT EntradasPeticionPS308.PeticionEntrada;
 
 Array_PeticionIngreso[2].zonaTrabajo 										:= E_ZonaTrabajoRobot.Trabajo_SegundaMitad ;
 Array_PeticionIngreso[2].LadoPaletizador									:=2 ;
@@ -1676,7 +1756,7 @@ MachinepalletizerGatesAccess.GateAccessPS308.In_PenticioIngreso 			:= Array_Peti
 MachinepalletizerGatesAccess.GateAccessPS308.In_zonaTraRobot				:= ZonaTraRobot ;
 
 MachinepalletizerGatesAccess.GateAccessPS308.In_zonaTraRobot				:= ZonaTraRobot ;
-MachinepalletizerGatesAccess.GateAccessPS308.AccessDone						:= I_ResetRichiestaIngressoPS308;
+MachinepalletizerGatesAccess.GateAccessPS308.AccessDone						:= EntradasPeticionPS308.ResetPeticionEntrada;
 MachinepalletizerGatesAccess.GateAccessPS308.TilterPhaseStopDone			:= FALSE;
 MachinepalletizerGatesAccess.GateAccessPS308.PowerOK						:= I_MarciaOK;
 MachinepalletizerGatesAccess.GateAccessPS308.MacchinaInLavoroZonaOpposta 	:= PortaleASx;
@@ -1690,7 +1770,7 @@ MachinepalletizerGatesAccess.GateAccessPS309.MachineMode 					:= ADR(MachinePall
 MachinepalletizerGatesAccess.GateAccessPS309.Modules 						:= ADR(MachinePalletizerModules);
 MachinepalletizerGatesAccess.GateAccessPS309.Mission	 					:= ADR(Mission);
 MachinepalletizerGatesAccess.GateAccessPS309.TimeBase 						:= TimeBase;
-MachinepalletizerGatesAccess.GateAccessPS309.AccessRequest					:= NOT I_RichiestaIngressoPS309;
+MachinepalletizerGatesAccess.GateAccessPS309.AccessRequest					:= NOT EntradasPeticionPS309.PeticionEntrada;
 
 Array_PeticionIngreso[2].zonaTrabajo 										:= E_ZonaTrabajoRobot.Trabajo_SegundaMitad ;
 Array_PeticionIngreso[2].LadoPaletizador									:=2 ;
@@ -1698,7 +1778,7 @@ MachinepalletizerGatesAccess.GateAccessPS309.In_PenticioIngreso 			:= Array_Peti
 MachinepalletizerGatesAccess.GateAccessPS309.In_zonaTraRobot				:= ZonaTraRobot ;
 
 MachinepalletizerGatesAccess.GateAccessPS309.In_zonaTraRobot				:= ZonaTraRobot ;
-MachinepalletizerGatesAccess.GateAccessPS309.AccessDone						:= I_ResetRichiestaIngressoPS309;
+MachinepalletizerGatesAccess.GateAccessPS309.AccessDone						:= EntradasPeticionPS309.ResetPeticionEntrada;
 MachinepalletizerGatesAccess.GateAccessPS309.TilterPhaseStopDone			:= FALSE;
 MachinepalletizerGatesAccess.GateAccessPS309.PowerOK						:= I_MarciaOK;
 MachinepalletizerGatesAccess.GateAccessPS309.MacchinaInLavoroZonaOpposta 	:= PortaleASx;
@@ -4660,7 +4740,10 @@ END_FOR
 
 //#############################################################################################################
 
-
+IF HMI_CalculaPiezasAlInicioPicking THEN 
+	HabilitaEsPiezasAlInicio := TRUE ;
+	HMI_CalculaPiezasAlInicioPicking := FALSE ;
+END_IF
 
 	  
 	  
@@ -7902,8 +7985,6 @@ END_IF
       <LineId Id="429" Count="5" />
       <LineId Id="436" Count="2" />
       <LineId Id="371" Count="0" />
-      <LineId Id="391" Count="0" />
-      <LineId Id="363" Count="0" />
       <LineId Id="192" Count="0" />
       <LineId Id="491" Count="1" />
       <LineId Id="480" Count="0" />
@@ -7918,7 +7999,24 @@ END_IF
       <LineId Id="175" Count="3" />
       <LineId Id="174" Count="0" />
       <LineId Id="216" Count="0" />
-      <LineId Id="168" Count="5" />
+      <LineId Id="168" Count="4" />
+      <LineId Id="617" Count="1" />
+      <LineId Id="678" Count="0" />
+      <LineId Id="620" Count="10" />
+      <LineId Id="696" Count="0" />
+      <LineId Id="631" Count="0" />
+      <LineId Id="684" Count="0" />
+      <LineId Id="686" Count="2" />
+      <LineId Id="685" Count="0" />
+      <LineId Id="689" Count="0" />
+      <LineId Id="693" Count="0" />
+      <LineId Id="695" Count="0" />
+      <LineId Id="690" Count="2" />
+      <LineId Id="632" Count="31" />
+      <LineId Id="697" Count="0" />
+      <LineId Id="677" Count="0" />
+      <LineId Id="664" Count="12" />
+      <LineId Id="173" Count="0" />
       <LineId Id="165" Count="0" />
     </LineIds>
     <LineIds Name="TFMachinePalletizerMain._03_Modules">
@@ -8069,7 +8167,11 @@ END_IF
       <LineId Id="8947" Count="16" />
       <LineId Id="8795" Count="0" />
       <LineId Id="8946" Count="0" />
-      <LineId Id="8796" Count="55" />
+      <LineId Id="8796" Count="34" />
+      <LineId Id="9249" Count="1" />
+      <LineId Id="9258" Count="0" />
+      <LineId Id="9252" Count="4" />
+      <LineId Id="8831" Count="20" />
       <LineId Id="9059" Count="1" />
       <LineId Id="8852" Count="1" />
       <LineId Id="9203" Count="0" />
@@ -8969,6 +9071,7 @@ END_IF
     </LineIds>
     <LineIds Name="TFMachinePalletizerMain._11_CalcolaListaProduzioneNew">
       <LineId Id="5131" Count="4" />
+      <LineId Id="7069" Count="2" />
       <LineId Id="6898" Count="0" />
       <LineId Id="5137" Count="11" />
       <LineId Id="7026" Count="0" />

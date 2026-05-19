@@ -103,6 +103,12 @@
 	MisionEje_J_0Grados: BOOL;
 	MisionEje_Y_Pasillo_0Grados: BOOL;
 	GesCaballete: Es_LadosCaballete;
+	EntradasPeticionConsola				: Es_PeticionEntrada ;
+	EntradasPeticionPS306				: Es_PeticionEntrada ;
+	EntradasPeticionPS307				: Es_PeticionEntrada ;
+	EntradasPeticionPS308				: Es_PeticionEntrada ;
+	EntradasPeticionPS309				: Es_PeticionEntrada ;
+	EnPosEspera: BOOL;
 END_VAR
 VAR_GLOBAL PERSISTENT
 	

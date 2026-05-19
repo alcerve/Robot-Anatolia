@@ -173,6 +173,9 @@
     <Compile Include="Data types\Alberto\Estructuras\Es_LadosCaballete.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Data types\Alberto\Estructuras\Es_PeticionEntrada.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Data types\Alberto\Estructuras\Es_PeticionIngreseo.TcDUT">
       <SubType>Code</SubType>
     </Compile>
